@@ -52,22 +52,22 @@
 })
 
 
-#let reparto = hoja([Reparto], {
-  [- *Itziar*: diap. 1–4 (≈ 2,5 min) y 20–21 (cierre, ≈ 1 min)
-   - *Diego*: diap. 5–9 (≈ 3 min) y 19 (≈ 1 min)
-   - *Samuel*: diap. 10–11 (≈ 2 min)
-   - *Javier*: diap. 12–18 (≈ 3,5 min)]
+#let reparto = hoja([Tiempos], {
+  [- Vendimia: diap. 1–9 (≈ 5,5 min)
+   - Backlog: diap. 10–11 (≈ 2 min)
+   - PUD: diap. 12–19 (≈ 4,5 min)
+   - Cierre: diap. 20–21 (≈ 1 min)]
   v(0.3cm)
-  [Total ≈ 13 min. Máximo 15: ensayad una vez con reloj.]
+  [Total ≈ 13 min. Máximo 15: ensaya una vez con reloj.]
 })
 
 #let textos = (
   itziar: (
     (1, [Portada], [- Somos *Neuranet*, tercera entrega de *AñadaMaster*
       - Tres partes: nuestro modelo, backlog y PUD], none),
-    (2, [Índice], [- Vendimia: yo y Diego
-      - Backlog: Samuel
-      - PUD: Javier, Diego y yo], none),
+    (2, [Índice], [- 1: Vendimia
+      - 2: Backlog
+      - 3: Proceso Unificado], none),
     (3, [Vendimia en una frase], [- La IA programa, *las personas deciden*
       - Iterativo e incremental
       - Escribir código ya no es lo lento: definir y comprobar sí
@@ -125,6 +125,9 @@
   ),
 )
 
+// Diego expone solo: todas las diapositivas, en orden y sin relevos
+#let todas = textos.values().join().sorted(key: x => x.at(0)).map(x => (x.at(0), x.at(1), x.at(2), none))
+
 #let preguntas = (
   ([¿En qué se diferencia de Scrum?], [No hay sprints fijos: flujo con límite de trabajo y tres puertas con responsable.]),
   ([¿Y de Kanban?], [Kanban no define etapas ni roles; nosotros sí, y añadimos las puertas.]),
@@ -151,5 +154,5 @@
 #let nombres = (itziar: "Itziar", diego: "Diego", samuel: "Samuel", javier: "Javier")
 #portada(nombres.at(quien), [Entrega 3 · 4 dic], [≈ 13 min en total], [])
 #reparto
-#for (n, t, p, s) in textos.at(quien) { nota(n, t, p, siguiente: s) }
+#for (n, t, p, s) in (if quien == "diego" { todas } else { textos.at(quien) }) { nota(n, t, p, siguiente: s) }
 #hoja([Preguntas probables], for (p, r) in preguntas { pregunta(p, r) })
