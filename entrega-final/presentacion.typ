@@ -31,7 +31,7 @@
 
 // ---------------------------------------------------------------- Itziar
 #section-tag[1 · Correcciones · Itziar]
-#slide(title: [Sin comentarios: nos revisamos nosotros])[
+#slide(title: [Cómo nos hemos revisado])[
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.6cm,
     pieza([Completitud], [Cada documento frente al encargo. *Faltaba el TCO* entero.], color: brasa, alto: 6.5cm),
     pieza([Legibilidad], [Cada diagrama a tamaño real: solapes, cruces y una secuencia ilegible.], alto: 6.5cm),
