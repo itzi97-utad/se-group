@@ -17,7 +17,7 @@
   reference: "NN-AM-003",
   version: "1.1",
   status: [Final],
-  date: "3 de diciembre de 2026 · revisado el 10 de diciembre de 2026",
+  date: "3 de diciembre de 2026 · revisado el 9 de diciembre de 2026",
   author: "Itziar Morales Rodriguez · Samuel Porta Boylan · Javier Cejuela García · Diego Herrera Rodríguez",
   short-title: [AñadaMaster · Método y plan],
   chapter-break: false,
@@ -28,7 +28,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "03/12/2026", "Neuranet", [Modelo Vendimia, backlog con las historias de EP-06 y Proceso Unificado.]),
-  ("1.1", "10/12/2026", "Neuranet", [Correcciones de la entrega final: ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
 )
 #pagebreak()
 
@@ -96,7 +96,7 @@ Elegimos la entrada de uva porque es lo más propio de una bodega, se concentra 
 
 #for h in historias { tarjeta-historia(h) }
 
-Como ejemplo, así queda un criterio de HU-06.3 en Gherkin antes de construirla (todos los criterios de CoreBodega están en Gherkin en la entrega final, NN-AM-004):
+Como ejemplo, así queda un criterio de HU-06.3 en Gherkin antes de construirla (todos los criterios de CoreBodega están en Gherkin en el informe final, NN-AM-004):
 
 #block(breakable: false)[
 ```gherkin

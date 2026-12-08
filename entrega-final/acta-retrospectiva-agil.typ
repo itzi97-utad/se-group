@@ -32,7 +32,7 @@
 
 = Contexto
 
-Tras el post mortem del PUD (NN-AM-ACT-02) probamos cómo habría sido AñadaMaster con una metodología ágil. Usamos Scrum con las puertas de nuestro modelo Vendimia y lo aplicamos a CoreBodega: backlog de 18 historias, User Story Mapping, dos sprints planificados y la aplicación generada con IA a partir de los criterios en Gherkin (informe NN-AM-004, apartados 5 a 8). Esta es la retrospectiva de esa prueba, con el formato *bien · mal · mejorable*.
+Después del post mortem del PUD (NN-AM-ACT-02) nos quedó una pregunta: ¿cómo habría ido AñadaMaster con una metodología ágil? Para verlo cogimos CoreBodega y lo rehicimos con Scrum, sin quitar las puertas de nuestro modelo Vendimia. Hicimos un backlog de 18 historias y un User Story Mapping, planificamos dos sprints y generamos la aplicación con IA a partir de los criterios en Gherkin (informe NN-AM-004, apartados 5 a 7). Esta acta es la retrospectiva. Formato: *bien, mal y mejorable*.
 
 = Datos de los sprints
 
@@ -43,7 +43,7 @@ Tras el post mortem del PUD (NN-AM-ACT-02) probamos cómo habría sido AñadaMas
   [Errores encontrados en la especificación], [0], [1 (HU-06.4)],
   [Decisiones pendientes con la bodega], [1], [2],
 )
-Como sobraba tiempo, adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1): 107 escenarios automáticos en total.
+Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). En total quedaron 107 escenarios automáticos.
 
 = El equipo
 
@@ -91,7 +91,7 @@ Como sobraba tiempo, adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1):
   [Calidad comprobada leyendo diagramas.], [Calidad comprobada ejecutando los criterios.],
 )
 
-*Conclusión del equipo:* para un proyecto como AñadaMaster preferimos Scrum con las puertas de Vendimia. Del PUD nos quedamos con empezar por los casos de uso y con el modelo de dominio, que han hecho falta igualmente.
+*Qué concluimos.* Scrum con las puertas de Vendimia. Para un proyecto como AñadaMaster lo tenemos claro. Pero del PUD nos quedaríamos con dos cosas que nos han hecho falta igual: empezar por los casos de uso y tener un modelo de dominio.
 
 = Acciones para el siguiente sprint
 #neuranet-table(

@@ -122,15 +122,15 @@
 
 // ---------------- Registro de correcciones ----------------
 #let correcciones = (
-  ([E1], [Faltaba el estudio de coste total (TCO). El enunciado lo pide en la E1 (p. 10), pero Blackboard pedía casos de uso y no se hizo.], [Estudio completo: dos alternativas con su arquitectura y su diagrama, costes a 3 años con precios reales y recomendación.], [Este documento, @tco]),
-  ([E2 · E3], [Mapa de stakeholders: los títulos «Monitorizar» y «Mantener informados» y los nombres de los anillos de la cebolla quedaban tapados por los puntos.], [Títulos de los cuadrantes de abajo en la parte inferior, nombres de los anillos en una leyenda y dos stakeholders recolocados para que no se pisen.], [NN-AM-002 §3 · NN-AM-003 §4.2.3]),
-  ([E2 · E3], [Modelo de dominio de CoreReservas: la etiqueta «recibe» quedaba debajo de _EstadoPedido_.], [Clases reordenadas: Producto junto a LineaPedido y el enumerado aparte, sin cruces.], [NN-AM-002 §5.1]),
-  ([E2 · E3], [Diseño de CoreReservas: _ControlFactura_ tapaba la composición Pedido–LineaPedido. Diseño de CoreBodega: una dependencia cruzaba _MateriaPrima_.], [Cajas recolocadas; ninguna línea atraviesa una clase.], [NN-AM-002 §6.1]),
-  ([E2 · E3], [La secuencia de Detalle Materia Prima (9 líneas de vida) no se podía leer en vertical.], [Va en una página apaisada, con su título, a tamaño legible.], [NN-AM-002 §7.7]),
-  ([E2], [Errata: «en el Sección 4.3».], [«al final de los casos de uso (Sección 4.3)».], [NN-AM-002 §1]),
-  ([E3], [El ejemplo de Gherkin no usaba la sintaxis (faltaban `Escenario`, el idioma y el mensaje) y se partía entre dos páginas.], [Escenario bien formado y en un bloque. Además, *todos* los criterios de CoreBodega están ahora en Gherkin y se ejecutan.], [NN-AM-003 §3.2 · @historias]),
-  ([E3], [Las historias de EP-06 tenían criterios en lenguaje natural y faltaba poder consultar una entrada.], [Criterios completos, nueva HU-06.6 «Consultar una entrada» y las 6 épicas de CoreBodega en 18 historias.], [@historias]),
-  ([E3], [El grado mínimo de cada variedad «se carga al instalar», sin historia que lo cubra.], [Nueva HU-10.2 y supuesto S-17; también S-14 a S-16 para las reglas que no fijaba el encargo.], [@historias · `dominio.md`]),
+  ([NN-AM-001], [Faltaba el estudio de coste total (TCO). Lo pedíais en el encargo, pero se nos quedó fuera de la propuesta inicial.], [Estudio completo: dos alternativas con su arquitectura y su diagrama, costes a 3 años con precios reales y recomendación.], [Este documento, @tco]),
+  ([NN-AM-002 · 003], [Mapa de stakeholders: los títulos «Monitorizar» y «Mantener informados» y los nombres de los anillos de la cebolla quedaban tapados por los puntos.], [Títulos de los cuadrantes de abajo en la parte inferior, nombres de los anillos en una leyenda y dos stakeholders recolocados para que no se pisen.], [NN-AM-002 §3 · NN-AM-003 §4.2.3]),
+  ([NN-AM-002], [Modelo de dominio de CoreReservas: la etiqueta «recibe» quedaba debajo de _EstadoPedido_.], [Clases reordenadas: Producto junto a LineaPedido y el enumerado aparte, sin cruces.], [NN-AM-002 §5.1]),
+  ([NN-AM-002], [Diseño de CoreReservas: _ControlFactura_ tapaba la composición Pedido–LineaPedido. Diseño de CoreBodega: una dependencia cruzaba _MateriaPrima_.], [Cajas recolocadas; ninguna línea atraviesa una clase.], [NN-AM-002 §6.1]),
+  ([NN-AM-002], [La secuencia de Detalle Materia Prima (9 líneas de vida) no se podía leer en vertical.], [Va en una página apaisada, con su título, a tamaño legible.], [NN-AM-002 §7.7]),
+  ([NN-AM-002], [Errata: «en el Sección 4.3».], [«al final de los casos de uso (Sección 4.3)».], [NN-AM-002 §1]),
+  ([NN-AM-003], [El ejemplo de Gherkin no usaba la sintaxis (faltaban `Escenario`, el idioma y el mensaje) y se partía entre dos páginas.], [Escenario bien formado y en un bloque. Además, *todos* los criterios de CoreBodega están ahora en Gherkin y se ejecutan.], [NN-AM-003 §3.2 · @historias]),
+  ([NN-AM-003], [Las historias de EP-06 tenían criterios en lenguaje natural y faltaba poder consultar una entrada.], [Criterios completos, nueva HU-06.6 «Consultar una entrada» y las 6 épicas de CoreBodega en 18 historias.], [@historias]),
+  ([NN-AM-003], [El grado mínimo de cada variedad «se carga al instalar», sin historia que lo cubra.], [Nueva HU-10.2 y supuesto S-17; también S-14 a S-16 para las reglas que no fijaba el encargo.], [@historias · `dominio.md`]),
   ([Todas], [Los documentos no decían qué había cambiado.], [Versión 1.1 en el control de versiones de NN-AM-002 y NN-AM-003, con el resumen de los cambios.], [Portadas]),
 )
 

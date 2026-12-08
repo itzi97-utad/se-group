@@ -17,7 +17,7 @@
   reference: "NN-AM-004",
   version: "1.0",
   status: [Final],
-  date: "10 de diciembre de 2026",
+  date: "9 de diciembre de 2026",
   author: "Itziar Morales Rodriguez · Samuel Porta Boylan · Javier Cejuela García · Diego Herrera Rodríguez",
   short-title: [AñadaMaster · Informe final],
   chapter-break: false,
@@ -27,13 +27,13 @@
 #outline(title: [Índice], depth: 2)
 #v(0.6cm)
 #version-history(
-  ("1.0", "10/12/2026", "Neuranet", [Informe final: correcciones de NN-AM-001 a NN-AM-003, coste total, post mortem, revisión ágil, User Story Mapping e historias de CoreBodega con sus criterios en Gherkin.]),
+  ("1.0", "09/12/2026", "Neuranet", [Informe final: correcciones de NN-AM-001 a NN-AM-003, coste total, post mortem, revisión ágil, User Story Mapping e historias de CoreBodega con sus criterios en Gherkin.]),
 )
 #pagebreak()
 
 = Qué hay en este documento
 
-Es el cierre de esta etapa de AñadaMaster. Junto a este informe entregamos las versiones corregidas de los documentos anteriores y dos actas:
+Con este informe cerramos esta etapa de AñadaMaster. Junto a él os mandamos los documentos anteriores ya corregidos y dos actas nuevas:
 
 #tabla(columns: (auto, 1fr, auto), header: ([Referencia], [Documento], [Versión]),
   [NN-AM-001], [Propuesta inicial: Neuranet y casos de uso], [1.0],
@@ -46,7 +46,7 @@ Es el cierre de esta etapa de AñadaMaster. Junto a este informe entregamos las 
 )
 
 #cards(columns: 3,
-  (title: [1 · Correcciones], accent: petroleo, body: [Qué hemos corregido de las entregas anteriores y dónde.]),
+  (title: [1 · Correcciones], accent: petroleo, body: [Qué hemos corregido de los documentos anteriores y dónde.]),
   (title: [2 · Coste total], accent: brasa, body: [Equipos propios o nube: arquitectura, costes a 3 años y recomendación.]),
   (title: [3 · Post mortem], accent: chispa, body: [Qué ha ido bien y qué mejoraríamos del equipo y del PUD.]),
   (title: [4 · ¿Y con ágil?], accent: sinapsis, body: [Qué habría cambiado con Scrum y cómo lo habríamos hecho.]),
@@ -54,32 +54,32 @@ Es el cierre de esta etapa de AñadaMaster. Junto a este informe entregamos las 
   (title: [6–7 · CoreBodega con IA], accent: brasa, body: [18 historias, 78 escenarios en Gherkin (109 casos de prueba) y el material para generar y probar la aplicación.]),
 )
 
-= Correcciones de las entregas anteriores <correcciones>
+= Correcciones de los documentos anteriores <correcciones>
 
-No hemos recibido comentarios de las entregas, así que hemos hecho nuestra propia revisión: cada entrega frente a lo que pedía el enunciado y cada página frente a nuestra lista de calidad (completitud, que se lea bien, coherencia entre documentos). Lo que hemos encontrado y cómo lo hemos resuelto:
+Como no teníamos comentarios sobre los documentos anteriores, los hemos revisado nosotros. Primero comparamos cada uno con lo que pedía el encargo. Después los leímos página a página buscando tres cosas: partes que faltaban, partes que no se leían bien y datos que no cuadraban entre documentos. Esto es lo que encontramos y lo que hemos hecho:
 
-#tabla(size: 8.6pt, columns: (auto, 1.25fr, 1.25fr, 0.75fr), header: ([Entrega], [Qué estaba mal], [Qué hemos hecho], [Dónde está]),
+#tabla(size: 8.6pt, columns: (auto, 1.25fr, 1.25fr, 0.75fr), header: ([Documento], [Qué estaba mal], [Qué hemos hecho], [Dónde está]),
   ..correcciones.flatten())
 
-Los diagramas son ficheros compartidos (carpeta `diagramas/`), así que una corrección llega a la vez a todos los documentos que los usan. Lo más importante: *faltaba un apartado entero*, el TCO, que va en el capítulo siguiente.
+Los diagramas están guardados en ficheros compartidos (carpeta `diagramas/`). Por eso, cuando corregimos uno, se corrige en todos los documentos donde sale. Lo más grave era que *faltaba un apartado entero*, el coste total o TCO. Lo hemos hecho ahora y está en el capítulo siguiente.
 
 = Coste total: equipos propios o nube <tco>
 
 == Qué se pide
 
-Hoy la aplicación está en un solo ordenador, en un sitio malo (se calienta y se desconecta): si se para, la bodega deja de trabajar. Queréis saber cuánto cuesta evitarlo con equipos propios o en la nube. Las dos alternativas cumplen lo mismo:
+Ahora mismo la aplicación funciona en un único ordenador, y además está en un mal sitio: se calienta y a veces se desconecta. Si se para, la bodega no puede trabajar. Nos pedisteis comparar cuánto costaría evitarlo con equipos propios o con la nube. Las dos opciones tienen que cumplir lo mismo:
 
 - *Redundancia:* la caída de un equipo no para la empresa.
 - *Disponibilidad:* de lunes a viernes de 9 a 18 h como mínimo; en la reunión pedisteis que no se caiga nunca.
 - *Uso interno:* nada abierto a internet (acta NN-AM-ACT-01), unas 8 personas a la vez.
 
-Los costes son *a 3 años, sin IVA*, con precios de mercado de diciembre de 2026. La luz, la conexión y la refrigeración del edificio no se cuentan en la alternativa local, como indica el encargo. Los PC de los puestos son los mismos en las dos y tampoco se cuentan.
+Hemos calculado los costes *a 3 años y sin IVA*, con precios de diciembre de 2026. En la opción local no contamos la luz, la conexión ni la refrigeración del edificio, porque así lo pedía el encargo. Los PC de los puestos tampoco cuentan, ya que son los mismos en las dos opciones.
 
-Hay costes que *no cambian* con la alternativa y que, por eso, no ayudan a decidir: el desarrollo de AñadaMaster (#euros(suma(tco-comun.slice(0, 1)))) y nuestro mantenimiento (#euros(suma(tco-comun.slice(1)))), #euros(suma(tco-comun)) en total. La aplicación es la misma en las dos alternativas, porque funciona igual con su base de datos en un servidor propio o en la nube.
+Algunos costes son iguales en las dos opciones, así que no sirven para decidir. Son el desarrollo de AñadaMaster (#euros(suma(tco-comun.slice(0, 1)))) y nuestro mantenimiento (#euros(suma(tco-comun.slice(1)))), #euros(suma(tco-comun)) en total. La aplicación no cambia: funciona igual con la base de datos en un servidor propio que en la nube.
 
 == Alternativa A: equipos propios
 
-Dos servidores iguales en un armario ventilado: uno trabaja y el otro tiene una réplica al día de la base de datos. Cada noche se hace una copia en un NAS y otra fuera de la bodega.
+Pondríamos dos servidores iguales en un armario con ventilación. Uno trabaja y el otro guarda una copia de la base de datos siempre al día. Por la noche se hace una copia de seguridad en un NAS y otra fuera de la bodega.
 
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, align: top,
   figure(arq-local(size: 8pt), caption: [Arquitectura con equipos propios.]),
@@ -87,7 +87,7 @@ Dos servidores iguales en un armario ventilado: uno trabaja y el otro tiene una 
 
 == Alternativa B: nube (AWS)
 
-La aplicación y la base de datos están en AWS, en su región de España, duplicadas en dos centros de datos (zonas). La bodega se conecta por un túnel VPN cifrado, así que el sistema sigue sin estar abierto a internet. Una línea 4G entra si se corta la fibra.
+La aplicación y la base de datos irían en AWS, en su región de España, duplicadas en dos centros de datos distintos. La bodega se conecta por un túnel VPN cifrado, así que nada queda abierto a internet. Si se corta la fibra, entra una línea 4G de respaldo.
 
 #grid(columns: (1fr, 1fr), column-gutter: 14pt, align: top,
   figure(arq-nube(size: 8pt), caption: [Arquitectura en la nube.]),
@@ -109,11 +109,11 @@ La aplicación y la base de datos están en AWS, en su región de España, dupli
   - *El riesgo es internet.* Por eso incluimos una línea 4G de respaldo. Si en la bodega la conexión fallara a menudo, la alternativa A sería la buena: la aplicación es la misma y se puede cambiar de una a otra.
 ]
 
-*Cómo se ha calculado.* Servidor Dell PowerEdge T160: 1.215 € sin IVA en un distribuidor español (#link("https://servermall.com/es/sets/dell-poweredge-t160-server/")[servermall.com]), con los discos en RAID 1, unos 1.300 €. Base de datos RDS Multi-AZ: unos 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]). VPN de AWS: 0,049 €/h (#link("https://www.aws.eu/vpn/pricing/")[AWS]). Técnico de sistemas: 27.205 €/año de salario medio en España (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026); contratado por horas a una empresa externa, unos 40 €/h. El NAS, los SAI, el switch, el armario y las máquinas EC2 son precios orientativos de mercado. Antes de firmar, los volveremos a pedir con un presupuesto cerrado y la calculadora de AWS.
+*De dónde salen los precios.* El servidor Dell PowerEdge T160 cuesta 1.215 € sin IVA en un distribuidor español (#link("https://servermall.com/es/sets/dell-poweredge-t160-server/")[servermall.com]), y con los discos en RAID 1 sale por unos 1.300 €. La base de datos RDS Multi-AZ cuesta unos 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]). la VPN de AWS, 0,049 €/h (#link("https://www.aws.eu/vpn/pricing/")[AWS]). Un técnico de sistemas cobra de media 27.205 €/año en España (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026); pero contratado por horas a una empresa externa sale a unos 40 €/h. El NAS, los SAI, el switch, el armario y las máquinas EC2 son precios aproximados. Antes de firmar nada pediremos un presupuesto cerrado y lo comprobaremos con la calculadora de AWS.
 
 == Otras opciones en el mercado
 
-También nos preguntasteis qué otras soluciones hay:
+En la reunión también nos preguntasteis qué otras soluciones hay en el mercado:
 
 #tabla(columns: (auto, 1fr, 1fr), header: ([Opción], [A favor], [En contra]),
   [*ERP genérico* (Odoo, Holded, Sage…)], [Facturación muy completa; nube incluida.], [No entiende de variedades, grados ni remolques: habría que adaptarlo, y cada adaptación se paga en cada actualización.],
@@ -124,7 +124,7 @@ También nos preguntasteis qué otras soluciones hay:
 
 = Post mortem del Proceso Unificado <postmortem>
 
-El 9 de diciembre nos reunimos los cuatro para repasar cómo ha ido el proyecto con el Proceso Unificado (PUD). El acta completa es NN-AM-ACT-02. Lo principal:
+El 9 de diciembre nos juntamos los cuatro para repasar cómo nos ha ido el proyecto con el Proceso Unificado (PUD). El acta completa es la NN-AM-ACT-02; aquí va lo más importante:
 
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
   callout(title: [Ha funcionado bien], accent: sinapsis)[
@@ -137,16 +137,16 @@ El 9 de diciembre nos reunimos los cuatro para repasar cómo ha ido el proyecto 
     - *Una sola reunión con el cliente.* El PUD la da por hecha en cada fase; nosotros dejamos 13 dudas abiertas.
     - *Mucho documento antes de código:* acabamos Elaboración sin arquitectura ejecutable.
     - *Revisiones que no se hicieron:* las hojas de revisión de la E2 se quedaron vacías, y se notó en los diagramas.
-    - *El TCO se perdió* entre el PDF y Blackboard; nadie era su dueño.
+    - *El TCO se nos quedó fuera*: nadie era su responsable.
   ])
 
-*Qué cambiamos ya:* cada entregable tiene un responsable *y* un revisor con fecha; cada fase termina con algo que se ejecuta; y pedimos al cliente una reunión al final de cada iteración.
+Para el resto del proyecto ya hemos cambiado tres cosas. Cada documento tiene ahora un responsable *y* un revisor con fecha. Cada fase acaba con algo que se pueda ejecutar. Y os pediremos una reunión corta al final de cada iteración.
 
 = ¿Y si lo hubiéramos hecho con una metodología ágil? <agil>
 
 == Qué método y por qué
 
-Elegimos *Scrum*, el método ágil más extendido, para compararlo con el PUD. Es iterativo como el PUD, pero cambia el centro de gravedad: en vez de un plan por fases con sus documentos, un *backlog* ordenado y una versión que funciona cada dos semanas. Encaja con lo que nos pasó: un cliente con poco tiempo, dudas que no se resolvieron sobre el papel y una fecha que no se mueve, la vendimia.
+Para compararlo con el PUD hemos elegido *Scrum*, que es el método ágil más usado. Los dos trabajan por iteraciones. La diferencia es que en Scrum no manda un plan por fases con sus documentos, sino una lista de trabajo ordenada (el *backlog*) y una versión que funcione cada dos semanas. Creemos que encaja con lo que nos pasó. El cliente tenía poco tiempo, muchas dudas no se resolvieron sobre el papel y hay una fecha que no se puede mover: la vendimia.
 
 == Qué habría cambiado
 
@@ -155,7 +155,7 @@ Elegimos *Scrum*, el método ágil más extendido, para compararlo con el PUD. E
 
 == Cómo lo habríamos hecho
 
-*Roles.* El equipo es el mismo; cambian las responsabilidades:
+*Roles.* Seríamos los mismos cuatro, pero con otras responsabilidades:
 
 #tabla(columns: (auto, auto, 1fr), header: ([Rol], [Quién], [Qué hace]), ..roles-scrum.flatten())
 
@@ -163,15 +163,15 @@ Elegimos *Scrum*, el método ágil más extendido, para compararlo con el PUD. E
 
 #tabla(columns: (auto, auto, 1fr), header: ([Evento], [Duración], [Para qué]), ..eventos-scrum.flatten())
 
-*Artefactos.* El _product backlog_ son las épicas de NN-AM-003 partidas en historias (para CoreBodega, las de la @historias); el _sprint backlog_, las historias del sprint con sus tareas; el _incremento_, la versión instalada en pruebas. Una historia está *hecha* cuando:
+*Artefactos.* El _product backlog_ serían las épicas de NN-AM-003 partidas en historias; para CoreBodega son las de la @historias. El _sprint backlog_ son las historias de cada sprint con sus tareas, y el _incremento_ es la versión que se instala para probar. Damos una historia por *hecha* cuando:
 
 #list(..definicion-hecho)
 
-*Plan.* El orden lo decide el valor y el riesgo, no la fase. Empezaríamos por CoreBodega, que tiene que estar lista en vendimia y es lo más propio de la bodega, y dejaríamos un margen amplio antes de septiembre:
+*Plan.* Aquí el orden lo marcan el valor y el riesgo, no las fases. Empezaríamos por CoreBodega, porque tiene que estar lista para la vendimia y es lo más propio de la bodega. Así quedaría bastante margen antes de septiembre:
 
 #figure(plan-agil(label-width: 5.6cm), caption: [Plan con Scrum: sprints de 2 semanas desde octubre de 2026.])
 
-Comparado con el Gantt del PUD (NN-AM-003, §4.1), la bodega habría usado CoreBodega a finales de noviembre, en vez de a partir de mayo, y habría podido decirnos antes lo que no le encaja.
+Con el Gantt del PUD (NN-AM-003, §4.1) la bodega no tendría CoreBodega hasta mayo. Con Scrum la habría usado a finales de noviembre, y nos habría dicho mucho antes qué no le encajaba.
 
 == Qué habríamos ganado y qué perdido
 
@@ -189,16 +189,16 @@ Comparado con el Gantt del PUD (NN-AM-003, §4.1), la bodega habría usado CoreB
     - Un equipo de 4 cubre muchos papeles a la vez: el Scrum Master también programa.
   ])
 
-*Conclusión.* Para AñadaMaster, Scrum (o nuestro modelo Vendimia, que se apoya en él) habría ido mejor: el mayor problema del proyecto fue la falta de respuestas del cliente, y Scrum lo convierte en una cita fija. Lo hemos probado con CoreBodega: los dos primeros sprints del apartado siguiente se han construido con IA en un día, y su retrospectiva está en el acta NN-AM-ACT-03.
+*Nuestra conclusión.* Para AñadaMaster creemos que Scrum, o nuestro modelo Vendimia que se basa en él, habría ido mejor. El mayor problema del proyecto fue que nos faltaban respuestas del cliente, y con Scrum eso pasa a ser una reunión fija cada dos semanas. Lo hemos probado con CoreBodega. Los dos primeros sprints del capítulo siguiente los construimos con IA en un día, y su retrospectiva está en el acta NN-AM-ACT-03.
 
 = User Story Mapping de CoreBodega <usm>
 
-El mapa ordena las historias según el recorrido del administrador (de izquierda a derecha) y por sprints (de arriba abajo). El *sprint 1* deja un recorrido completo, aunque mínimo: instalar, entrar, registrar un remolque y saber si su uva se acepta. Es lo imprescindible para la vendimia. El *sprint 2* completa lo que hace falta para corregir errores y gestionar al personal. Con una velocidad prevista de unos 20 puntos por sprint, caben #puntos(de-sprint(1)) y #puntos(de-sprint(2)) puntos.
+En el mapa, las historias siguen lo que hace el administrador de izquierda a derecha, y de arriba abajo se reparten por sprints. Al acabar el *sprint 1* ya se puede hacer el recorrido completo, aunque sea lo mínimo: instalar, entrar, registrar un remolque y saber si su uva se acepta. Sin eso no hay vendimia. El *sprint 2* añade lo necesario para corregir errores y gestionar al personal. Contamos con unos 20 puntos por sprint, así que caben #puntos(de-sprint(1)) y #puntos(de-sprint(2)) puntos.
 
 #tabla(columns: (auto, 1fr, auto, auto), header: ([Sprint], [Objetivo], [Historias], [Puntos]),
   ..sprints.map(s => ([#s.nombre], [#s.objetivo], [#de-sprint(s.n).len()], [#puntos(de-sprint(s.n))])).flatten())
 
-La historia de cada casilla se describe completa, con sus criterios, en la @historias.
+Cada casilla del mapa es una historia, y en la @historias está completa con sus criterios.
 
 #page(flipped: true)[
   #text(font: headingfont, weight: 700, size: 13pt, fill: petroleo)[User Story Mapping · CoreBodega]
@@ -211,14 +211,14 @@ La historia de cada casilla se describe completa, con sus criterios, en la @hist
 
 = Historias de usuario de CoreBodega <historias>
 
-Todas las épicas de CoreBodega del backlog (NN-AM-003, §3.1), desarrolladas en historias. Cada historia sigue el formato *como / quiero / para*, tiene sus criterios de aceptación en lenguaje natural y *todos* ellos en Gherkin, en español. El Gherkin de este capítulo no está copiado: el documento lo lee de los mismos ficheros `.feature` con los que se genera y se prueba la aplicación (@ia).
+Aquí están todas las épicas de CoreBodega del backlog (NN-AM-003, §3.1) partidas en historias. Cada historia usa el formato *como / quiero / para* y tiene al menos dos criterios de aceptación. Los criterios están escritos primero con palabras y luego en Gherkin, en español. El Gherkin no lo hemos copiado a mano: el documento lo lee de los mismos ficheros `.feature` que usamos para generar y probar la aplicación (@ia).
 
 #tabla(columns: (auto, 1fr, auto, auto, auto), header: ([Épica], [Objetivo], [Historias], [Puntos], [Escenarios]),
   ..epicas.map(e => ([*#e.id* #e.nombre], [#e.objetivo], [#de-epica(e.id).len()], [#puntos(de-epica(e.id))],
     [#de-epica(e.id).map(escenarios).sum()])).flatten(),
   [*Total*], [], [*#historias.len()*], [*#puntos(historias)*], [*#historias.map(escenarios).sum()*])
 
-Los supuestos nuevos que usan las historias (S-14 a S-17) y todas las reglas y mensajes están en `especificacion/dominio.md`.
+Las historias usan cuatro supuestos nuevos (S-14 a S-17). Esos supuestos, las reglas y los mensajes de la aplicación están en `especificacion/dominio.md`.
 
 #for e in epicas {
   [== #e.id · #e.nombre]
@@ -231,7 +231,7 @@ Los supuestos nuevos que usan las historias (S-14 a S-17) y todas las reglas y m
 
 = Material para generar y probar la aplicación con IA <ia>
 
-Queríais poder cambiar AñadaMaster en el futuro con ayuda de la IA. Para eso hace falta una *definición formal* que una IA pueda seguir y que permita comprobar el resultado sin depender de quien lo programó. La entregamos en la carpeta `vibe-coding/`:
+Nos dijisteis que queríais poder cambiar AñadaMaster más adelante con ayuda de la IA. Para eso hace falta una *definición formal*, algo que una IA pueda seguir y que sirva para comprobar el resultado sin depender de quien lo programó. Va en la carpeta `vibe-coding/`:
 
 #tabla(columns: (auto, 1fr), header: ([Fichero], [Qué es]),
   [`especificacion/historias.yaml`], [Las 18 historias: formato estándar, prioridad, puntos, sprint y criterios.],
@@ -269,11 +269,11 @@ Queríais poder cambiar AñadaMaster en el futuro con ayuda de la IA. Para eso h
   ([*Generar* \ AGENTS.md + prompt 3], sinapsis), ([*Probar* \ behave + pytest], sinapsis),
   ([*Puerta 3* \ REVISION.md], brasa))), caption: [Cómo se genera o se cambia una historia. Es el ciclo de Vendimia.])
 
-Para *cambiar* el programa más adelante se sigue el mismo camino: se cambia la historia y su `.feature`, la bodega lo aprueba, se lanza el prompt de esa historia y se ejecutan *todas* las pruebas. Si alguna falla, se corrige el código, no la prueba.
+Si más adelante queréis *cambiar* algo, se hace igual. Se cambia la historia y su `.feature`, la bodega da el visto bueno, se lanza el prompt de esa historia y se pasan *todas* las pruebas. Si alguna falla, se arregla el código y nunca la prueba.
 
 == Resultado de la prueba
 
-Hemos seguido el proceso completo con un modelo de IA, sin escribir a mano el código de la aplicación:
+Hemos seguido el proceso entero con un modelo de IA, sin escribir a mano nada del código de la aplicación:
 
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
   ..((stat-n: "107/107", t: [escenarios automáticos en verde]), (stat-n: "21/21", t: [pruebas unitarias y de pantallas]),

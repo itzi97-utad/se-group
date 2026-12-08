@@ -57,7 +57,7 @@
 #slide(title: [Qué hacemos con cada uno])[
   #cards(gutter: 0.6cm, inset: (x: 18pt, y: 20pt),
     (title: [Gestionar de cerca], accent: brasa,
-     body: text(size: 16pt)[Dirección, vuestro representante y los administradores. Validan cada entrega.]),
+     body: text(size: 16pt)[Dirección, vuestro representante y los administradores. Validan cada versión.]),
     (title: [Mantener informados], accent: sinapsis,
      body: text(size: 16pt)[Personal de oficina, clientes y viticultores. Formación antes del cambio.]),
     (title: [Mantener satisfechos], accent: petroleo,

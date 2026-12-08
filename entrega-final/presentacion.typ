@@ -27,24 +27,24 @@
   author: "Itziar Morales · Samuel Porta · Javier Cejuela · Diego Herrera",
   date: "11 de diciembre de 2026",
 )
-#agenda-slide(("Qué hemos corregido", "Equipos propios o nube", "Post mortem del PUD", "¿Y con ágil?", "CoreBodega: historias y Gherkin", "Construido con IA"))
+#agenda-slide(("Qué hemos corregido", "Post mortem del PUD", "Equipos propios o nube", "¿Y con ágil?", "CoreBodega: historias y Gherkin", "Construido con IA"))
 
 // ---------------------------------------------------------------- Itziar
 #section-tag[1 · Correcciones · Itziar]
-#slide(title: [Sin comentarios del profesor: nos revisamos nosotros])[
+#slide(title: [Sin comentarios: nos revisamos nosotros])[
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.6cm,
-    pieza([Completitud], [Cada entrega frente al enunciado. *Faltaba el TCO* entero.], color: brasa, alto: 6.5cm),
+    pieza([Completitud], [Cada documento frente al encargo. *Faltaba el TCO* entero.], color: brasa, alto: 6.5cm),
     pieza([Legibilidad], [Cada diagrama a tamaño real: solapes, cruces y una secuencia ilegible.], alto: 6.5cm),
     pieza([Coherencia], [Lo mismo dicho igual en todos los documentos; versión 1.1 con los cambios.], color: sinapsis, alto: 6.5cm))
   #v(0.6cm)
   #text(size: 17pt)[#correcciones.len() correcciones, todas en un registro: qué estaba mal, qué hemos hecho y dónde.]
 ]
 #slide(title: [Algunas correcciones], fit: true)[
-  #box(width: 30cm, tabla(size: 13pt, columns: (auto, 1fr, 1fr), header: ([Entrega], [Qué estaba mal], [Qué hemos hecho]),
+  #box(width: 30cm, tabla(size: 13pt, columns: (auto, 1fr, 1fr), header: ([Documento], [Qué estaba mal], [Qué hemos hecho]),
     ..correcciones.slice(0, 6).map(((a, b, c, d)) => (a, b, c)).flatten()))
 ]
 
-#section-tag[3 · Post mortem · Itziar]
+#section-tag[2 · Post mortem · Itziar]
 #slide(title: [Post mortem del Proceso Unificado])[
   #grid(columns: (1fr, 1fr), column-gutter: 0.8cm,
     pieza([Bien], [- Casos de uso como hilo de todo
@@ -53,12 +53,12 @@
       - Supuestos escritos], color: sinapsis, alto: 8.5cm),
     pieza([Mejoraríamos], [- Una sola reunión con el cliente
       - Mucho papel y nada ejecutable
-      - Revisiones que nadie hizo (E2: un 7)
+      - Revisiones que nadie hizo
       - El TCO no tenía dueño], color: brasa, alto: 8.5cm))
 ]
 
 // ---------------------------------------------------------------- Javier
-#section-tag[2 · Coste total · Javier]
+#section-tag[3 · Coste total · Javier]
 #slide(title: [A · Equipos propios])[
   #grid(columns: (1.25fr, 1fr), column-gutter: 1cm, align: horizon,
     arq-local(size: 12pt),
@@ -108,20 +108,20 @@
   #v(0.3cm)
   #text(size: 15pt)[Sprints de 2 semanas · CoreBodega usable a finales de noviembre, no en mayo.]
 ]
-#section-tag[5 · Story map · Samuel]
+#section-tag[4 · ¿Y con ágil? · Samuel]
 #slide(title: [User Story Mapping de CoreBodega], fit: true)[
   #box(width: 34cm, usm(size: 9pt, etiqueta: 3.6cm))
 ]
 
 // ---------------------------------------------------------------- Diego
-#section-tag[6 · Historias y Gherkin · Diego]
+#section-tag[5 · Historias y Gherkin · Diego]
 #slide(title: [6 épicas, 18 historias, criterios ejecutables])[
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.6cm,
     cifra([#historias.len()], [historias \ como / quiero / para]),
     cifra([#historias.map(escenarios).sum()], [escenarios en Gherkin], color: brasa),
     cifra([#puntos(historias)], [puntos], color: petroleo))
   #v(0.5cm)
-  #text(size: 17pt)[Cada historia tiene sus criterios en lenguaje natural *y todos en Gherkin*. El documento los lee de los mismos ficheros con los que se prueba la aplicación.]
+  #text(size: 17pt)[Cada historia tiene al menos dos criterios, escritos con palabras *y también en Gherkin*. El documento los saca de los mismos ficheros con los que probamos la aplicación.]
 ]
 #slide(title: [Una historia de cerca: HU-06.3])[
   #grid(columns: (0.85fr, 1.3fr), column-gutter: 0.7cm, align: top,
@@ -129,7 +129,7 @@
     gherkin(hu-por-id("HU-06.3"), size: 10.5pt, escenario: 1))
 ]
 
-#section-tag[7 · Construido con IA · Diego]
+#section-tag[6 · Construido con IA · Diego]
 #slide(title: [El material para la IA])[
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.5cm, row-gutter: 0.5cm,
     pieza([Especificación], [`historias.yaml`, `.feature`, `dominio.md`, `arquitectura.md`], size: 14pt, alto: 5cm),
@@ -152,7 +152,7 @@
     107 scenarios passed, 0 failed, 2 skipped
   ])
   #v(0.3cm)
-  #text(size: 15pt)[El error lo cazaron las pruebas: se corrigió el `.feature`, no el código.]
+  #text(size: 15pt)[El error lo encontraron las pruebas. Arreglamos el `.feature`, no el código.]
 ]
 
 #focus-slide[Gracias \ #text(size: 22pt, weight: 500, fill: chispa)[Soluciones de IA a tu medida]]

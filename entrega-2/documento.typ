@@ -19,7 +19,7 @@
   reference: "NN-AM-002",
   version: "1.1",
   status: [Final],
-  date: "12 de noviembre de 2026 · revisado el 10 de diciembre de 2026",
+  date: "12 de noviembre de 2026 · revisado el 9 de diciembre de 2026",
   author: "Itziar Morales Rodriguez · Samuel Porta Boylan · Javier Cejuela García · Diego Herrera Rodríguez",
   short-title: [AñadaMaster · Análisis y diseño],
   chapter-break: false,
@@ -29,7 +29,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "12/11/2026", "Neuranet", [Visión, mapa de stakeholders, casos de uso con su especificación, modelo de dominio, diseño de clases, estados del pedido y diagramas de secuencia.]),
-  ("1.1", "10/12/2026", "Neuranet", [Correcciones de la entrega final: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 1.]),
 )
 #pagebreak()
 
@@ -73,7 +73,7 @@ Cada número es el mismo stakeholder en las dos figuras y en la tabla. El color 
 
 Lo que sacamos de este mapa:
 
-- *Hay que gestionar de cerca a la dirección, a vuestro representante y a los administradores.* Con ellos validamos cada entrega. A los administradores les enseñaremos las pantallas de CoreBodega antes de la vendimia, que es cuando más se usa.
+- *Hay que gestionar de cerca a la dirección, a vuestro representante y a los administradores.* Con ellos validamos cada versión. A los administradores les enseñaremos las pantallas de CoreBodega antes de la vendimia, que es cuando más se usa.
 - *El personal de oficina tiene mucho interés pero poco poder.* Les mantendremos informados y les formaremos antes del cambio, para que el sistema nuevo no les haga ir más lentos al teléfono.
 - *Hacienda y la protección de datos no participan en el día a día, pero pueden obligarnos a cambiar cosas.* Por eso las facturas y los datos personales se tienen en cuenta desde el diseño.
 

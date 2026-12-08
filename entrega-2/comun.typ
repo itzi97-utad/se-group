@@ -47,7 +47,7 @@
   ("S-08", [¿Qué se guarda de cada operación de CoreBodega?], [El empleado, la fecha y la hora, el tipo de operación (alta, modificación o baja) y el registro afectado.]),
   ("S-09", [¿Por qué datos se busca?], [Clientes por NIF o CIF, nombre o código; pedidos por número, cliente o fecha; entradas de uva por número, fecha o procedencia; empleados por nombre, DNI o código.]),
   ("S-10", [¿Quién valida las operaciones de CoreBodega?], [El mismo administrador que las introduce: validar es el último paso antes de guardar.]),
-  ("S-11", [¿El personal puede usar CoreBodega?], [No. CoreBodega es solo para administradores, como en la Entrega 1. Los administradores sí pueden usar CoreReservas.]),
+  ("S-11", [¿El personal puede usar CoreBodega?], [No. CoreBodega es solo para administradores, como en la propuesta inicial (NN-AM-001). Los administradores sí pueden usar CoreReservas.]),
   ("S-12", [¿El detalle del pedido se mete a la vez que el pedido?], [No. Primero se da de alta el pedido y después se le añaden las líneas desde Pedido Detalle, como en el menú del encargo.]),
   ("S-13", [PayPal, móvil o tablet en la bodega, producción], [Quedan fuera de esta primera versión. Se pueden añadir más adelante sin cambiar el modelo.]),
 )
