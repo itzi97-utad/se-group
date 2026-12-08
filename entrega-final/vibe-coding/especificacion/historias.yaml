@@ -1,0 +1,383 @@
+# Historias de usuario de CoreBodega (AñadaMaster)
+#
+# Fuente única: el documento de la entrega final, el User Story Mapping y la
+# aplicación generada con IA se construyen a partir de este fichero y de los
+# .feature de features/. Si cambia una historia, se cambia aquí y en su .feature.
+#
+# Campos:
+#   id         HU-<épica>.<n>
+#   epica      código de la épica del backlog (NN-AM-003, apartado 3.1)
+#   como/quiero/para   formato estándar de la historia de usuario
+#   prioridad  Imprescindible | Debería (MoSCoW reducido, como en el backlog)
+#   puntos     estimación relativa (Fibonacci) del equipo
+#   sprint     1, 2 o 3 (3 = después de los dos primeros sprints)
+#   actividad  columna del User Story Mapping
+#   cu         casos de uso de los que sale
+#   criterios  criterios de aceptación en lenguaje natural; en Gherkin, en el .feature
+
+epicas:
+  - id: EP-01
+    nombre: Acceso de usuarios
+    objetivo: Que solo entren en CoreBodega los administradores dados de alta.
+  - id: EP-06
+    nombre: Entrada de uva
+    objetivo: Registrar cada remolque y su detalle por variedad, y saber qué uva se acepta.
+  - id: EP-07
+    nombre: Personal
+    objetivo: Mantener al día los empleados, que son también los usuarios del sistema.
+  - id: EP-08
+    nombre: Registro de operaciones
+    objetivo: Saber quién hizo cada gestión en CoreBodega y cuándo.
+  - id: EP-09
+    nombre: Disponibilidad y copias
+    objetivo: No perder datos y seguir trabajando si falla un equipo.
+  - id: EP-10
+    nombre: Puesta en marcha
+    objetivo: Dejar el sistema listo para su primer uso.
+
+actividades:
+  - id: A1
+    nombre: Entrar
+    tareas: [Instalar, Iniciar y cerrar sesión]
+  - id: A2
+    nombre: Preparar la vendimia
+    tareas: [Cargar las variedades]
+  - id: A3
+    nombre: Recibir el remolque
+    tareas: [Registrar la entrada, Buscar y consultar, Corregir errores]
+  - id: A4
+    nombre: Revisar la uva
+    tareas: [Registrar el detalle, Decidir si se acepta]
+  - id: A5
+    nombre: Gestionar el personal
+    tareas: [Dar de alta, Buscar, Modificar, Dar de baja]
+  - id: A6
+    nombre: Controlar y proteger
+    tareas: [Saber quién hizo qué, Copias y caídas]
+
+sprints:
+  - n: 1
+    nombre: Sprint 1
+    objetivo: Registrar un remolque completo en vendimia y saber si su uva se acepta.
+  - n: 2
+    nombre: Sprint 2
+    objetivo: Corregir errores de la entrada de uva y gestionar al personal.
+  - n: 3
+    nombre: Siguientes sprints
+    objetivo: Consultar el registro de operaciones, copias de seguridad y redundancia.
+
+historias:
+  - id: HU-01.1
+    epica: EP-01
+    titulo: Iniciar sesión en CoreBodega
+    como: administrador
+    quiero: entrar en CoreBodega con mi usuario y mi contraseña
+    para: que cada operación quede a mi nombre
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 1
+    actividad: A1
+    cu: CU-20
+    feature: HU-01.1-iniciar-sesion.feature
+    criterios:
+      - Con un usuario y una contraseña correctos de un administrador activo, se abre el menú de CoreBodega.
+      - Con una contraseña incorrecta o un usuario que no existe, se avisa sin decir cuál de los dos falla.
+      - Un empleado dado de baja no puede entrar.
+      - Un empleado con rol personal no puede entrar en CoreBodega (S-11).
+      - Sin sesión no se puede abrir ninguna pantalla de CoreBodega.
+
+  - id: HU-01.2
+    epica: EP-01
+    titulo: Cerrar sesión
+    como: administrador
+    quiero: cerrar mi sesión al terminar
+    para: que nadie haga operaciones a mi nombre en un ordenador compartido
+    prioridad: Imprescindible
+    puntos: 1
+    sprint: 1
+    actividad: A1
+    cu: CU-20
+    feature: HU-01.2-cerrar-sesion.feature
+    criterios:
+      - Al cerrar la sesión vuelvo a la pantalla de entrada.
+      - Después de cerrarla no puedo hacer ninguna operación sin volver a entrar.
+
+  - id: HU-06.1
+    epica: EP-06
+    titulo: Registrar la entrada de un remolque
+    como: administrador
+    quiero: apuntar la fecha, la procedencia, la matrícula y una descripción de cada remolque que llega
+    para: tener constancia de la uva que entra en la bodega
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 1
+    actividad: A3
+    cu: CU-21
+    feature: HU-06.1-registrar-entrada.feature
+    criterios:
+      - Con todos los datos obligatorios y al validar, la entrada se guarda con el siguiente número.
+      - Si falta un dato obligatorio, el sistema lo señala y no guarda nada.
+      - La fecha no puede ser posterior a hoy.
+      - Si no valido, no se guarda nada.
+      - Al guardarla queda registrado quién la dio de alta (CU-26).
+
+  - id: HU-06.2
+    epica: EP-06
+    titulo: Registrar el detalle por variedad
+    como: administrador
+    quiero: añadir a una entrada una línea por variedad con su peso y su grado de azúcar
+    para: saber cuánta uva de cada tipo ha llegado
+    prioridad: Imprescindible
+    puntos: 5
+    sprint: 1
+    actividad: A4
+    cu: CU-22
+    feature: HU-06.2-registrar-detalle.feature
+    criterios:
+      - Solo se puede añadir detalle a una entrada que ya existe.
+      - Cada línea necesita una variedad del catálogo, un peso mayor que 0 y como mucho 40 000 kg, y un grado entre 0 y 35.
+      - Si una línea no es válida, no se guarda ninguna línea.
+      - Una vez validado, el detalle no se puede modificar ni ampliar (S-16).
+      - Al validar queda registrado quién lo introdujo.
+
+  - id: HU-06.3
+    epica: EP-06
+    titulo: Saber si la uva se acepta
+    como: administrador
+    quiero: que el sistema compare el grado de cada línea con el mínimo de su variedad
+    para: decidir en el momento si la uva se usa o va a abono
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 1
+    actividad: A4
+    cu: CU-22
+    feature: HU-06.3-aceptar-uva.feature
+    criterios:
+      - Si el grado llega al mínimo de la variedad (o lo supera), la línea queda aceptada.
+      - Si no llega, la línea queda como no aceptada y el sistema avisa de que esa uva va a abono.
+      - La entrada muestra el peso total, el aceptado y el que va a abono.
+
+  - id: HU-06.4
+    epica: EP-06
+    titulo: Buscar una entrada de uva
+    como: administrador
+    quiero: buscar las entradas por número, fecha o procedencia
+    para: consultarlas, completarlas o eliminarlas
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 2
+    actividad: A3
+    cu: CU-24
+    feature: HU-06.4-buscar-entrada.feature
+    criterios:
+      - Se muestran todas las entradas que coinciden, de la más reciente a la más antigua.
+      - La búsqueda por procedencia no distingue mayúsculas y acepta parte del nombre.
+      - Si no hay ninguna, el sistema lo indica y deja buscar otra vez.
+
+  - id: HU-06.5
+    epica: EP-06
+    titulo: Eliminar una entrada tirada o metida por error
+    como: administrador
+    quiero: eliminar una entrada que se ha tirado entera o que se metió mal
+    para: que los datos de la bodega sean correctos
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 2
+    actividad: A3
+    cu: CU-21
+    feature: HU-06.5-eliminar-entrada.feature
+    criterios:
+      - El sistema pide validar antes de eliminar; si no valido, la entrada sigue igual.
+      - Al eliminar una entrada se elimina también su detalle.
+      - Queda registrado quién la eliminó y cuándo, aunque la entrada ya no exista.
+      - Los números de entrada no se reutilizan.
+
+  - id: HU-06.6
+    epica: EP-06
+    titulo: Consultar una entrada con su detalle
+    como: administrador
+    quiero: ver una entrada con todas sus líneas y sus totales
+    para: comprobar lo que se registró sin poder cambiarlo por error
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 2
+    actividad: A3
+    cu: CU-24
+    feature: HU-06.6-consultar-entrada.feature
+    criterios:
+      - Se ven los datos de la entrada, cada línea con su estado y los pesos total, aceptado y a abono.
+      - Si la entrada aún no tiene detalle, se indica y se ofrece introducirlo.
+      - La consulta no permite modificar nada.
+
+  - id: HU-07.1
+    epica: EP-07
+    titulo: Dar de alta a un empleado
+    como: administrador
+    quiero: dar de alta a un empleado con sus datos personales, su código de empresa, su rol y su usuario
+    para: que pueda usar el sistema y quede identificado en lo que hace
+    prioridad: Imprescindible
+    puntos: 5
+    sprint: 2
+    actividad: A5
+    cu: CU-23
+    feature: HU-07.1-alta-empleado.feature
+    criterios:
+      - Con todos los datos válidos y al validar, el empleado queda activo.
+      - El DNI tiene que ser válido y no puede repetirse; el usuario y el código de empresa tampoco.
+      - El código de empresa sigue el formato VA y cuatro cifras.
+      - La contraseña tiene al menos 8 caracteres y nunca se guarda en claro.
+      - Queda registrado quién lo dio de alta.
+
+  - id: HU-07.2
+    epica: EP-07
+    titulo: Modificar los datos de un empleado
+    como: administrador
+    quiero: corregir los datos de un empleado
+    para: que estén al día
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 2
+    actividad: A5
+    cu: CU-23
+    feature: HU-07.2-modificar-empleado.feature
+    criterios:
+      - Al validar se guardan los cambios y queda registrado quién los hizo.
+      - Se aplican las mismas reglas que en el alta (DNI, usuario y código únicos y válidos).
+      - Si no valido, el empleado sigue igual.
+
+  - id: HU-07.3
+    epica: EP-07
+    titulo: Dar de baja a un empleado
+    como: administrador
+    quiero: dar de baja a un trabajador que deja la empresa
+    para: que ya no pueda entrar en el sistema
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 2
+    actividad: A5
+    cu: CU-23
+    feature: HU-07.3-baja-empleado.feature
+    criterios:
+      - La baja es lógica - el empleado queda inactivo y ya no puede entrar (S-04).
+      - Su historial de operaciones se conserva.
+      - Un administrador no puede darse de baja a sí mismo (S-14).
+      - Queda registrado quién hizo la baja.
+
+  - id: HU-07.4
+    epica: EP-07
+    titulo: Buscar un empleado
+    como: administrador
+    quiero: buscar empleados por nombre, DNI o código de empresa
+    para: modificarlos o darlos de baja
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 2
+    actividad: A5
+    cu: CU-25
+    feature: HU-07.4-buscar-empleado.feature
+    criterios:
+      - Se muestran todos los que coinciden, activos y dados de baja, con su estado.
+      - La búsqueda por nombre no distingue mayúsculas ni tildes y busca también en los apellidos.
+      - Si no hay ninguno, el sistema lo indica.
+
+  - id: HU-08.1
+    epica: EP-08
+    titulo: Dejar constancia de quién hace cada operación
+    como: responsable de la bodega
+    quiero: que cada alta, modificación o baja de CoreBodega guarde quién la hizo y cuándo
+    para: poder pedir explicaciones si algo está mal
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 1
+    actividad: A6
+    cu: CU-26
+    feature: HU-08.1-registrar-operacion.feature
+    criterios:
+      - Cada operación validada guarda el usuario, la fecha y la hora, el tipo, la entidad y su número (S-08).
+      - Si no se puede guardar el apunte, la operación tampoco se guarda.
+      - Las operaciones canceladas no dejan apunte.
+      - Los apuntes no se pueden modificar ni borrar desde la aplicación.
+
+  - id: HU-08.2
+    epica: EP-08
+    titulo: Consultar el registro de operaciones
+    como: administrador
+    quiero: ver el registro de operaciones filtrado por empleado o por fechas
+    para: saber quién hizo un cambio concreto
+    prioridad: Debería
+    puntos: 3
+    sprint: 3
+    actividad: A6
+    cu: CU-26
+    feature: HU-08.2-consultar-registro.feature
+    criterios:
+      - Los apuntes se muestran del más reciente al más antiguo.
+      - Se pueden filtrar por empleado y por un intervalo de fechas.
+      - Si no hay apuntes con ese filtro, se indica.
+
+  - id: HU-09.1
+    epica: EP-09
+    titulo: Hacer copias de seguridad
+    como: responsable de la bodega
+    quiero: que se haga una copia de seguridad de los datos cada día
+    para: no perder la información si falla un equipo
+    prioridad: Imprescindible
+    puntos: 3
+    sprint: 3
+    actividad: A6
+    cu: Encargo y acta
+    feature: HU-09.1-copias.feature
+    criterios:
+      - La copia guarda todos los datos y se puede restaurar.
+      - Cada copia lleva la fecha y la hora en su nombre.
+      - Se conservan las 30 copias más recientes.
+
+  - id: HU-09.2
+    epica: EP-09
+    titulo: Seguir trabajando si falla el servidor central
+    como: administrador
+    quiero: seguir trabajando si se cae el servidor central
+    para: que la vendimia no se pare
+    prioridad: Imprescindible
+    puntos: 5
+    sprint: 3
+    actividad: A6
+    cu: Encargo y acta
+    feature: HU-09.2-redundancia.feature
+    criterios:
+      - Si se cae el servidor central, en menos de 15 minutos se trabaja con el de respaldo.
+      - No se pierde ninguna operación validada antes de la caída.
+
+  - id: HU-10.1
+    epica: EP-10
+    titulo: Crear el primer administrador al instalar
+    como: técnico de Neuranet
+    quiero: crear el primer administrador al instalar el sistema
+    para: que la bodega pueda empezar a dar de alta al resto (S-06)
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 1
+    actividad: A1
+    cu: S-06
+    feature: HU-10.1-primer-administrador.feature
+    criterios:
+      - Si no hay empleados, la instalación crea un administrador activo.
+      - Si ya hay algún administrador, la instalación no crea otro.
+      - Se aplican las mismas reglas de datos que en el alta de empleados.
+
+  - id: HU-10.2
+    epica: EP-10
+    titulo: Cargar las variedades y su grado mínimo
+    como: técnico de Neuranet
+    quiero: cargar las variedades de uva con su grado mínimo desde un fichero que nos da la bodega
+    para: que el sistema pueda decidir qué uva se acepta
+    prioridad: Imprescindible
+    puntos: 2
+    sprint: 1
+    actividad: A2
+    cu: S-17
+    feature: HU-10.2-variedades.feature
+    criterios:
+      - Cada variedad tiene un nombre único y un grado mínimo entre 0 y 35.
+      - Si una línea del fichero no es válida, no se carga ninguna y se dice qué línea falla.
+      - Si una variedad ya existe, se actualiza su grado mínimo.

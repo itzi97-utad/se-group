@@ -1,0 +1,4 @@
+flask>=3.0
+sqlalchemy>=2.0
+behave>=1.2.6
+pytest>=8.0

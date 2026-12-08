@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>MateriaPrima</h1>
+<a class="boton" href="{{ url_for('pantallas.nueva_entrada') }}" data-accion="ingresar">Ingresar entrada</a>
+<form method="get">
+  <label>Buscar por
+    <select name="criterio">{% for c in ['número', 'fecha', 'procedencia'] %}<option{% if c == criterio %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  </label>
+  <input name="valor" value="{{ valor }}"> <button type="submit">Buscar</button>
+</form>
+<table id="detalle">
+  <tr><th>Número</th><th>Fecha</th><th>Procedencia</th><th>Matrícula</th><th>Peso (kg)</th><th></th></tr>
+  {% for e in entradas or [] %}
+  <tr><td>{{ e['número'] }}</td><td>{{ e.fecha }}</td><td>{{ e.procedencia }}</td><td>{{ e['matrícula'] }}</td><td>{{ e.total }}</td>
+      <td><a href="{{ url_for('pantallas.entrada', numero=e['número']|int) }}">Consultar</a>
+        {% if not e.detalle %} · <a href="{{ url_for('pantallas.detalle', numero=e['número']|int) }}" data-accion="introducir-detalle">Detalle</a>{% endif %}
+        · <a href="{{ url_for('pantallas.eliminar_entrada', numero=e['número']|int) }}" data-accion="eliminar">Eliminar</a></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

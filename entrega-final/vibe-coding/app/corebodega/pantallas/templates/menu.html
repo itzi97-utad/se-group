@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<nav class="menu" data-pantalla="menu">
+  <a class="opcion-menu" href="{{ url_for('pantallas.materia_prima') }}">MateriaPrima</a>
+  <a class="opcion-menu" href="{{ url_for('pantallas.personal') }}">Personal</a>
+  <a class="opcion-menu" href="{{ url_for('pantallas.materia_prima') }}#detalle">Detalle Materia Prima</a>
+  <a class="opcion-menu" href="{{ url_for('pantallas.registro') }}">Registro de operaciones</a>
+  <a class="opcion-menu" href="{{ url_for('pantallas.salir') }}">Cerrar sesión</a>
+</nav>
+{% endblock %}

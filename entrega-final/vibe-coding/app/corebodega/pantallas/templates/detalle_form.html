@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Detalle de la entrada {{ numero }}</h1>
+<p>Una línea por variedad. Las filas vacías no se tienen en cuenta.</p>
+<form method="post">
+  <table>
+    <tr><th>Variedad</th><th>Peso (kg)</th><th>Grado (°Bx)</th></tr>
+    {% for _ in filas %}<tr><td><input name="variedad"></td><td><input name="peso"></td><td><input name="grado"></td></tr>{% endfor %}
+  </table>
+  <button type="submit">Revisar</button>
+</form>
+{% endblock %}

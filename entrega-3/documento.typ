@@ -15,9 +15,9 @@
   client: [Bodegas Viña Alcorza],
   project: [AñadaMaster],
   reference: "NN-AM-003",
-  version: "1.0",
+  version: "1.1",
   status: [Final],
-  date: "3 de diciembre de 2026",
+  date: "3 de diciembre de 2026 · revisado el 10 de diciembre de 2026",
   author: "Itziar Morales Rodriguez · Samuel Porta Boylan · Javier Cejuela García · Diego Herrera Rodríguez",
   short-title: [AñadaMaster · Método y plan],
   chapter-break: false,
@@ -25,6 +25,11 @@
 #let tabla(..a) = { set par(justify: false); set text(size: 9.5pt); neuranet-table(..a) }
 
 #outline(title: [Índice], depth: 2)
+#v(1cm)
+#version-history(
+  ("1.0", "03/12/2026", "Neuranet", [Modelo Vendimia, backlog con las historias de EP-06 y Proceso Unificado.]),
+  ("1.1", "10/12/2026", "Neuranet", [Correcciones de la entrega final: ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
+)
 #pagebreak()
 
 = Qué hay en este documento
@@ -91,13 +96,20 @@ Elegimos la entrada de uva porque es lo más propio de una bodega, se concentra 
 
 #for h in historias { tarjeta-historia(h) }
 
-Como ejemplo, así quedaría un criterio de HU-06.3 en Gherkin antes de construirla:
+Como ejemplo, así queda un criterio de HU-06.3 en Gherkin antes de construirla (todos los criterios de CoreBodega están en Gherkin en la entrega final, NN-AM-004):
 
-```
-Dado que la variedad tiene un grado mínimo
-Cuando valido una línea con un grado inferior
-Entonces la línea se guarda como no aceptada y el sistema me avisa
-```
+#block(breakable: false)[
+```gherkin
+# language: es
+Escenario: La uva que no llega al grado mínimo va a abono
+  Dado que la variedad "Garnacha" tiene un grado mínimo de 22.0
+  Cuando introduzco el detalle de la entrada 1:
+    | variedad | peso | grado |
+    | Garnacha | 1200 | 20.0  |
+  Y valido la operación
+  Entonces la línea queda como no aceptada
+  Y veo el mensaje "Hay uva que no llega al grado mínimo: va a abono"
+```]
 
 El grado mínimo de cada variedad no tiene una opción de menú en el encargo: suponemos que se carga al instalar el sistema y lo confirmaremos con vosotros.
 
@@ -202,6 +214,8 @@ Cada caso de uso tiene su especificación completa (actor, precondiciones, flujo
     figure(sequence-diagram(a, max-height: 21cm), caption: [#s.opcion (#s.cu), parte 1.])
     pagebreak(weak: true)
     figure(sequence-diagram(b, max-height: 22cm, number-from: n + 1), caption: [#s.opcion (#s.cu), parte 2.])
+  } else if s.at("apaisada", default: false) {
+    page(flipped: true, figure(sequence-diagram(s.d, max-height: 14.5cm), caption: [#s.opcion (#s.cu).]))
   } else {
     figure(sequence-diagram(s.d, max-height: 20cm), caption: [#s.opcion (#s.cu).])
   }

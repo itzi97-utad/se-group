@@ -123,7 +123,7 @@
         "id": "962ebff9c04e",
         "type": "class",
         "x": 760,
-        "y": 300,
+        "y": 270,
         "label": "LineaPedido",
         "attrs": [
           "- cantidad: int",
@@ -203,8 +203,8 @@
       {
         "id": "10ec28bf4393",
         "type": "class",
-        "x": 720,
-        "y": 690,
+        "x": 600,
+        "y": 900,
         "label": "ControlFactura",
         "attrs": [],
         "ops": [
@@ -217,8 +217,8 @@
       {
         "id": "d7105ae2272c",
         "type": "enum",
-        "x": 1100,
-        "y": 640,
+        "x": 760,
+        "y": 690,
         "label": "EstadoPedido",
         "stereotype": "enumeration",
         "attrs": [

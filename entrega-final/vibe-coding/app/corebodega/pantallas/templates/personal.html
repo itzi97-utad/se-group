@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Personal</h1>
+<a class="boton" href="{{ url_for('pantallas.nuevo_empleado') }}" data-accion="ingresar">Ingresar empleado</a>
+<form method="get">
+  <label>Buscar por
+    <select name="criterio">{% for c in ['nombre', 'DNI', 'código de empresa'] %}<option{% if c == criterio %} selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  </label>
+  <input name="valor" value="{{ valor }}"> <button type="submit">Buscar</button>
+</form>
+<table>
+  <tr><th>Usuario</th><th>Nombre</th><th>Apellidos</th><th>DNI</th><th>Código</th><th>Rol</th><th>Activo</th><th></th></tr>
+  {% for e in empleados or [] %}
+  <tr><td>{{ e.usuario }}</td><td>{{ e.nombre }}</td><td>{{ e.apellidos }}</td><td>{{ e.DNI }}</td><td>{{ e['código de empresa'] }}</td><td>{{ e.rol }}</td><td>{{ e.activo }}</td>
+      <td><a href="{{ url_for('pantallas.empleado', usuario=e.usuario) }}" data-accion="modificar">Modificar</a>
+        {% if e.activo == 'sí' %} · <a href="{{ url_for('pantallas.baja_empleado', usuario=e.usuario) }}" data-accion="eliminar">Dar de baja</a>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

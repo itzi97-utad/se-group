@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section data-pantalla="entrar">
+  <h1>Entrar en CoreBodega</h1>
+  <form method="post" action="{{ url_for('pantallas.entrar') }}">
+    <label>Usuario <input name="usuario" autocomplete="username" required></label>
+    <label>Contraseña <input name="contraseña" type="password" autocomplete="current-password"></label>
+    <button type="submit">Entrar</button>
+  </form>
+</section>
+{% endblock %}

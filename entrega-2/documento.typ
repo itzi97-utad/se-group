@@ -17,9 +17,9 @@
   client: [Bodegas Viña Alcorza],
   project: [AñadaMaster],
   reference: "NN-AM-002",
-  version: "1.0",
+  version: "1.1",
   status: [Final],
-  date: "12 de noviembre de 2026",
+  date: "12 de noviembre de 2026 · revisado el 10 de diciembre de 2026",
   author: "Itziar Morales Rodriguez · Samuel Porta Boylan · Javier Cejuela García · Diego Herrera Rodríguez",
   short-title: [AñadaMaster · Análisis y diseño],
   chapter-break: false,
@@ -29,6 +29,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "12/11/2026", "Neuranet", [Visión, mapa de stakeholders, casos de uso con su especificación, modelo de dominio, diseño de clases, estados del pedido y diagramas de secuencia.]),
+  ("1.1", "10/12/2026", "Neuranet", [Correcciones de la entrega final: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 1.]),
 )
 #pagebreak()
 
@@ -42,7 +43,7 @@ En la propuesta inicial (NN-AM-001) os presentamos Neuranet y los casos de uso d
   (title: [Modelos UML], accent: sinapsis, body: [Casos de uso, clases, estados y secuencias.]),
 )
 
-Todo parte de lo que hablamos en la reunión del 16 de octubre (acta NN-AM-ACT-01). Algunas dudas quedaron abiertas. Para poder avanzar hemos supuesto la respuesta más razonable y la hemos marcado con un código (S-01, S-02…). Están todas juntas en el @supuestos, para que nos digáis si estáis de acuerdo.
+Todo parte de lo que hablamos en la reunión del 16 de octubre (acta NN-AM-ACT-01). Algunas dudas quedaron abiertas. Para poder avanzar hemos supuesto la respuesta más razonable y la hemos marcado con un código (S-01, S-02…). Están todas juntas al final de los casos de uso (@supuestos), para que nos digáis si estáis de acuerdo.
 
 = Visión del producto
 
@@ -158,6 +159,13 @@ Hay un diagrama por opción del menú. Cada uno muestra, paso a paso, qué pasa 
 En todos aparecen las mismas piezas: el usuario, la *pantalla* (_boundary_), el *control* de esa opción, las *entidades* del modelo y la *base de datos*. Los recuadros `ref` remiten a otro caso de uso (por ejemplo, buscar un cliente), que no se repite en cada diagrama.
 
 #for (i, s) in secuencias.enumerate() {
+  if s.at("apaisada", default: false) {
+    // muchas líneas de vida: en vertical no se leía, va en una página apaisada
+    page(flipped: true, [== #s.opcion (#s.cu)
+      #s.texto
+      #figure(sequence-diagram(s.d, max-height: 13.5cm), caption: [Secuencia de la opción #s.opcion (#s.cu).])])
+    continue
+  }
   pagebreak(weak: true)
   [== #s.opcion (#s.cu)]
   s.texto

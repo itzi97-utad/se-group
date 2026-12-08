@@ -29,7 +29,7 @@
       {
         "id": "e121688435f6",
         "type": "class",
-        "x": 420,
+        "x": 470,
         "y": 0,
         "label": "ControlDetalleMP",
         "attrs": [],
@@ -76,7 +76,7 @@
       {
         "id": "caeeadf9b5d8",
         "type": "class",
-        "x": 470,
+        "x": 560,
         "y": 270,
         "label": "RegistroOperacion",
         "attrs": [

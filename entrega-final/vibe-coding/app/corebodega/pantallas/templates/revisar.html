@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<p>Revisa los datos. No se guarda nada hasta que pulses <strong>Validar</strong>.</p>
+<table>
+  {% for k, v in datos.items() if not k.startswith('_') %}
+    {% if k == 'lineas' %}
+      <tr><th>Variedad</th><th>Peso (kg)</th><th>Grado (°Bx)</th></tr>
+      {% for l in v %}<tr><td>{{ l.variedad }}</td><td>{{ l.peso }}</td><td>{{ l.grado }}</td></tr>{% endfor %}
+    {% else %}
+      <tr><th>{{ k }}</th><td>{{ v }}</td></tr>
+    {% endif %}
+  {% endfor %}
+</table>
+<form method="post" action="{{ url_for('pantallas.validar') }}">
+  <button name="decision" value="validar" data-accion="validar">Validar</button>
+  <button name="decision" value="cancelar" data-accion="cancelar" class="secundario">Cancelar</button>
+</form>
+{% endblock %}

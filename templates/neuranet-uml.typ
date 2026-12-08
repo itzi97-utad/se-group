@@ -631,12 +631,15 @@
   let st = d.data.stakeholders
   let s = side / 1pt
   let L = 26.0   // margen para los ejes
+  // Los títulos de los cuadrantes de abajo van abajo, para no tapar a los
+  // stakeholders que quedan cerca de la línea del medio
   let q(x, y, title, sub, fill) = place(top + left, dx: (L + x) * 1pt, dy: y * 1pt,
-    rect(width: s / 2 * 1pt, height: s / 2 * 1pt, fill: fill, stroke: 0.6pt + white, inset: 7pt, {
+    rect(width: s / 2 * 1pt, height: s / 2 * 1pt, fill: fill, stroke: 0.6pt + white, inset: 7pt,
+      align(if y > 0 { bottom } else { top }, {
       set par(leading: 0.3em)
       text(size: size * 1.15, weight: 700, fill: petroleo, title); linebreak()
       text(size: size * 0.95, fill: muted, sub)
-    }))
+    })))
   box(width: (s + L + 4) * 1pt, height: (s + L) * 1pt, {
     q(0, 0, [Mantener satisfechos], [Context setters · blockers], rgb("#EEF4F4"))
     q(s / 2, 0, [Gestionar de cerca], [Champions · drivers], rgb("#FCE9E1"))
@@ -686,13 +689,6 @@
       let w = measure(t).width / 1pt
       place(top + left, dx: (if v.at(0) > 0 { v.at(0) - w } else { 0 }) * 1pt, dy: (if v.at(1) > 0 { v.at(1) - 10 } else { 0 }) * 1pt, t)
     }
-    // anillos: el nombre de cada uno arriba, en el eje
-    for r in range(4) {
-      let r0 = if r == 0 { 9.0 } else { R.at(r - 1) }
-      let t = text(size: size * 0.75, fill: muted, ring-names.at(r))
-      let w = measure(t).width / 1pt
-      place(top + left, dx: (c + 3) * 1pt, dy: (c - (r0 + R.at(r)) / 2 - (if r == 0 { -6 } else { 3 })) * 1pt, t)
-    }
     for (k, ang) in sectors {
       for r in range(4) {
         let grp = st.enumerate().filter(((i, x)) => x.sector == k and x.ring == r)
@@ -706,6 +702,9 @@
       }
     }
   })
+  // los nombres de los anillos van debajo: dentro de la cebolla los tapaban los puntos
+  linebreak()
+  align(center, text(size: size * 0.95, fill: muted)[Anillos, de dentro afuera: #ring-names.map(lower).join[ › ]])
 }
 
 // Leyenda de colores (actitud)

@@ -64,8 +64,8 @@
       {
         "id": "ef1d4832d4f4",
         "type": "class",
-        "x": 490,
-        "y": 170,
+        "x": 700,
+        "y": 0,
         "label": "Producto",
         "attrs": [
           "codigo",
@@ -81,7 +81,7 @@
       {
         "id": "7f5432407a9e",
         "type": "class",
-        "x": 240,
+        "x": 120,
         "y": 200,
         "label": "Cliente",
         "attrs": [
@@ -98,8 +98,8 @@
       {
         "id": "b4d1f77142ad",
         "type": "enum",
-        "x": 0,
-        "y": 180,
+        "x": 490,
+        "y": 200,
         "label": "EstadoPedido",
         "stereotype": "enumeration",
         "attrs": [

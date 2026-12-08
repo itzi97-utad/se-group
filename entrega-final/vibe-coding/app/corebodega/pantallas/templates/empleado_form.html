@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ 'Modificar a ' ~ e.usuario if e else 'Alta de empleado' }}</h1>
+<form method="post">
+  {% for c in campos %}
+    {% if c == 'rol' %}
+      <label>rol <select name="rol"><option></option>{% for r in ['administrador', 'personal'] %}<option{% if e.rol == r %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+    {% elif c == 'contraseña' %}
+      <label>contraseña <input name="contraseña" type="password" autocomplete="new-password"{% if e %} placeholder="Vacía: no cambia"{% endif %}></label>
+    {% else %}
+      <label>{{ c }} <input name="{{ c }}" value="{{ e[c] if e else '' }}"></label>
+    {% endif %}
+  {% endfor %}
+  <button type="submit">Revisar</button>
+  <a class="boton secundario" href="{{ url_for('pantallas.personal') }}">Volver</a>
+</form>
+{% endblock %}

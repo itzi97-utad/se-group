@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Nueva entrada de uva</h1>
+<form method="post">
+  <label>Fecha <input name="fecha" type="date"></label>
+  <label>Procedencia <input name="procedencia"></label>
+  <label>Matrícula <input name="matrícula"></label>
+  <label>Descripción <input name="descripción"></label>
+  <button type="submit">Revisar</button>
+  <a class="boton secundario" href="{{ url_for('pantallas.materia_prima') }}">Volver</a>
+</form>
+{% endblock %}

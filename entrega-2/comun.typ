@@ -27,7 +27,7 @@
    texto: [Se eligen uno o varios pedidos confirmados del mismo cliente; la factura calcula sus importes, los pedidos pasan a facturados y la factura se guarda y se imprime.]),
   (cu: "CU-21", opcion: [MateriaPrima], d: json("/diagramas/sequence-materia-prima-aa59e3.json"),
    texto: [Ingresar y eliminar entradas de uva. Cada operación deja un registro con el administrador que la hizo (CU-26).]),
-  (cu: "CU-22", opcion: [Detalle Materia Prima], d: json("/diagramas/sequence-detalle-materia-prima-7bf47b.json"),
+  (cu: "CU-22", opcion: [Detalle Materia Prima], d: json("/diagramas/sequence-detalle-materia-prima-7bf47b.json"), apaisada: true,
    texto: [Una línea por variedad. Cada línea se compara con el grado mínimo de su variedad para saber si la uva se acepta o va a abono.]),
   (cu: "CU-23", opcion: [Personal], d: json("/diagramas/sequence-empleado-316de7.json"),
    texto: [Alta, modificación y baja de empleados. La baja es lógica (S-04): el empleado ya no puede entrar, pero su historial de operaciones se conserva.]),
