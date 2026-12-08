@@ -81,12 +81,20 @@
 
 #section-tag[3 · Proceso Unificado]
 #slide(title: [Planificación], fit: true)[#box(width: 24cm, gantt(row-height: 0.8cm, label-size: 11pt, day-label-size: 10pt, label-width: 9cm))]
-#slide(title: [Cuatro fases])[
-  #tabla(size: 17pt, columns: (auto, 1fr, 1.8fr, 1fr), header: ([Fase], [Hito], [Artefactos], [Estado]), ..fases.flatten())
+#slide(title: [Cuatro fases en 25 semanas])[
+  #tabla(size: 17pt, columns: (auto, auto, 1fr, 1fr), header: ([Fase], [Semanas], [Hito], [Estado]), ..fases.flatten())
+  #v(0.4cm)
+  #text(size: 15pt)[850 h de desarrollo · 4 personas × 15 h/semana · en uso a finales de marzo, 6 meses antes de la vendimia.]
 ]
-#slide(title: [Casos de uso · CoreReservas], fit: true)[#usecase-diagram(reservas, max-scale: 3)]
+#slide(title: [Inicio · artefactos])[
+  #grid(columns: (1fr, 1fr), column-gutter: 0.8cm, align: horizon,
+    tabla-artefactos("inicio", size: 13pt), usecase-diagram(reservas, max-scale: 1.5))
+]
 #slide(title: [Casos de uso · CoreBodega], fit: true)[#usecase-diagram(bodega, max-scale: 3)]
-#slide(title: [Clases de diseño · CoreReservas], fit: true)[#class-diagram(diseno-reservas, max-scale: none, size: 8.5pt)]
+#slide(title: [Elaboración · artefactos])[
+  #grid(columns: (1fr, 1fr), column-gutter: 0.8cm, align: horizon,
+    tabla-artefactos("elaboracion", size: 13pt), componentes(size: 12pt))
+]
 #slide(title: [Secuencia · Factura (CU-06)], fit: true)[#sequence-two-columns(secuencias.at(4).d)]
 #slide(title: [Elaboración: arquitectura])[
   #grid(columns: (1fr, 1.3fr), column-gutter: 1cm, align: horizon, componentes(size: 13pt), despliegue(size: 13pt))
@@ -95,19 +103,19 @@
 #section-tag[3 · Proceso Unificado]
 #slide(title: [Construcción (planificada)])[
   #tabla(size: 16pt, columns: (auto, 1fr, 2fr), header: ([Iteración], [Cuándo], [Se da por buena si…]),
-    [C1], [febrero], [Se puede entrar y gestionar productos y clientes.],
-    [C2], [marzo y abril], [Un pedido llega desde la reserva hasta la factura.],
-    [C3], [mayo], [Se registra un remolque completo y quién lo hizo.])
+    [C1], [semanas 14–16], [Se puede entrar y gestionar productos y clientes.],
+    [C2], [semanas 17–19], [Un pedido llega desde la reserva hasta la factura.],
+    [C3], [semanas 20–22], [Se registra un remolque completo y quién lo hizo.])
   #v(0.5cm)
   #tabla-pruebas(size: 13pt)
 ]
 #section-tag[3 · Proceso Unificado]
 #slide(title: [Transición y siguientes pasos])[
   #grid(columns: (1fr, 1fr), column-gutter: 0.8cm,
-    pieza([Transición · junio y julio], [- Instalar y cargar datos iniciales
-      - Pruebas de aceptación con casos reales
-      - Formación y manual
-      - Mantener la aplicación actual hasta la aceptación], alto: 7.5cm),
+    pieza([Transición · semanas 23 y 24], [- Plan de despliegue y carga de datos
+      - Pruebas de aceptación con la bodega
+      - Manual de usuario y formación
+      - Versión final y acta de aceptación], alto: 7.5cm),
     pieza([Lo siguiente], [- Arquitectura ejecutable
       - Estudio de coste total: local o nube
       - Reunión para confirmar los supuestos], color: brasa, alto: 7.5cm))

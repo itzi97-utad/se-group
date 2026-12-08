@@ -167,11 +167,11 @@ Para compararlo con el PUD hemos elegido *Scrum*, que es el método ágil más u
 
 #list(..definicion-hecho)
 
-*Plan.* Aquí el orden lo marcan el valor y el riesgo, no las fases. Empezaríamos por CoreBodega, porque tiene que estar lista para la vendimia y es lo más propio de la bodega. Así quedaría bastante margen antes de septiembre:
+*Plan.* Aquí el orden lo marcan el valor y el riesgo, no las fases. Empezaríamos por CoreBodega, porque tiene que estar lista para la vendimia y es lo más propio de la bodega. Usamos las mismas 25 semanas que el plan del PUD para poder compararlos:
 
-#figure(plan-agil(label-width: 5.6cm), caption: [Plan con Scrum: sprints de 2 semanas desde octubre de 2026.])
+#figure(plan-agil(label-width: 5.6cm), caption: [Plan con Scrum: sprints de 2 semanas, por semanas desde el 5 de octubre de 2026. Las semanas 12 y 13 son Navidad.])
 
-Con el Gantt del PUD (NN-AM-003, §4.1) la bodega no tendría CoreBodega hasta mayo. Con Scrum la habría usado a finales de noviembre, y nos habría dicho mucho antes qué no le encajaba.
+Con el Gantt del PUD (NN-AM-003, §4.1) la bodega no tendría CoreBodega hasta marzo. Con Scrum la habría usado a finales de noviembre, y nos habría dicho mucho antes qué no le encajaba.
 
 == Qué habríamos ganado y qué perdido
 

@@ -102,11 +102,11 @@
     ..cambios-agil.slice(0, 6).map(((a, b, c)) => (strong(a), b, c)).flatten()))
 ]
 #slide(title: [Cómo lo habríamos hecho], fit: true)[
-  #box(width: 30cm, grid(columns: (1fr, 1.2fr), column-gutter: 1cm,
+  #box(width: 30cm, grid(columns: (0.75fr, 2fr), column-gutter: 0.8cm, align: horizon,
     tabla(size: 14pt, columns: (auto, auto), header: ([Rol], [Quién]), ..roles-scrum.map(((a, b, c)) => (a, b)).flatten()),
-    plan-agil(row-height: 0.75cm, label-size: 11pt, day-label-size: 10pt, label-width: 8cm)))
+    plan-agil(row-height: 0.8cm, label-size: 11pt, day-label-size: 8.5pt, label-width: 7.2cm)))
   #v(0.3cm)
-  #text(size: 15pt)[Sprints de 2 semanas · CoreBodega usable a finales de noviembre, no en mayo.]
+  #text(size: 15pt)[Sprints de 2 semanas · CoreBodega usable a finales de noviembre, no en marzo.]
 ]
 #section-tag[4 · ¿Y con ágil? · Samuel]
 #slide(title: [User Story Mapping de CoreBodega], fit: true)[

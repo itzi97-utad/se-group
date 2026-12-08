@@ -70,7 +70,7 @@ Del PUD solo hemos cerrado la fase de Inicio. De Elaboración tenemos el anális
   [*Disciplinas de apoyo.* Control de versiones y gestión de la configuración desde el primer día.],
   [*Coherencia cara.* Con 15 casos de uso, 4 diagramas de clases y 8 secuencias, cada cambio del cliente obliga a revisar varios diagramas.],
   [*Documentación útil para el cliente.* Las especificaciones y los supuestos le dejan ver qué entendimos.],
-  [*Plan rígido.* El Gantt da la primera versión usable en mayo de 2027, muy cerca de la vendimia, sin margen si algo falla.],
+  [*Plan mal medido y rígido.* El primer Gantt duraba casi un año porque no lo cuadramos con las horas. Ya está corregido (25 semanas), pero sigue fijado al principio: la bodega no ve nada funcionando hasta enero.],
 )
 
 = Acuerdos

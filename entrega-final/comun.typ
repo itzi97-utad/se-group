@@ -123,6 +123,8 @@
 // ---------------- Registro de correcciones ----------------
 #let correcciones = (
   ([NN-AM-001], [Faltaba el estudio de coste total (TCO). Lo pedíais en el encargo, pero se nos quedó fuera de la propuesta inicial.], [Estudio completo: dos alternativas con su arquitectura y su diagrama, costes a 3 años con precios reales y recomendación.], [Este documento, @tco]),
+  ([NN-AM-003], [El plan del PUD duraba casi un año (de septiembre a agosto), contado en meses. No cuadraba con las 850 horas de desarrollo del estudio de coste.], [Gantt nuevo de 25 semanas, contado en semanas: 4 personas a unas 15 h por semana. El sistema queda en uso en marzo, seis meses antes de la vendimia.], [NN-AM-003 §4.1 · §4.4 · §4.5]),
+  ([NN-AM-003], [Los artefactos de cada fase eran una lista mezclada en una celda, sin decir dónde estaban ni si estaban hechos. En la presentación solo se veía esa tabla.], [Tabla de artefactos por fase con su nombre del PUD, dónde está cada uno y su estado. En la presentación, una diapositiva por fase con sus artefactos y un ejemplo real.], [NN-AM-003 §4.1 · presentación]),
   ([NN-AM-002 · 003], [Mapa de stakeholders: los títulos «Monitorizar» y «Mantener informados» y los nombres de los anillos de la cebolla quedaban tapados por los puntos.], [Títulos de los cuadrantes de abajo en la parte inferior, nombres de los anillos en una leyenda y dos stakeholders recolocados para que no se pisen.], [NN-AM-002 §3 · NN-AM-003 §4.2.3]),
   ([NN-AM-002], [Modelo de dominio de CoreReservas: la etiqueta «recibe» quedaba debajo de _EstadoPedido_.], [Clases reordenadas: Producto junto a LineaPedido y el enumerado aparte, sin cruces.], [NN-AM-002 §5.1]),
   ([NN-AM-002], [Diseño de CoreReservas: _ControlFactura_ tapaba la composición Pedido–LineaPedido. Diseño de CoreBodega: una dependencia cruzaba _MateriaPrima_.], [Cajas recolocadas; ninguna línea atraviesa una clase.], [NN-AM-002 §6.1]),
@@ -265,11 +267,11 @@
 
 // ---------------- Ágil (Scrum) ----------------
 #let cambios-agil = (
-  ([Planificación], [Gantt por fases, fijado al principio (Inicio → Transición).], [Backlog ordenado por valor y sprints de 2 semanas; un plan de entregas que se revisa en cada sprint.]),
+  ([Planificación], [Gantt por fases de 25 semanas, fijado al principio (Inicio → Transición).], [Backlog ordenado por valor y sprints de 2 semanas; un plan de entregas que se revisa en cada sprint.]),
   ([Requisitos], [15 casos de uso con su especificación completa antes de diseñar.], [Épicas e historias; los criterios en Gherkin se escriben justo antes de construir cada historia.]),
   ([Documentación], [Dominio, diseño, 8 secuencias y estados de todo el sistema.], [Lo que ayuda a decidir: dominio, arquitectura y criterios ejecutables. Las secuencias solo para lo difícil (factura, detalle de la uva).]),
   ([Cliente], [Una reunión de requisitos; las dudas se cubrieron con 13 supuestos.], [Revisión del sprint cada 2 semanas con el representante de la bodega: las dudas se resuelven con el programa delante.]),
-  ([Primera versión usable], [Al final de Construcción 3 (mayo 2027).], [Al final del sprint 2 (noviembre 2026): CoreBodega básico.]),
+  ([Primera versión usable], [Al final de Construcción 1 (enero 2027); CoreBodega, al final de Construcción 3 (marzo).], [Al final del sprint 2 (noviembre 2026): CoreBodega básico.]),
   ([Pruebas], [Al final de cada iteración y de la fase.], [En cada historia: la definición de hecho exige que pasen sus escenarios.]),
   ([Riesgos], [Lista de riesgos en Inicio; la arquitectura ejecutable, en Elaboración.], [Sprint 0 con la arquitectura mínima; impedimentos a la vista cada día.]),
   ([Contrato], [Precio cerrado por proyecto.], [Precio por sprint, o cerrado con alcance que se puede cambiar por historias del mismo tamaño.]),
@@ -300,18 +302,17 @@
 )
 
 #let plan-agil(label-width: 5.2cm, ..args) = timeline(
-  total-days: 12,
-  labels: ("sep", "oct", "nov", "dic", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago"),
-  groups: (("2026", 4), ("2027", 8)),
+  total-days: 25,
+  labels: range(1, 26).map(str),
+  groups: (("oct 2026", 4), ("nov", 5), ("dic", 4), ("ene 2027", 4), ("feb", 4), ("mar", 4)),
   rows: (
-    ([Sprint 0: visión, backlog, arquitectura], 1, 1, "planned"),
-    ([Sprints 1–2: CoreBodega básico], 2, 3, "planned"),
-    ([Sprints 3–4: personal, registro, copias], 3, 4, "planned"),
-    ([Sprints 5–8: clientes, productos, pedidos], 5, 6, "planned"),
-    ([Sprints 9–11: facturas y redundancia], 7, 8, "planned"),
-    ([Sprints 12–13: formación y ajustes], 9, 9, "planned"),
-    ([Margen antes de la vendimia], 10, 11, "planned"),
-    ([Vendimia (sistema en uso)], 12, 12, "milestone"),
+    ([Sprint 0: visión, backlog, arquitectura], 1, 3, "planned"),
+    ([Sprints 1–2: CoreBodega básico], 4, 7, "planned"),
+    ([Sprints 3–4: personal, registro, copias], 8, 11, "planned"),
+    ([Sprints 5–7: clientes, productos, pedidos], 14, 19, "planned"),
+    ([Sprints 8–9: facturas y redundancia], 20, 23, "planned"),
+    ([Sprint 10: formación y ajustes], 24, 25, "planned"),
+    ([Sistema en uso], 25, 25, "milestone"),
   ),
   label-width: label-width,
   ..(day-label-size: 7.5pt) + args.named(),

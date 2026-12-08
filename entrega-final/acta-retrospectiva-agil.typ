@@ -91,7 +91,7 @@ Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). 
   [Calidad comprobada leyendo diagramas.], [Calidad comprobada ejecutando los criterios.],
 )
 
-*Qué concluimos.* Scrum con las puertas de Vendimia. Para un proyecto como AñadaMaster lo tenemos claro. Pero del PUD nos quedaríamos con dos cosas que nos han hecho falta igual: empezar por los casos de uso y tener un modelo de dominio.
+*Qué concluimos.* Para un proyecto como AñadaMaster nos quedamos con Scrum y las puertas de Vendimia. Del PUD mantendríamos dos cosas que nos han hecho falta igual: empezar por los casos de uso y tener un modelo de dominio.
 
 = Acciones para el siguiente sprint
 #neuranet-table(

@@ -51,7 +51,7 @@ Antes de entrar en los detalles, esta es la idea de AñadaMaster en pocas línea
 
 #vision-pitch(vision)
 
-Dicho de otra forma: hoy, si el ordenador de la oficina falla, la bodega no puede tomar pedidos. Con AñadaMaster los pedidos, las facturas y la entrada de uva están en un sistema que sigue funcionando aunque falle un equipo, y que está hecho para cómo trabajáis vosotros.
+Hoy, si el ordenador de la oficina falla, la bodega no puede tomar pedidos. Con AñadaMaster los pedidos, las facturas y la entrada de uva están en un sistema que sigue funcionando aunque falle un equipo, y que está hecho para cómo trabajáis vosotros.
 
 = Mapa de stakeholders
 

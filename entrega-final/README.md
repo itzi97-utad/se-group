@@ -19,7 +19,7 @@ Para Blackboard: subir los cuatro PDF de esta carpeta, los PDF corregidos de las
 
 | Se pide | Dónde |
 |---|---|
-| Elementos previos corregidos | Capítulo 1 del informe (registro de 10 correcciones) + PDF corregidos. Incluye el **TCO**, que faltaba (capítulo 2) |
+| Elementos previos corregidos | Capítulo 1 del informe (registro de 12 correcciones) + PDF corregidos. Incluye el **TCO**, que faltaba (capítulo 2) |
 | Acta post mortem (equipo y PUD) | `acta-postmortem.pdf` y resumen en el capítulo 3 |
 | Informe ágil + acta bien/mal/mejorable | Capítulo 4 del informe (Scrum: qué cambia, roles, eventos, definición de hecho, plan) + `acta-retrospectiva-agil.pdf` |
 | User Story Mapping de los 2 primeros sprints | Capítulo 5 (página apaisada) y diapositiva 12 |

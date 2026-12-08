@@ -49,7 +49,7 @@
 )
 
 #let elementos = (
-  ([Tablero], [Una columna por etapa. Como máximo 2 historias a la vez entre Generar y Probar: lo que limita no es programar, es revisar.]),
+  ([Tablero], [Una columna por etapa. Como máximo 2 historias a la vez entre Generar y Probar: lo que más tiempo lleva es revisar.]),
   ([Criterios de aceptación], [Son el contrato: la IA programa contra ellos y las pruebas salen de ellos.]),
   ([Puertas], [Tres decisiones que siempre toma una persona. Sin aprobación, la historia no avanza.]),
   ([Reglas de la IA], [Un fichero en el repositorio: estilo, arquitectura, qué no puede tocar. No se le dan datos reales del cliente.]),
@@ -123,35 +123,83 @@
 })
 
 // ---------------- PUD ----------------
+#let semanas = range(1, 26).map(str)
+#let meses-semanas = (("oct 2026", 4), ("nov", 5), ("dic", 4), ("ene 2027", 4), ("feb", 4), ("mar", 4))
+
+// Plan en semanas (semana 1 = 5 de octubre de 2026). 850 h de desarrollo ≈ 4 personas × 15 h/semana.
 #let gantt(label-width: 6cm, ..args) = timeline(
-  total-days: 12,
-  labels: ("sep", "oct", "nov", "dic", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago"),
-  groups: (("2026", 4), ("2027", 8)),
+  total-days: 25,
+  labels: semanas,
+  groups: meses-semanas,
   rows: (
-    ([Inicio], 1, 2, "done"),
-    ([Elaboración: análisis y diseño], 2, 3, "done"),
-    ([Elaboración: arquitectura ejecutable], 4, 5, "planned"),
-    ([Construcción 1: acceso, productos, clientes], 6, 6, "planned"),
-    ([Construcción 2: pedidos y facturas], 7, 8, "planned"),
-    ([Construcción 3: bodega y personal], 9, 9, "planned"),
-    ([Transición], 10, 11, "planned"),
-    ([Vendimia (sistema en uso)], 12, 12, "milestone"),
+    ([Inicio], 1, 3, "done"),
+    ([Elaboración: análisis y diseño], 4, 9, "done"),
+    ([Elaboración: arquitectura ejecutable], 10, 11, "planned"),
+    ([Construcción 1: acceso, productos, clientes], 14, 16, "planned"),
+    ([Construcción 2: pedidos y facturas], 17, 19, "planned"),
+    ([Construcción 3: bodega y personal], 20, 22, "planned"),
+    ([Transición], 23, 24, "planned"),
+    ([Sistema en uso], 25, 25, "milestone"),
   ),
   label-width: label-width,
   ..(day-label-size: 7.5pt) + args.named(),
 )
 
 #let fases = (
-  ([Inicio], [Objetivos del ciclo de vida], [Modelo de negocio, visión, stakeholders, casos de uso, riesgos, plan], [Terminada]),
-  ([Elaboración], [Arquitectura del ciclo de vida], [Especificaciones, dominio, diseño, secuencias, estados, componentes, despliegue], [Análisis y diseño hechos; falta la arquitectura ejecutable]),
-  ([Construcción], [Capacidad operativa inicial], [Plan de iteraciones, código, plan y casos de prueba], [Planificada]),
-  ([Transición], [Entrega del producto], [Plan de despliegue, pruebas de aceptación, formación, manual], [Planificada]),
+  ([Inicio], [1–3], [Objetivos del ciclo de vida], [Terminada]),
+  ([Elaboración], [4–11], [Arquitectura del ciclo de vida], [Análisis y diseño hechos; falta la arquitectura ejecutable]),
+  ([Construcción], [14–22], [Capacidad operativa inicial], [Planificada]),
+  ([Transición], [23–24], [Entrega del producto], [Planificada]),
 )
+
+// Artefactos del PUD por fase: (artefacto, dónde está, hecho?)
+#let artefactos = (
+  inicio: (
+    ([Modelo de negocio (procesos del pedido y de la uva)], [§4.2.1], true),
+    ([Documento de visión], [§4.2.2 · NN-AM-002 §2], true),
+    ([Mapa de stakeholders], [§4.2.3 · NN-AM-002 §3], true),
+    ([Modelo de casos de uso (diagramas)], [§4.2.4], true),
+    ([Glosario], [§4.2.5], true),
+    ([Lista de riesgos], [§4.2.6], true),
+    ([Plan del proyecto (Gantt)], [§4.1], true),
+    ([Acta de la reunión con el cliente], [NN-AM-ACT-01], true),
+  ),
+  elaboracion: (
+    ([Especificaciones de los casos de uso], [§4.3.1 y anexo], true),
+    ([Modelo de dominio], [§4.3.2], true),
+    ([Modelo de diseño (clases)], [§4.3.3], true),
+    ([Diagramas de secuencia y de estados], [§4.3.4], true),
+    ([Supuestos sobre las dudas abiertas], [§4.3.5], true),
+    ([Arquitectura: componentes y despliegue], [§4.3.6], true),
+    ([Plan de iteraciones de Construcción], [§4.4], true),
+    ([Prototipo de arquitectura ejecutable], [semanas 10–11], false),
+  ),
+  construccion: (
+    ([Plan y casos de prueba], [§4.4], true),
+    ([Modelo de implementación (un módulo por componente)], [§4.4], true),
+    ([Código y versión probada de cada iteración (C1, C2, C3)], [semanas 14–22], false),
+    ([Versión beta en el entorno de pruebas], [semana 22], false),
+  ),
+  transicion: (
+    ([Plan de despliegue y carga de datos], [§4.5], true),
+    ([Pruebas de aceptación con la bodega], [semana 23], false),
+    ([Manual de usuario y formación], [semanas 23–24], false),
+    ([Versión final y acta de aceptación], [semana 24], false),
+  ),
+)
+
+#let tabla-artefactos(fase, size: 9pt) = {
+  set text(size: size)
+  set par(justify: false)
+  neuranet-table(columns: (1fr, auto, auto), inset: (x: 6pt, y: 4pt),
+    header: ([Artefacto], [Dónde], [Estado]),
+    ..artefactos.at(fase).map(((n, d, h)) => (n, d, if h { [Hecho] } else { text(fill: brasa)[Planificado] })).flatten())
+}
 
 #let riesgos = (
   ([Quedan dudas del cliente sin responder], [Alta], [Supuestos escritos y revisados en la próxima reunión.]),
   ([El ordenador central falla], [Media], [Equipo de respaldo y copias fuera de él.]),
-  ([El sistema no está listo antes de la vendimia], [Media], [Entregar por iteraciones y terminar la transición en julio.]),
+  ([El sistema no está listo antes de la vendimia], [Media], [Entregar por iteraciones y terminar la transición en marzo, seis meses antes.]),
   ([Al personal le cuesta el cambio], [Media], [Formación y prueba con casos reales antes de arrancar.]),
 )
 

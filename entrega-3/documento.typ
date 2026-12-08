@@ -28,7 +28,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "03/12/2026", "Neuranet", [Modelo Vendimia, backlog con las historias de EP-06 y Proceso Unificado.]),
-  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: plan de 25 semanas en lugar de un año, tabla de artefactos por fase, ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
 )
 #pagebreak()
 
@@ -131,11 +131,18 @@ Durante todo el proyecto hay además disciplinas de apoyo: gestión del proyecto
 
 == Planificación (diagrama de Gantt)
 
-#figure(gantt(), caption: [Plan de AñadaMaster. En color oscuro, lo realizado; en claro, lo previsto.])
+#figure(gantt(), caption: [Plan de AñadaMaster por semanas (la semana 1 empieza el 5 de octubre de 2026). En color oscuro, lo realizado; en claro, lo previsto.])
 
-El plan busca que el sistema esté instalado y probado antes de la vendimia de 2027.
+El plan es de 25 semanas. Lo hemos ajustado a las horas del estudio de coste: unas 850 horas de desarrollo entre cuatro personas, a unas 15 horas por semana cada una. Las semanas 12 y 13 son Navidad y no hay trabajo. Así el sistema queda en uso a finales de marzo de 2027, seis meses antes de la vendimia. Si algo se retrasa, hay margen.
 
-#tabla(columns: (auto, 1fr, 1.8fr, 1.1fr), header: ([Fase], [Hito], [Artefactos], [Estado]), ..fases.flatten())
+#tabla(columns: (auto, auto, 1fr, 1.1fr), header: ([Fase], [Semanas], [Hito], [Estado]), ..fases.flatten())
+
+Cada fase deja sus artefactos. Esta tabla dice dónde está cada uno y si ya está hecho:
+
+#grid(columns: (1fr, 1fr), column-gutter: 0.5cm, row-gutter: 0.4cm,
+  [*Inicio* #tabla-artefactos("inicio", size: 8pt)], [*Elaboración* #tabla-artefactos("elaboracion", size: 8pt)],
+  [*Construcción* #tabla-artefactos("construccion", size: 8pt)], [*Transición* #tabla-artefactos("transicion", size: 8pt)],
+)
 
 == Fase de Inicio
 
@@ -239,9 +246,9 @@ El ordenador central es el de administración, como pide el encargo; el de respa
 *Objetivo:* un sistema completo que funcione en un entorno de pruebas.
 
 #tabla(columns: (auto, 1fr, auto, 1fr), header: ([Iteración], [Casos de uso], [Cuándo], [Se da por buena si…]),
-  [C1], [CU-01, 02, 03, 07, 20], [feb 2027], [Se puede entrar y gestionar productos y clientes.],
-  [C2], [CU-04, 05, 06, 08], [mar–abr 2027], [Un pedido llega desde la reserva hasta la factura.],
-  [C3], [CU-21 a 26], [may 2027], [Se registra un remolque completo y quién lo hizo.],
+  [C1], [CU-01, 02, 03, 07, 20], [semanas 14–16 (enero)], [Se puede entrar y gestionar productos y clientes.],
+  [C2], [CU-04, 05, 06, 08], [semanas 17–19 (febrero)], [Un pedido llega desde la reserva hasta la factura.],
+  [C3], [CU-21 a 26], [semanas 20–22 (febrero–marzo)], [Se registra un remolque completo y quién lo hizo.],
 )
 
 *Modelo de implementación:* un módulo por cada componente de la figura anterior; las clases salen del diagrama de diseño. En cada iteración se programa, se prueba y se entrega una versión que funciona.
@@ -252,7 +259,7 @@ El ordenador central es el de administración, como pide el encargo; el de respa
 
 == Fase de Transición (planificada)
 
-*Objetivo:* que el sistema quede instalado y en uso (junio y julio de 2027).
+*Objetivo:* que el sistema quede instalado y en uso (semanas 23 y 24, marzo de 2027).
 
 + *Despliegue:* instalar servidores y programas según el diagrama de despliegue y crear el primer administrador.
 + *Datos iniciales:* cargar productos, clientes, empleados y grados mínimos por variedad.
