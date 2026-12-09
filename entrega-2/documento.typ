@@ -29,7 +29,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "12/11/2026", "Neuranet", [Visión, mapa de stakeholders, casos de uso con su especificación, modelo de dominio, diseño de clases, estados del pedido y diagramas de secuencia.]),
-  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: secuencias de los 7 casos de uso que no tenían (iniciar sesión, búsquedas y registro del responsable), diseño de clases completado, 15 stakeholders (con uno en contra), pitch por segmento y en versión hablada, prioridad y frecuencia en las fichas, diagramas sin solapes ni cruces y erratas. Detalle en NN-AM-004, apartado 1.]),
 )
 #pagebreak()
 
@@ -51,7 +51,11 @@ Antes de entrar en los detalles, esta es la idea de AñadaMaster en pocas línea
 
 #vision-pitch(vision)
 
-Hoy, si el ordenador de la oficina falla, la bodega no puede tomar pedidos. Con AñadaMaster los pedidos, las facturas y la entrada de uva están en un sistema que sigue funcionando aunque falle un equipo, y que está hecho para cómo trabajáis vosotros.
+#callout(title: [Así lo contaríamos en voz alta (30 segundos)], accent: chispa)[
+  _#pitch-hablado _
+
+  #text(weight: 700, fill: petroleo)[#lema]
+]
 
 = Mapa de stakeholders
 
@@ -76,6 +80,8 @@ Lo que sacamos de este mapa:
 - *Hay que gestionar de cerca a la dirección, a vuestro representante y a los administradores.* Con ellos validamos cada versión. A los administradores les enseñaremos las pantallas de CoreBodega antes de la vendimia, que es cuando más se usa.
 - *El personal de oficina tiene mucho interés pero poco poder.* Les mantendremos informados y les formaremos antes del cambio, para que el sistema nuevo no les haga ir más lentos al teléfono.
 - *Hacienda y la protección de datos no participan en el día a día, pero pueden obligarnos a cambiar cosas.* Por eso las facturas y los datos personales se tienen en cuenta desde el diseño.
+- *La empresa de la aplicación actual es el único stakeholder en contra.* Pierde el cliente, pero tiene vuestros datos. La dirección le pide la entrega de los datos antes de empezar y no apagamos el programa viejo hasta comprobar que todo está en AñadaMaster.
+- *El enólogo decide qué uva se acepta.* Él valida el grado mínimo de cada variedad antes de la vendimia, porque de ese número depende lo que se paga a los viticultores.
 
 = Casos de uso
 
@@ -144,7 +150,7 @@ El diagrama de diseño parte del modelo de dominio y añade lo que hace falta pa
   #figure(class-diagram(diseno-bodega, max-height: 15.2cm), caption: [Diagrama de clases de diseño de CoreBodega.])
 ]
 
-Las pantallas no aparecen en estos diagramas para no cargarlos: hay una por opción del menú y solo hablan con su control. _DatosProducto_, _DatosCliente_ y las demás clases de datos son lo que se rellena en cada formulario.
+Las pantallas no aparecen en estos diagramas para no cargarlos: hay una por opción del menú y solo hablan con su control. _DatosProducto_, _DatosCliente_ y las demás clases de datos son lo que se rellena en cada formulario. _ControlSesion_, en el diseño de CoreBodega, es común a los dos programas: abre la sesión (CU-01 y CU-20) y da el empleado que firma cada operación (CU-26). Las búsquedas (CU-07, CU-08, CU-24 y CU-25) son operaciones del control de su opción.
 
 == Estados del pedido
 
@@ -154,7 +160,7 @@ Un pedido pasa por varios estados desde que el cliente llama hasta que lo recibe
 
 = Diagramas de secuencia
 
-Hay un diagrama por opción del menú. Cada uno muestra, paso a paso, qué pasa dentro del sistema cuando el usuario usa esa opción, con todas sus operaciones (alta, modificación, baja…) en fragmentos `alt`. Los mensajes están numerados en orden.
+Hay un diagrama por cada caso de uso: primero las opciones del menú y después los casos de uso que estas incluyen (iniciar sesión, buscar y registrar el responsable). Cada uno muestra, paso a paso, qué pasa dentro del sistema cuando el usuario usa esa opción, con todas sus operaciones (alta, modificación, baja…) en fragmentos `alt`. Los mensajes están numerados en orden.
 
 En todos aparecen las mismas piezas: el usuario, la *pantalla* (_boundary_), el *control* de esa opción, las *entidades* del modelo y la *base de datos*. Los recuadros `ref` remiten a otro caso de uso (por ejemplo, buscar un cliente), que no se repite en cada diagrama.
 
@@ -178,4 +184,17 @@ En todos aparecen las mismas piezas: el usuario, la *pantalla* (_boundary_), el 
   } else {
     figure(sequence-diagram(s.d, max-height: 21cm), caption: [Secuencia de la opción #s.opcion (#s.cu).])
   }
+}
+
+#pagebreak(weak: true)
+== Casos de uso de apoyo
+
+Iniciar sesión, las búsquedas y el registro del responsable no son opciones del menú: las usan las opciones de arriba (son sus `include`). Son los recuadros `ref` de los diagramas anteriores. Con ellos, todos los casos de uso tienen su secuencia.
+
+// las búsquedas son cortas: van de dos en dos por página
+#for (i, s) in secuencias-apoyo.enumerate() {
+  if i in (1, 3, 5) { pagebreak(weak: true) }
+  [=== #s.opcion (#s.cu)]
+  s.texto
+  figure(sequence-diagram(s.d, max-height: if i in (1, 2, 3, 4) { 8.6cm } else { 15cm }), caption: [Secuencia de #s.opcion (#s.cu).])
 }

@@ -25,7 +25,7 @@ Fuentes: actividad de Blackboard (sync del 10 nov) · [`../Enunciado Caso Práct
 | Parte | Peso | Dónde está |
 |---|---|---|
 | Contenido 1.ª parte: UML (casos de uso con especificaciones, clases, secuencia) | 20 % | Documento, apartados 4–7 |
-| Contenido 2.ª parte: mapa de stakeholders (mín. 6) | 20 % | Documento, apartado 3 (11 stakeholders, los dos formatos) |
+| Contenido 2.ª parte: mapa de stakeholders (mín. 6) | 20 % | Documento, apartado 3 (15 stakeholders, los dos formatos) |
 | Elevator pitch | 20 % | Documento, apartado 2 · diapositiva 3 (lo presenta Diego) |
 | Presentación (medios, originalidad, capacidad de transmitir) | 20 % | `presentacion.pdf` |
 | Exposición en clase | 20 % | 5–15 min; no hace falta que presenten todos |
@@ -34,9 +34,9 @@ Fuentes: actividad de Blackboard (sync del 10 nov) · [`../Enunciado Caso Práct
 
 - [x] Casos de uso **con especificaciones**: los 15 (CU-01 a CU-08, CU-20 a CU-26), actualizados con las decisiones de abajo
 - [x] Diagramas de clases: **modelo de dominio** (uno por Core) y **diseño** (uno por Core, con controles)
-- [x] Diagramas de secuencia: **uno por opción del menú** (8), todas las operaciones en `alt`, estilo boundary-control-entity
+- [x] Diagramas de secuencia: **uno por caso de uso** (8 opciones del menú + 6 de apoyo: sesión, búsquedas y registro), todas las operaciones en `alt`, estilo boundary-control-entity
 - [x] Diagrama de estados del pedido (no se pide, pero aclara el ciclo del pedido)
-- [x] Mapa de stakeholders: cebolla + matriz poder/interés + tabla (11 stakeholders)
+- [x] Mapa de stakeholders: cebolla + matriz poder/interés + tabla (15 stakeholders, uno en contra)
 - [x] Visión con la plantilla del elevator pitch
 - [x] Supuestos documentados (S-01 a S-13) para las dudas abiertas de la reunión
 - [ ] Revisión de los cuatro → correcciones aplicadas
@@ -67,8 +67,8 @@ Fuentes: actividad de Blackboard (sync del 10 nov) · [`../Enunciado Caso Práct
 
 | Fichero | Qué es |
 |---|---|
-| `documento.typ` / `.pdf` | El documento de la entrega (26 pp.) |
-| `presentacion.typ` / `.pdf` | Diapositivas (18) |
+| `documento.typ` / `.pdf` | El documento de la entrega (33 pp.) |
+| `presentacion.typ` / `.pdf` | Diapositivas (19) |
 | `comun.typ` | Diagramas, supuestos y la ficha de especificación, compartidos por los dos |
 | `revision/` | Hojas de revisión de cada uno |
 

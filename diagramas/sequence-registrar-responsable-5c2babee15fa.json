@@ -1,0 +1,161 @@
+{
+  "format": "se-ramify/1",
+  "id": "5c2babee15fa",
+  "kind": "sequence",
+  "title": "Secuencia — Registrar responsable de la operación (CU-26)",
+  "project": "Entrega 2",
+  "notes": "Entrega 2 · UML. CU-26, incluido por CU-21, CU-22 y CU-23. Se dibuja con ControlMateriaPrima; con ControlDetalleMP y ControlEmpleado es igual. La operación y su registro se guardan juntos: si el registro falla, la operación no se hace efectiva (flujo 2a). Datos guardados: S-08.",
+  "created": "2026-12-09T14:30:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
+  "createdBy": "Javier",
+  "updatedBy": "Javier",
+  "data": {
+    "participants": [
+      {
+        "id": "5f5f955a3890",
+        "name": "Administrador",
+        "kind": "actor"
+      },
+      {
+        "id": "54c33413f0cc",
+        "name": ":PantallaMateriaPrima",
+        "kind": "boundary"
+      },
+      {
+        "id": "16eefdd35440",
+        "name": ":ControlMateriaPrima",
+        "kind": "control"
+      },
+      {
+        "id": "7cebd19fd338",
+        "name": ":ControlSesion",
+        "kind": "control"
+      },
+      {
+        "id": "ad080296f00c",
+        "name": ":RegistroOperacion",
+        "kind": "entity"
+      },
+      {
+        "id": "8bd8d2e5cfc1",
+        "name": "BD",
+        "kind": "database"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "from": "5f5f955a3890",
+        "to": "54c33413f0cc",
+        "text": "validar()",
+        "style": "sync",
+        "id": "a048c9a82d5d"
+      },
+      {
+        "t": "msg",
+        "from": "54c33413f0cc",
+        "to": "16eefdd35440",
+        "text": "registrarEntrada(datos)",
+        "style": "sync",
+        "id": "a47ddcad99e9"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "7cebd19fd338",
+        "text": "empleadoActual()",
+        "style": "sync",
+        "id": "5ff943cffa9c"
+      },
+      {
+        "t": "msg",
+        "from": "7cebd19fd338",
+        "to": "16eefdd35440",
+        "text": "empleado",
+        "style": "reply",
+        "id": "137b0c18a833"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "ad080296f00c",
+        "text": "new(empleado, fechaHora, ALTA, entrada)",
+        "style": "create",
+        "id": "1b4dd3d8f06b"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "8bd8d2e5cfc1",
+        "text": "guardar(entrada, registro)",
+        "style": "sync",
+        "id": "deebbbbd6c2c"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "se guardan los dos",
+        "id": "fff8e08bcec3"
+      },
+      {
+        "t": "msg",
+        "from": "8bd8d2e5cfc1",
+        "to": "16eefdd35440",
+        "text": "ok",
+        "style": "reply",
+        "id": "37caae5a2f63"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "54c33413f0cc",
+        "text": "operación hecha",
+        "style": "reply",
+        "id": "857be7d7cc4b"
+      },
+      {
+        "t": "else",
+        "guard": "falla el registro (2a)",
+        "id": "5a8eac1988dc"
+      },
+      {
+        "t": "msg",
+        "from": "8bd8d2e5cfc1",
+        "to": "16eefdd35440",
+        "text": "error",
+        "style": "reply",
+        "id": "b80583f8d78b"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "8bd8d2e5cfc1",
+        "text": "deshacer()",
+        "style": "sync",
+        "id": "fe5bda49f777"
+      },
+      {
+        "t": "msg",
+        "from": "16eefdd35440",
+        "to": "54c33413f0cc",
+        "text": "error: la operación no se ha hecho",
+        "style": "reply",
+        "id": "1263e47ca792"
+      },
+      {
+        "t": "close",
+        "id": "e393059ed699"
+      },
+      {
+        "t": "msg",
+        "from": "54c33413f0cc",
+        "to": "5f5f955a3890",
+        "text": "mostrarResultado()",
+        "style": "reply",
+        "id": "a2bd4175ad82"
+      }
+    ],
+    "activations": true,
+    "autonumber": true
+  }
+}

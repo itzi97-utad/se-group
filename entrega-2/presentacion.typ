@@ -44,6 +44,13 @@
   #box(width: 26cm, vision-pitch(vision, size: 15pt))
 ]
 
+#slide(title: [Dicho en 30 segundos])[
+  #set par(justify: false, leading: 0.6em)
+  #text(size: 17pt, style: "italic", pitch-hablado)
+  #v(0.6cm)
+  #align(center, text(font: headingfont, weight: 700, size: 26pt, fill: brasa, lema))
+]
+
 // ---------------- 2 · Stakeholders ----------------
 #section-tag[2 · Stakeholders · Diego]
 
@@ -57,11 +64,13 @@
 #slide(title: [Qué hacemos con cada uno])[
   #cards(gutter: 0.6cm, inset: (x: 18pt, y: 20pt),
     (title: [Gestionar de cerca], accent: brasa,
-     body: text(size: 16pt)[Dirección, vuestro representante y los administradores. Validan cada versión.]),
+     body: text(size: 16pt)[Dirección, representante, administradores y enólogo. Validan cada versión.]),
     (title: [Mantener informados], accent: sinapsis,
      body: text(size: 16pt)[Personal de oficina, clientes y viticultores. Formación antes del cambio.]),
     (title: [Mantener satisfechos], accent: petroleo,
-     body: text(size: 16pt)[Hacienda y protección de datos. Facturas y datos personales, desde el diseño.]),
+     body: text(size: 16pt)[Hacienda, protección de datos y la D.O. Facturas, datos y kilos de uva, desde el diseño.]),
+    (title: [En contra: la app actual], accent: chispa,
+     body: text(size: 16pt)[Pierde el cliente, pero tiene los datos. Entrega pactada por la dirección; migramos y comprobamos antes de apagar.]),
   )
 ]
 
@@ -125,13 +134,16 @@
 // ---------------- 5 · Secuencias ----------------
 #section-tag[5 · Secuencias · Javier]
 
-#slide(title: [Una secuencia por opción del menú])[
-  #grid(columns: (1fr,) * 4, column-gutter: 0.5cm, row-gutter: 0.5cm,
-    ..secuencias.map(s => block(width: 100%, height: 3cm, fill: niebla, inset: 12pt, stroke: (top: 3pt + sinapsis), {
-      text(font: monofont, size: 13pt, fill: brasa, s.cu); linebreak()
-      text(font: headingfont, weight: 700, size: 17pt, fill: petroleo, s.opcion)
+#slide(title: [Una secuencia por caso de uso])[
+  #grid(columns: (1fr,) * 7, column-gutter: 0.35cm, row-gutter: 0.35cm,
+    ..(secuencias.map(s => (s, sinapsis)) + secuencias-apoyo.map(s => (s, chispa))).map(((s, c)) => block(width: 100%, height: 2.9cm, fill: niebla, inset: 9pt, stroke: (top: 3pt + c), {
+      set par(justify: false, leading: 0.4em)
+      text(font: monofont, size: 10pt, fill: brasa, s.cu); linebreak()
+      text(font: headingfont, weight: 700, size: 13pt, fill: petroleo, s.opcion)
     })))
-  #v(0.5cm)
+  #v(0.3cm)
+  #text(size: 15pt, fill: muted)[Verde: opciones del menú. Naranja: lo que incluyen (los recuadros `ref`).]
+  #v(0.2cm)
   #text(size: 17pt)[Pantalla → control → entidades → base de datos. Todas las operaciones en fragmentos `alt`.]
 ]
 

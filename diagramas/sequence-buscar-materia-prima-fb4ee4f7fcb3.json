@@ -1,0 +1,138 @@
+{
+  "format": "se-ramify/1",
+  "id": "fb4ee4f7fcb3",
+  "kind": "sequence",
+  "title": "Secuencia — Buscar materia prima (CU-24)",
+  "project": "Entrega 2",
+  "notes": "Entrega 2 · UML. CU-24. Se busca por número, fecha o procedencia (S-09). La pantalla es la de la opción que incluye la búsqueda (CU-21, CU-22). Si no hay coincidencias se puede buscar de nuevo (flujo 2a).",
+  "created": "2026-12-09T14:30:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
+  "createdBy": "Javier",
+  "updatedBy": "Javier",
+  "data": {
+    "participants": [
+      {
+        "id": "8283dc3dc659",
+        "name": "Administrador",
+        "kind": "actor"
+      },
+      {
+        "id": "5e4b8a8a534f",
+        "name": ":PantallaBusqueda",
+        "kind": "boundary"
+      },
+      {
+        "id": "9242fb49fd3a",
+        "name": ":ControlMateriaPrima",
+        "kind": "control"
+      },
+      {
+        "id": "36a0d2182351",
+        "name": "BD",
+        "kind": "database"
+      }
+    ],
+    "items": [
+      {
+        "t": "open",
+        "op": "loop",
+        "guard": "hasta que se elige una",
+        "id": "a353ecf7e984"
+      },
+      {
+        "t": "msg",
+        "from": "8283dc3dc659",
+        "to": "5e4b8a8a534f",
+        "text": "buscar(criterio)",
+        "style": "sync",
+        "id": "1aa1b80d5d41"
+      },
+      {
+        "t": "msg",
+        "from": "5e4b8a8a534f",
+        "to": "9242fb49fd3a",
+        "text": "buscarEntradas(criterio)",
+        "style": "sync",
+        "id": "e6cf8cb48e35"
+      },
+      {
+        "t": "msg",
+        "from": "9242fb49fd3a",
+        "to": "36a0d2182351",
+        "text": "consultar(número, fecha o procedencia)",
+        "style": "sync",
+        "id": "bd28fe89d366"
+      },
+      {
+        "t": "msg",
+        "from": "36a0d2182351",
+        "to": "9242fb49fd3a",
+        "text": "resultados",
+        "style": "reply",
+        "id": "5bcad2753cb7"
+      },
+      {
+        "t": "msg",
+        "from": "9242fb49fd3a",
+        "to": "5e4b8a8a534f",
+        "text": "lista",
+        "style": "reply",
+        "id": "148cdecf4680"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "hay coincidencias",
+        "id": "2fc8c4da3fc1"
+      },
+      {
+        "t": "msg",
+        "from": "5e4b8a8a534f",
+        "to": "8283dc3dc659",
+        "text": "mostrarLista()",
+        "style": "reply",
+        "id": "f8856a7f0678"
+      },
+      {
+        "t": "msg",
+        "from": "8283dc3dc659",
+        "to": "5e4b8a8a534f",
+        "text": "seleccionar(elegido)",
+        "style": "sync",
+        "id": "045f057bd3ec"
+      },
+      {
+        "t": "else",
+        "guard": "ninguna (2a)",
+        "id": "26b1787e9d54"
+      },
+      {
+        "t": "msg",
+        "from": "5e4b8a8a534f",
+        "to": "8283dc3dc659",
+        "text": "aviso: no hay coincidencias",
+        "style": "reply",
+        "id": "51879e2e0a62"
+      },
+      {
+        "t": "close",
+        "id": "36a87ef42293"
+      },
+      {
+        "t": "close",
+        "id": "8cb11dabbfc6"
+      },
+      {
+        "t": "note",
+        "over": [
+          "5e4b8a8a534f",
+          "9242fb49fd3a"
+        ],
+        "text": "lo elegido vuelve a la opción\nque incluye la búsqueda (CU-21, CU-22)",
+        "id": "6910f0edd6ff"
+      }
+    ],
+    "activations": true,
+    "autonumber": true
+  }
+}

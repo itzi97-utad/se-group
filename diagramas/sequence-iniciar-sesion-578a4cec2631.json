@@ -1,0 +1,171 @@
+{
+  "format": "se-ramify/1",
+  "id": "578a4cec2631",
+  "kind": "sequence",
+  "title": "Secuencia — Iniciar sesión (CU-01 y CU-20)",
+  "project": "Entrega 2",
+  "notes": "Entrega 2 · UML. CU-01 (CoreReservas) y CU-20 (CoreBodega) siguen la misma secuencia; solo cambia el menú que se muestra según el rol. Un empleado dado de baja no puede entrar (S-04). La contraseña se compara con su hash.",
+  "created": "2026-12-09T14:30:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
+  "createdBy": "Javier",
+  "updatedBy": "Javier",
+  "data": {
+    "participants": [
+      {
+        "id": "c3df75fb000b",
+        "name": "Empleado",
+        "kind": "actor"
+      },
+      {
+        "id": "1f22b2abc876",
+        "name": ":PantallaInicio",
+        "kind": "boundary"
+      },
+      {
+        "id": "ffb383a920d2",
+        "name": ":ControlSesion",
+        "kind": "control"
+      },
+      {
+        "id": "73935848e0de",
+        "name": ":Empleado",
+        "kind": "entity"
+      },
+      {
+        "id": "f404af32e73f",
+        "name": "BD",
+        "kind": "database"
+      }
+    ],
+    "items": [
+      {
+        "t": "msg",
+        "from": "1f22b2abc876",
+        "to": "c3df75fb000b",
+        "text": "pedirCredenciales()",
+        "style": "async",
+        "id": "927a10c4fb7a"
+      },
+      {
+        "t": "msg",
+        "from": "c3df75fb000b",
+        "to": "1f22b2abc876",
+        "text": "entrar(usuario, contrasena)",
+        "style": "sync",
+        "id": "9fa688b4e68d"
+      },
+      {
+        "t": "msg",
+        "from": "1f22b2abc876",
+        "to": "ffb383a920d2",
+        "text": "iniciarSesion(usuario, contrasena)",
+        "style": "sync",
+        "id": "667e737b687b"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "f404af32e73f",
+        "text": "buscarEmpleado(usuario)",
+        "style": "sync",
+        "id": "93ed19da9a0d"
+      },
+      {
+        "t": "msg",
+        "from": "f404af32e73f",
+        "to": "ffb383a920d2",
+        "text": "empleado",
+        "style": "reply",
+        "id": "7fce7ec09e0c"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "existe y está activo",
+        "id": "d72f815af236"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "73935848e0de",
+        "text": "comprobarContrasena(contrasena)",
+        "style": "sync",
+        "id": "f521c0a2e578"
+      },
+      {
+        "t": "msg",
+        "from": "73935848e0de",
+        "to": "ffb383a920d2",
+        "text": "correcta",
+        "style": "reply",
+        "id": "01c49f0bfe89"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "contraseña correcta",
+        "id": "b00ad7051eac"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "ffb383a920d2",
+        "text": "abrirSesion(empleado)",
+        "style": "sync",
+        "id": "c8f285cf577b"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "1f22b2abc876",
+        "text": "menú según el rol",
+        "style": "reply",
+        "id": "70e7b4c27815"
+      },
+      {
+        "t": "else",
+        "guard": "contraseña incorrecta",
+        "id": "395c7fe4dd86"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "1f22b2abc876",
+        "text": "aviso: credenciales incorrectas",
+        "style": "reply",
+        "id": "fd3ca711c8e8"
+      },
+      {
+        "t": "close",
+        "id": "e177000da119"
+      },
+      {
+        "t": "else",
+        "guard": "no existe o dado de baja (S-04)",
+        "id": "70d8d18fcb0f"
+      },
+      {
+        "t": "msg",
+        "from": "ffb383a920d2",
+        "to": "1f22b2abc876",
+        "text": "aviso: credenciales incorrectas",
+        "style": "reply",
+        "id": "3c55cc908f52"
+      },
+      {
+        "t": "close",
+        "id": "a01d5d5a0331"
+      },
+      {
+        "t": "msg",
+        "from": "1f22b2abc876",
+        "to": "c3df75fb000b",
+        "text": "mostrarResultado()",
+        "style": "reply",
+        "id": "cf8edd7a553f"
+      }
+    ],
+    "activations": true,
+    "autonumber": true
+  }
+}

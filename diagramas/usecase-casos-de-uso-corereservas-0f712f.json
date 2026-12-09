@@ -6,7 +6,7 @@
   "project": "Entrega 1",
   "notes": "Entrega 1 · Parte 2. Diagrama de casos de uso del programa CoreReservas de AñadaMaster (enunciado, p. 4).\n\nDecisiones de modelado:\n- Un diagrama por Core: son dos programas distintos, con usuarios distintos.\n- Un caso de uso por opción del menú (Producto, Cliente, Pedido, Pedido Detalle, Factura). Las operaciones de cada opción (alta, modificar, baja o anular) están en su especificación.\n- Personal es el actor principal (es quien más usa CoreReservas) y Administrador hereda de Personal: el enunciado les da los mismos privilegios.\n- Confirmar o aplicar los cambios es un paso del flujo, no un caso de uso.\n- «include»: Buscar cliente (CU-03, CU-04) y Buscar pedido (CU-04 a CU-06). «extend»: Gestionar cliente extiende Gestionar pedido cuando el cliente aún no existe.\n- El cliente de la bodega no es actor: no usa el sistema; llama por teléfono y el personal registra sus pedidos.\n- Reunión con el cliente (16/10/2026): Generar factura (primer sistema de facturación), estados del pedido y anulación solo antes de facturar, ficha de cliente residencial o industrial con NIF o CIF.",
   "created": "2026-10-22T16:58:32.165Z",
-  "updated": "2026-11-12T10:00:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "data": {
     "routing": "straight",
     "nodes": [
@@ -49,8 +49,8 @@
           "mainFlow": "El sistema solicita las credenciales del usuario.\nEl usuario introduce sus credenciales.\nEl sistema comprueba las credenciales.\nEl sistema abre la sesión y muestra el menú (Producto, Cliente, Pedido, Pedido Detalle, Factura).",
           "alternativeFlows": "3a. Las credenciales no son correctas: el sistema muestra un aviso y vuelve al paso 1.",
           "postconditions": "Hay una sesión abierta a nombre del usuario.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Cada usuario, al empezar la jornada"
         }
       },
       {
@@ -69,8 +69,8 @@
           "mainFlow": "Alta: el usuario elige Producto › Alta, introduce los datos del producto y confirma; el sistema valida los datos y guarda el producto.\nModificar: el usuario elige Producto › Modificar, busca el producto, cambia sus datos (o lo marca como inactivo) y confirma; el sistema valida y guarda los cambios.",
           "alternativeFlows": "Faltan datos obligatorios o tienen un formato incorrecto: el sistema los señala y no guarda.\nEl usuario no confirma: no se guarda nada y el producto conserva sus datos.\nNo se encuentra el producto que se quiere modificar: el sistema lo indica y permite buscar de nuevo.",
           "postconditions": "El producto queda registrado con sus datos nuevos y disponible para los pedidos.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Media",
+          "frequency": "Pocas veces al mes (vinos nuevos, cambios de precio)"
         }
       },
       {
@@ -89,8 +89,8 @@
           "mainFlow": "Alta: el usuario elige Cliente › Alta, rellena la plantilla (tipo residencial o industrial, NIF o CIF, datos y domicilio) y confirma; el sistema valida y guarda el cliente.\nModificar: el usuario elige Cliente › Modificar, busca el cliente (incluye CU-07), cambia el domicilio u otros datos y confirma; el sistema guarda los cambios.\nBaja: el usuario elige Cliente › Baja, busca el cliente (incluye CU-07) y confirma; si el cliente no tiene pedidos, el sistema lo elimina de la base de datos.",
           "alternativeFlows": "Faltan datos o tienen un formato incorrecto: el sistema los señala y no guarda.\nYa existe un cliente con ese NIF o CIF: el sistema avisa y no lo duplica.\nBaja de un cliente con pedidos o facturas: el sistema no lo borra, lo marca como dado de baja para conservar su historial (supuesto S-03).\nEl usuario no confirma: no se aplica ningún cambio.",
           "postconditions": "El cliente queda registrado, modificado, eliminado o dado de baja según la operación.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Varias veces al día"
         }
       },
       {
@@ -109,8 +109,8 @@
           "mainFlow": "Alta: el usuario elige Pedido › Alta, busca el cliente (incluye CU-07) e introduce los datos del pedido; el sistema lo guarda como «reservado».\nConfirmar: cuando el cliente confirma, el usuario busca el pedido (incluye CU-08) y lo confirma; pasa a «confirmado».\nModificar: el usuario elige Pedido › Modificar, busca el pedido (incluye CU-08), introduce los cambios que pide el cliente y confirma; el sistema guarda el pedido.\nCambiar estado: cuando el pedido sale de la bodega el usuario lo marca como «enviado», y cuando el cliente lo recibe, como «cerrado» (supuesto S-07).\nAnular: el usuario elige Pedido › Baja, busca el pedido (incluye CU-08) y confirma la anulación; el pedido pasa a «anulado».",
           "alternativeFlows": "En el alta, el cliente no existe: se da de alta en ese momento (CU-03 «extend» CU-04, condición «el cliente no existe») y se continúa.\nEl pedido ya está facturado: el sistema no permite modificarlo ni anularlo.\nAl confirmar, el pedido no está reservado (por ejemplo, ya está anulado o facturado): el sistema avisa y no lo confirma.\nEl usuario no confirma: no se aplica ningún cambio.",
           "postconditions": "El pedido queda registrado, confirmado, modificado, enviado, cerrado o anulado. Sus líneas se gestionan con CU-05 y su ciclo completo está en el diagrama de estados.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Decenas de veces al día, con cada llamada"
         }
       },
       {
@@ -129,8 +129,8 @@
           "mainFlow": "El usuario elige Pedido Detalle y busca el pedido (incluye CU-08).\nIngresar: el usuario elige un producto e indica la cantidad (puede añadir varias líneas).\nModificar: el usuario elige una línea y cambia la cantidad o el producto.\nEliminar: el usuario elige la línea que quiere eliminar.\nEl usuario pulsa el botón para aplicar los cambios; el sistema valida y guarda el detalle.",
           "alternativeFlows": "La cantidad no es un número positivo o el producto no existe o está inactivo: el sistema lo señala y no guarda.\nEl pedido ya está facturado: el sistema no deja cambiar sus líneas.\nEl usuario no pulsa el botón: los cambios no se aplican.",
           "postconditions": "El pedido tiene sus líneas de detalle actualizadas.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Con cada pedido"
         }
       },
       {
@@ -149,8 +149,8 @@
           "mainFlow": "El usuario elige Factura.\nEl usuario busca el cliente (incluye CU-07).\nEl sistema muestra sus pedidos confirmados con su detalle.\nEl usuario selecciona los pedidos que se facturan juntos y pulsa el botón de facturar.\nEl sistema genera y guarda la factura, la imprime y pasa los pedidos a «facturado».",
           "alternativeFlows": "3a. El cliente no tiene pedidos confirmados con líneas de detalle: el sistema avisa y no genera factura.",
           "postconditions": "La factura queda guardada e impresa. Sus pedidos están facturados y ya no se pueden anular.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Varias veces al día"
         }
       },
       {
@@ -169,8 +169,8 @@
           "mainFlow": "El usuario introduce un criterio de búsqueda.\nEl sistema muestra los clientes que coinciden.\nEl usuario selecciona uno.",
           "alternativeFlows": "2a. No hay coincidencias: el sistema lo indica y permite buscar de nuevo.",
           "postconditions": "El caso de uso que lo incluye tiene el cliente seleccionado.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Decenas de veces al día, desde Cliente, Pedido y Factura"
         }
       },
       {
@@ -189,8 +189,8 @@
           "mainFlow": "El usuario introduce un criterio de búsqueda.\nEl sistema muestra los pedidos que coinciden.\nEl usuario selecciona uno.",
           "alternativeFlows": "2a. No hay coincidencias: el sistema lo indica y permite buscar de nuevo.",
           "postconditions": "El caso de uso que lo incluye tiene el pedido seleccionado.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Decenas de veces al día, desde Pedido y Pedido Detalle"
         }
       },
       {
@@ -293,5 +293,6 @@
         "label": "el cliente no existe"
       }
     ]
-  }
+  },
+  "updatedBy": "Javier"
 }

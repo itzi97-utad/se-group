@@ -6,9 +6,9 @@
   "project": "Entrega 2",
   "notes": "Entrega 2 · UML. Clases de diseño de CoreReservas: las entidades del modelo de dominio con tipos, visibilidad y operaciones, y una clase de control por opción del menú (las mismas que aparecen en los diagramas de secuencia).\n\n- Las pantallas (boundary) no se dibujan aquí para no cargar el diagrama: hay una por opción del menú y solo hablan con su control.\n- DatosProducto, DatosCliente, DatosPedido y CambioLinea son los datos que llegan del formulario.\n- La relación cliente-factura del dominio se obtiene a través de los pedidos.",
   "created": "2026-11-11T18:00:00.000Z",
-  "updated": "2026-11-11T18:00:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "createdBy": "Itziar",
-  "updatedBy": "Itziar",
+  "updatedBy": "Javier",
   "data": {
     "nodes": [
       {
@@ -19,6 +19,7 @@
         "label": "ControlCliente",
         "attrs": [],
         "ops": [
+          "+ buscarClientes(criterio: String): List<Cliente>",
           "+ altaCliente(tipo: String, d: DatosCliente): Cliente",
           "+ modificarCliente(codigo: int, d: DatosCliente): void",
           "+ bajaCliente(codigo: int): void"
@@ -34,6 +35,7 @@
         "label": "ControlPedido",
         "attrs": [],
         "ops": [
+          "+ buscarPedidos(criterio: String): List<Pedido>",
           "+ altaPedido(codCliente: int, d: DatosPedido): Pedido",
           "+ confirmarPedido(numero: int): void",
           "+ modificarPedido(numero: int, d: DatosPedido): void",
@@ -191,6 +193,7 @@
         "attrs": [
           "- numero: String",
           "- fecha: Date",
+          "- cliente: Cliente",
           "- baseImponible: double",
           "- iva: double",
           "- total: double"

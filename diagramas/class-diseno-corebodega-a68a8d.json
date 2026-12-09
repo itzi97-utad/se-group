@@ -4,11 +4,11 @@
   "kind": "class",
   "title": "Diagrama de clases de diseño — CoreBodega",
   "project": "Entrega 2",
-  "notes": "Entrega 2 · UML. Clases de diseño de CoreBodega: entidades con tipos, visibilidad y operaciones, y una clase de control por opción del menú.\n\n- Los tres controles crean un RegistroOperacion en cada alta, modificación o baja, con el empleado de la sesión.\n- La contraseña no se guarda tal cual: se guarda su hash.\n- DatosEntrada, LineaDetalle y DatosEmpleado son los datos que llegan del formulario.",
+  "notes": "Entrega 2 · UML. Clases de diseño de CoreBodega: entidades con tipos, visibilidad y operaciones, y una clase de control por opción del menú.\n\n- Los tres controles crean un RegistroOperacion en cada alta, modificación o baja, con el empleado de la sesión.\n- La contraseña no se guarda tal cual: se guarda su hash.\n- DatosEntrada, LineaDetalle y DatosEmpleado son los datos que llegan del formulario.\n- ControlSesion (CU-20 y CU-01) es común a los dos programas: abre la sesión y da el empleado de cada operación (CU-26).",
   "created": "2026-11-11T18:00:00.000Z",
-  "updated": "2026-11-11T18:00:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "createdBy": "Itziar",
-  "updatedBy": "Itziar",
+  "updatedBy": "Javier",
   "data": {
     "nodes": [
       {
@@ -19,6 +19,7 @@
         "label": "ControlMateriaPrima",
         "attrs": [],
         "ops": [
+          "+ buscarEntradas(criterio: String): List<MateriaPrima>",
           "+ registrarEntrada(d: DatosEntrada): MateriaPrima",
           "+ eliminarEntrada(numero: int): void",
           "- validar(d: DatosEntrada): boolean"
@@ -47,6 +48,7 @@
         "label": "ControlEmpleado",
         "attrs": [],
         "ops": [
+          "+ buscarEmpleados(criterio: String): List<Empleado>",
           "+ altaEmpleado(d: DatosEmpleado, rol: String): Empleado",
           "+ modificarEmpleado(id: int, d: DatosEmpleado): void",
           "+ bajaEmpleado(id: int): void",
@@ -173,6 +175,24 @@
         "ops": [
           "+ getGradoMinimo(): double"
         ]
+      },
+      {
+        "id": "5e5101c0a7b1",
+        "type": "class",
+        "x": 1240,
+        "y": 0,
+        "label": "ControlSesion",
+        "attrs": [
+          "- empleado: Empleado"
+        ],
+        "ops": [
+          "+ iniciarSesion(usuario: String, c: String): Empleado",
+          "+ empleadoActual(): Empleado",
+          "+ cerrarSesion(): void",
+          "- abrirSesion(e: Empleado): void"
+        ],
+        "stereotype": "control",
+        "color": "#2E8B7A"
       }
     ],
     "edges": [
@@ -254,6 +274,12 @@
         "type": "dependency",
         "from": "719eb9c1fcc6",
         "to": "caeeadf9b5d8"
+      },
+      {
+        "id": "5e5101c0a7b2",
+        "type": "dependency",
+        "from": "5e5101c0a7b1",
+        "to": "3531e7aaaf41"
       }
     ],
     "routing": "orthogonal"

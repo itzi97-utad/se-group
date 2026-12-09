@@ -6,9 +6,9 @@
   "project": "Entrega 2",
   "notes": "Entrega 2 · Mapa de stakeholders en los dos formatos del Tema 3: la cebolla (decisores, clientes, influyentes, proveedores) y la matriz poder/interés.",
   "created": "2026-11-11T18:00:00.000Z",
-  "updated": "2026-11-11T18:00:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "createdBy": "Itziar",
-  "updatedBy": "Itziar",
+  "updatedBy": "Javier",
   "data": {
     "view": "grid",
     "product": "AñadaMaster",
@@ -73,7 +73,7 @@
         "name": "Viticultores",
         "role": "Traen la uva en remolques",
         "power": 0.2,
-        "interest": 0.5,
+        "interest": 0.56,
         "ring": 2,
         "sector": "proveedores",
         "attitude": "neutral",
@@ -133,6 +133,50 @@
         "sector": "influyentes",
         "attitude": "neutral",
         "notes": "Guardamos NIF, domicilios y datos de los empleados: acceso solo con usuario, registro de operaciones y copias de seguridad."
+      },
+      {
+        "id": "a7e2c41b9d01",
+        "name": "Empresa de la aplicación actual",
+        "role": "Hizo y mantiene el programa de hoy",
+        "power": 0.64,
+        "interest": 0.6,
+        "ring": 2,
+        "sector": "proveedores",
+        "attitude": "critic",
+        "notes": "Pierde el cliente y tiene los datos actuales (clientes, pedidos, entradas de uva). La dirección negocia con ella la entrega de los datos antes de empezar, y migramos y comprobamos todo antes de apagar el programa viejo."
+      },
+      {
+        "id": "a7e2c41b9d02",
+        "name": "Enólogo de la bodega",
+        "role": "Decide qué uva se acepta",
+        "power": 0.68,
+        "interest": 0.78,
+        "ring": 1,
+        "sector": "influyentes",
+        "attitude": "supporter",
+        "notes": "Fija el grado mínimo de cada variedad. Le enseñamos cómo CoreBodega marca la uva que no llega y le pedimos que valide los mínimos antes de la vendimia."
+      },
+      {
+        "id": "a7e2c41b9d03",
+        "name": "Consejo Regulador de la D.O.",
+        "role": "Normas de la denominación de origen",
+        "power": 0.53,
+        "interest": 0.18,
+        "ring": 3,
+        "sector": "influyentes",
+        "attitude": "neutral",
+        "notes": "Pide declarar los kilos y la variedad de la uva que entra. Lo que registra CoreBodega tiene que servir para esas declaraciones."
+      },
+      {
+        "id": "a7e2c41b9d04",
+        "name": "Empresa de transporte",
+        "role": "Lleva los pedidos a los clientes",
+        "power": 0.12,
+        "interest": 0.3,
+        "ring": 3,
+        "sector": "proveedores",
+        "attitude": "neutral",
+        "notes": "Recoge los pedidos. Le basta con que el pedido salga con la dirección correcta; el personal lo marca como enviado (S-07)."
       }
     ]
   }

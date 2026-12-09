@@ -130,6 +130,10 @@
   ([NN-AM-002], [Diseño de CoreReservas: _ControlFactura_ tapaba la composición Pedido–LineaPedido. Diseño de CoreBodega: una dependencia cruzaba _MateriaPrima_.], [Cajas recolocadas; ninguna línea atraviesa una clase.], [NN-AM-002 §6.1]),
   ([NN-AM-002], [La secuencia de Detalle Materia Prima (9 líneas de vida) no se podía leer en vertical.], [Va en una página apaisada, con su título, a tamaño legible.], [NN-AM-002 §7.7]),
   ([NN-AM-002], [Errata: «en el Sección 4.3».], [«al final de los casos de uso (Sección 4.3)».], [NN-AM-002 §1]),
+  ([NN-AM-002], [Solo había secuencia para las 8 opciones del menú: 7 de los 15 casos de uso no tenían, y los recuadros `ref` (Buscar cliente, Buscar materia prima…) remitían a diagramas que no existían.], [Seis secuencias nuevas: Iniciar sesión (CU-01 y CU-20), las cuatro búsquedas y Registrar responsable (CU-26). Ahora todos los casos de uso tienen la suya.], [NN-AM-002 §7.9]),
+  ([NN-AM-002], [El diseño no tenía las operaciones de búsqueda ni quién lleva la sesión, y _Factura_ no sabía de qué cliente era.], [Operaciones de búsqueda en sus controles, nuevo _ControlSesion_ y `cliente` en _Factura_, igual que en las secuencias.], [NN-AM-002 §6.1]),
+  ([NN-AM-002], [Mapa de stakeholders sin nadie en contra y sin el enólogo, la D.O. ni el transporte.], [15 stakeholders: la empresa de la aplicación actual (en contra, con plan para tratarla), el enólogo, el Consejo Regulador y la empresa de transporte.], [NN-AM-002 §3]),
+  ([NN-AM-002], [El _elevator pitch_ hablaba de un cliente y no de un tipo de cliente, y no había una versión para decirla en voz alta. Las fichas no tenían prioridad ni frecuencia.], [«Para» es ahora el segmento (bodegas familiares como Viña Alcorza) y «que», su necesidad. Pitch hablado de 30 segundos con lema. Prioridad y frecuencia en las 15 fichas.], [NN-AM-002 §2 · §4]),
   ([NN-AM-003], [El ejemplo de Gherkin no usaba la sintaxis (faltaban `Escenario`, el idioma y el mensaje) y se partía entre dos páginas.], [Escenario bien formado y en un bloque. Además, *todos* los criterios de CoreBodega están ahora en Gherkin y se ejecutan.], [NN-AM-003 §3.2 · @historias]),
   ([NN-AM-003], [Las historias de EP-06 tenían criterios en lenguaje natural y faltaba poder consultar una entrada.], [Criterios completos, nueva HU-06.6 «Consultar una entrada» y las 6 épicas de CoreBodega en 18 historias.], [@historias]),
   ([NN-AM-003], [El grado mínimo de cada variedad «se carga al instalar», sin historia que lo cubra.], [Nueva HU-10.2 y supuesto S-17; también S-14 a S-16 para las reglas que no fijaba el encargo.], [@historias · `dominio.md`]),
@@ -137,39 +141,56 @@
 )
 
 // ---------------- TCO ----------------
-// Precios sin IVA, consultados en diciembre de 2026. Ver las fuentes en el documento.
+// Precios sin IVA, consultados en diciembre de 2026; la fuente de cada uno está
+// en fuentes-tco. Los de tienda vienen con IVA y se dividen entre 1,21. Los de
+// AWS y Backblaze están en dólares y se pasan a euros a 1,09 $/€.
+// Cada fila se redondea al euro para que las sumas de la tabla cuadren.
 #let tarifa-neuranet = 45   // €/h
 #let tarifa-sistemas = 40   // €/h, técnico de sistemas externo
+#let sin-iva(x) = x / 1.21
+#let dolares(x) = x / 1.09
+#let horas-año = 730 * 12
 #let tco-comun = (
-  ([Desarrollo de AñadaMaster (850 h × 45 €/h)], 38250),
-  ([Mantenimiento de Neuranet (250 €/mes × 36)], 9000),
+  ([Desarrollo de AñadaMaster (850 h × 45 €/h)], 850 * tarifa-neuranet),
+  ([Mantenimiento de Neuranet (250 €/mes × 36)], 250 * 36),
 )
 #let tco-local-inicial = (
-  ([2 servidores torre Dell PowerEdge T160 (Xeon 6315P, 16 GB, 2 SSD en RAID 1)], 2600),
-  ([NAS Synology de 2 bahías con 2 discos de 4 TB (copias locales)], 600),
-  ([2 SAI de 1500 VA (uno por servidor)], 520),
-  ([Switch gestionable de 8 puertos], 120),
-  ([Armario rack mural ventilado de 12U (saca los equipos del sitio caluroso)], 350),
-  ([Instalación y configuración: réplica, copias y pruebas de caída (40 h × 45 €/h)], 1800),
+  ([2 servidores torre Dell PowerEdge T160 (Xeon 6315P, 16 GB, 2 discos de 2 TB en RAID 1)], 2 * calc.round(sin-iva(2589) + 139.99)),
+  ([NAS Synology DS224+ con 2 discos de 4 TB (copias locales)], calc.round(sin-iva(420.90) + 2 * sin-iva(242.61))),
+  ([2 SAI Salicru SPS 1500 ADV T (uno por servidor)], calc.round(2 * sin-iva(290.90))),
+  ([Switch gestionable de 8 puertos TP-Link TL-SG108E], calc.round(45.50)),
+  ([Armario rack mural de 12U con ventiladores (saca los equipos del sitio caluroso)], calc.round(sin-iva(145.19))),
+  ([Instalación y configuración: réplica, copias y pruebas de caída (40 h × 45 €/h)], 40 * tarifa-neuranet),
 )
 #let tco-local-anual = (
-  ([Soporte de sistemas externo (6 h/mes × 40 €/h)], 2880),
-  ([Copia diaria fuera de la bodega en almacenamiento en la nube (~1 TB)], 72),
-  ([Reparaciones y sustitución de discos], 300),
+  ([Soporte de sistemas externo (6 h/mes × 40 €/h)], 6 * 12 * tarifa-sistemas),
+  ([Copia diaria fuera de la bodega en Backblaze B2 (1 TB)], calc.round(dolares(6.95 * 12))),
+  ([Reparaciones: un disco y las baterías de un SAI en 3 años (estimación)], 300),
 )
 #let tco-nube-inicial = (
-  ([Router con VPN para unir la red de la bodega con la nube], 300),
-  ([Router 4G/5G para la línea de respaldo], 150),
-  ([Migración y configuración en AWS (50 h × 45 €/h)], 2250),
+  ([Router Teltonika RUT241: VPN con AWS, fibra y línea 4G de respaldo], calc.round(168.80)),
+  ([Migración y configuración en AWS (50 h × 45 €/h)], 50 * tarifa-neuranet),
 )
 #let tco-nube-anual = (
-  ([2 servidores de aplicación EC2 t4g.small en dos zonas (~24 €/mes)], 288),
-  ([Balanceador de carga interno (~20 €/mes)], 240),
-  ([Base de datos RDS PostgreSQL db.t4g.small Multi-AZ, 20 GB y copias automáticas (~54 €/mes)], 648),
-  ([VPN sitio a sitio de AWS (0,049 €/h ≈ 36 €/mes)], 432),
-  ([Transferencia de datos y monitorización (~5 €/mes)], 60),
-  ([Línea 4G de respaldo (~20 €/mes)], 240),
-  ([Soporte de sistemas externo (2 h/mes × 40 €/h)], 960),
+  ([2 servidores de aplicación EC2 t4g.small en dos zonas (≈ 25 €/mes)], calc.round(dolares(2 * 0.0184 * horas-año))),
+  ([Balanceador de carga interno (≈ 20 €/mes)], calc.round(dolares((0.0225 + 0.008) * horas-año))),
+  ([Base de datos RDS PostgreSQL db.t4g.small Multi-AZ, 20 GB y copias automáticas (≈ 52 €/mes)], calc.round(dolares(0.07 * horas-año) + 5 * 12)),
+  ([VPN sitio a sitio de AWS (0,05 \$/h ≈ 34 €/mes)], calc.round(dolares(0.05 * horas-año))),
+  ([Transferencia de datos, discos y monitorización (≈ 6 €/mes, estimación)], 6 * 12),
+  ([Línea 4G de respaldo, solo datos (≈ 6 €/mes)], calc.round(12 * sin-iva(7))),
+  ([Soporte de sistemas externo (2 h/mes × 40 €/h)], 2 * 12 * tarifa-sistemas),
+)
+// De dónde sale cada precio (se imprime en el informe, después de la recomendación)
+#let fuentes-tco = (
+  ([Servidor], [Dell PowerEdge T160 con Xeon 6315P, 16 GB y un disco de 2 TB: 2.589 € con IVA en #link("https://www.pccomponentes.com/servidor-dell-poweredge-t160-intel-xeon-6315p-16gb-2tb-tower-no-os")[PcComponentes]. Segundo disco Seagate Exos 7E10 de 2 TB para el RAID 1 (por software): 139,99 € sin IVA en #link("https://bechtle.com/es-en/shop/seagate-exos-7e10-2tb-hdd--4609101--p")[Bechtle].]),
+  ([NAS], [Synology DS224+, 420,90 €, y dos WD Red Plus de 4 TB, 242,61 € cada uno, con IVA en PcComponentes (#link("https://www.pccomponentes.com/synology-diskstation-ds224-plus-nas")[NAS], #link("https://www.pccomponentes.com/disco-duro-western-digital-red-plus-4tb-hdd-5400rpm-sata-iii-para-nas-180mb-s")[disco]).]),
+  ([SAI], [Salicru SPS 1500 ADV T, 290,90 € con IVA en #link("https://www.pccomponentes.com/salicru-sps-advance-t-sai-line-1500-va")[PcComponentes].]),
+  ([Switch y armario], [TP-Link TL-SG108E, 45,50 € sin IVA en #link("https://www.bruneau.es/product/tp-link-tl-sg108e-gestionado-l2-gigabit-ethernet-10-100-1000-negro/427930")[Bruneau]. Armario Phasak Pro PHO 2112 (12U, 600 × 450, con 2 ventiladores), 145,19 € con IVA en #link("https://www.pccomponentes.com/phasak-pro-pho-2112-armario-rack-mural-19-12u-600x450")[PcComponentes].]),
+  ([Copia fuera], [Backblaze B2: 6,95 \$ por TB al mes (#link("https://www.backblaze.com/cloud-storage/pricing")[Backblaze]).]),
+  ([Router y línea 4G], [Teltonika RUT241, 168,80 € sin IVA en #link("https://ie.rs-online.com/web/p/routers/2872377")[RS Components], que hace la VPN con AWS y pasa a 4G si se cae la fibra. Tarifa solo datos de 100 GB de Simyo, 7 €/mes con IVA (#link("https://roams.es/telefonia/rankings/tarifa-solo-datos/")[Roams], septiembre de 2026).]),
+  ([AWS], [EC2 t4g.small: 0,0184 \$/h en la región de España (#link("https://aws-pricing.com/t4g.small.html")[aws-pricing.com]). Balanceador: 0,0225 \$/h más 0,008 \$ por LCU y hora, con 1 LCU (#link("https://aws.amazon.com/elasticloadbalancing/pricing/")[AWS], precios de su ejemplo de EE. UU.; en España puede ser algo más). RDS Multi-AZ: 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]), más unos 5 €/mes de disco (estimación). VPN: 0,05 \$/h por conexión (#link("https://aws.amazon.com/vpn/pricing/")[AWS]). Un mes son 730 horas.]),
+  ([Horas de trabajo], [Neuranet: 45 €/h, la tarifa de nuestra propuesta. Técnico de sistemas: un sueldo medio de 27.205 €/año (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026), con la Seguridad Social (× 1,3) y unas 1.750 h al año, cuesta unos 20 €/h; una empresa externa factura más o menos el doble, 40 €/h.]),
+  ([Cambio e IVA], [1 € = 1,09 \$ (#link("https://www.bbvaresearch.com/publicaciones/europa-el-euro-bajo-presion/")[BBVA Research], 1 de diciembre de 2026). Los precios de tienda con IVA se dividen entre 1,21.]),
 )
 #let suma(l) = l.map(x => x.at(1)).sum()
 #let euros(n) = {
@@ -206,7 +227,7 @@
   let barra(v, c) = box(width: 0.9cm, height: alto * v / maximo, fill: c)
   grid(columns: (auto,) * 3, column-gutter: 1.1cm, align: bottom,
     ..range(3).map(i => stack(spacing: 3pt,
-      align(center, text(size: size * 0.9, fill: muted, euros(l.at(i)) + "  ·  " + euros(n.at(i)))),
+      align(center, text(size: size * 0.9, weight: 700, { text(fill: petroleo, euros(l.at(i))); linebreak(); text(fill: sinapsis, euros(n.at(i))) })),
       align(center, grid(columns: 2, column-gutter: 4pt, align: bottom, barra(l.at(i), petroleo), barra(n.at(i), sinapsis))),
       align(center, text(size: size, weight: 700)[Año #(i + 1)]))))
   v(4pt)
@@ -256,7 +277,7 @@
 
 #let comparacion-tco = (
   ([Coste a 3 años], [#euros(total-local)], [#euros(total-nube)]),
-  ([Inversión el primer año], [#euros(suma(tco-local-inicial))], [#euros(suma(tco-nube-inicial))]),
+  ([Inversión inicial], [#euros(suma(tco-local-inicial))], [#euros(suma(tco-nube-inicial))]),
   ([Si falla un servidor], [Se pasa al de respaldo a mano, hasta 15 min], [Cambio automático en 1–2 min]),
   ([Si se corta internet], [Se sigue trabajando], [Se pasa a la línea 4G; si también falla, no se trabaja]),
   ([Mantenimiento del hardware], [De la bodega: discos, SAI, sustituciones], [Del proveedor]),
