@@ -228,7 +228,7 @@ Cada caso de uso tiene su especificación completa (actor, precondiciones, flujo
   }
 }
 
-Las búsquedas y el inicio de sesión se reutilizan desde otros casos de uso y no tienen diagrama de secuencia propio.
+Las búsquedas, el inicio de sesión y el registro del responsable se reutilizan desde otros casos de uso. Sus secuencias están en NN-AM-002, apartado 7.9.
 
 === Supuestos
 
