@@ -49,7 +49,7 @@
   #grid(columns: (1fr, 1fr), column-gutter: 0.8cm,
     pieza([Bien], [- Casos de uso como hilo de todo
       - Roles claros
-      - Plantillas y PDF automáticos
+      - Fechas y responsables claros
       - Supuestos escritos], color: sinapsis, alto: 8.5cm),
     pieza([Mejoraríamos], [- Una sola reunión con el cliente
       - Mucho papel y nada ejecutable
@@ -121,7 +121,7 @@
     cifra([≥ 2], [criterios de aceptación \ en cada historia], color: brasa),
     cifra([#historias.map(escenarios).sum()], [escenarios en Gherkin \ (extra)], color: petroleo))
   #v(0.5cm)
-  #text(size: 17pt)[Todas las épicas de CoreBodega están en historias, y cada una tiene al menos dos criterios. Además los hemos escrito en Gherkin. El documento los saca de los mismos ficheros con los que probamos la aplicación.]
+  #text(size: 17pt)[Todas las épicas de CoreBodega están en historias, y cada una tiene al menos dos criterios. Además los hemos escrito en Gherkin. Con esos mismos criterios hemos probado la aplicación.]
 ]
 #slide(title: [Una historia de cerca: HU-06.3])[
   #grid(columns: (0.9fr, 1.6fr), column-gutter: 0.5cm, align: top,

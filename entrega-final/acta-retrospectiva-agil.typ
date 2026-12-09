@@ -53,7 +53,7 @@ Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). 
     - Cada uno tenía un papel claro en las puertas: Itziar aprobaba los criterios, Javier la arquitectura y Diego la revisión.
   ],
   text(fill: brasa, weight: 700)[Mal], [
-    - El Scrum Master también escribía Gherkin y la PO también redactaba informes: los papeles se mezclan en un equipo tan pequeño.
+    - El Scrum Master también escribía Gherkin: los papeles se mezclan en un equipo tan pequeño.
     - La revisión del código generado se hizo con prisa en el sprint 2; la lista `REVISION.md` llegó tarde.
   ],
   text(fill: petroleo, weight: 700)[Mejorable], [

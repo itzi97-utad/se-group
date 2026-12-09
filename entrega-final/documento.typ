@@ -135,7 +135,7 @@ El 9 de diciembre nos juntamos los cuatro para repasar cómo nos ha ido el proye
   callout(title: [Ha funcionado bien], accent: sinapsis)[
     - Empezar por los *casos de uso*: de ellos han salido las clases, las secuencias, el backlog y ahora las pruebas.
     - *Roles claros* desde NN-AM-001; cada uno sabía qué revisar.
-    - Plantillas comunes y PDF generados solos en GitHub: todo se ve igual y nadie compila a mano.
+    - *Fechas claras*: cada entrega tuvo su fecha y su responsable, y todas llegaron a tiempo.
     - Los *supuestos escritos* (S-01…S-17) nos dejaron avanzar sin respuestas del cliente.
   ],
   callout(title: [Mejoraríamos], accent: brasa)[
@@ -216,7 +216,7 @@ Cada casilla del mapa es una historia, y en la @historias está completa con sus
 
 = Historias de usuario de CoreBodega <historias>
 
-Aquí están todas las épicas de CoreBodega del backlog (NN-AM-003, §3.1) partidas en historias. Cada historia usa el formato *como / quiero / para* y tiene al menos dos criterios de aceptación. Los criterios están escritos primero con palabras y luego en Gherkin, en español. El Gherkin no lo hemos copiado a mano: el documento lo lee de los mismos ficheros `.feature` que usamos para generar y probar la aplicación (@ia).
+Aquí están todas las épicas de CoreBodega del backlog (NN-AM-003, §3.1) partidas en historias. Cada historia usa el formato *como / quiero / para* y tiene al menos dos criterios de aceptación. Los criterios están escritos primero con palabras y luego en Gherkin, en español. Son los mismos criterios con los que hemos generado y probado la aplicación (@ia).
 
 #tabla(columns: (auto, 1fr, auto, auto, auto), header: ([Épica], [Objetivo], [Historias], [Puntos], [Escenarios]),
   ..epicas.map(e => ([*#e.id* #e.nombre], [#e.objetivo], [#de-epica(e.id).len()], [#puntos(de-epica(e.id))],
