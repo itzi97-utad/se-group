@@ -14,7 +14,7 @@
     text(size: size, cuerpo)
   })
 #let tabla(size: 14pt, ..a) = { set text(size: size); set par(justify: false); neuranet-table(..a) }
-#let cifra(n, t, color: sinapsis) = block(width: 100%, fill: niebla, inset: 14pt, stroke: (top: 4pt + color), {
+#let cifra(n, t, color: sinapsis) = block(width: 100%, height: 4.4cm, fill: niebla, inset: 14pt, stroke: (top: 4pt + color), {
   align(center, text(font: headingfont, size: 40pt, weight: 700, fill: petroleo, n))
   align(center, text(size: 15pt, t))
 })
@@ -115,18 +115,18 @@
 
 // ---------------------------------------------------------------- Diego
 #section-tag[5 · Historias y Gherkin · Diego]
-#slide(title: [6 épicas, 18 historias, criterios ejecutables])[
+#slide(title: [18 historias en 6 épicas])[
   #grid(columns: (1fr, 1fr, 1fr), column-gutter: 0.6cm,
     cifra([#historias.len()], [historias \ como / quiero / para]),
-    cifra([#historias.map(escenarios).sum()], [escenarios en Gherkin], color: brasa),
-    cifra([#puntos(historias)], [puntos], color: petroleo))
+    cifra([≥ 2], [criterios de aceptación \ en cada historia], color: brasa),
+    cifra([#historias.map(escenarios).sum()], [escenarios en Gherkin \ (extra)], color: petroleo))
   #v(0.5cm)
-  #text(size: 17pt)[Cada historia tiene al menos dos criterios, escritos con palabras *y también en Gherkin*. El documento los saca de los mismos ficheros con los que probamos la aplicación.]
+  #text(size: 17pt)[Todas las épicas de CoreBodega están en historias, y cada una tiene al menos dos criterios. Además los hemos escrito en Gherkin. El documento los saca de los mismos ficheros con los que probamos la aplicación.]
 ]
 #slide(title: [Una historia de cerca: HU-06.3])[
-  #grid(columns: (0.85fr, 1.3fr), column-gutter: 0.7cm, align: top,
-    tarjeta(hu-por-id("HU-06.3"), size: 13pt),
-    gherkin(hu-por-id("HU-06.3"), size: 10.5pt, escenario: 1))
+  #grid(columns: (0.9fr, 1.6fr), column-gutter: 0.5cm, align: top,
+    tarjeta(hu-por-id("HU-06.3"), size: 12.5pt),
+    gherkin(hu-por-id("HU-06.3"), size: 8.6pt, escenario: 1))
 ]
 
 #section-tag[6 · Construido con IA · Diego]

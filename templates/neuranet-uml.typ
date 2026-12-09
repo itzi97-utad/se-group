@@ -295,6 +295,8 @@
   }
   // ---- límites del dibujo ----
   let all = boxes.values() + containers.map(c => (x: c.x, y: c.y - S * 1.9, w: c.w, h: c.h + S * 1.9))
+  // los bucles sobre sí mismo suben por encima de la caja: que quepan en el dibujo
+  let all = all + edges.filter(e => e.from == e.to and e.from in boxes).map(e => { let b = boxes.at(e.from); (x: b.x, y: b.y - S * 2.4, w: b.w, h: 1) })
   let mx = calc.min(..all.map(b => b.x)) - S * 3
   let my = calc.min(..all.map(b => b.y)) - S * 3
   let W = calc.max(..all.map(b => b.x + b.w)) - mx + S * 3
@@ -316,6 +318,23 @@
       }
     }
     // relaciones
+    // rutas de todas las relaciones, para que las etiquetas no caigan encima de otra línea
+    let rutas = edges.filter(e => e.from in boxes and e.to in boxes and e.from != e.to).map(e =>
+      _route(B(e.from), B(e.to), boxes.keys().filter(k => k != e.from and k != e.to).map(B)))
+    let pisa(cx, cy, w, h, propia) = {
+      let hit = false
+      for r in rutas {
+        if r == propia { continue }
+        for i in range(r.len() - 1) {
+          let (x0, y0) = r.at(i); let (x1, y1) = r.at(i + 1)
+          for t in range(11) {
+            let px = x0 + (x1 - x0) * t / 10; let py = y0 + (y1 - y0) * t / 10
+            if calc.abs(px - cx) < w / 2 + 1.5 and calc.abs(py - cy) < h / 2 + 1 { hit = true }
+          }
+        }
+      }
+      hit
+    }
     for e in edges {
       if e.from in boxes and e.to in boxes {
         let a = B(e.from); let b = B(e.to)
@@ -345,8 +364,20 @@
           // punto a t del inicio del tramo s0→s1, desplazado s a un lado
           let along(s0, s1, t, s) = { let (ux, uy, _) = _unit(s0, s1); (s0.at(0) + ux * t - uy * s, s0.at(1) + uy * t + ux * s) }
           let fl = e.at("fromLabel", default: ""); let tl = e.at("toLabel", default: "")
-          if fl != "" { let pt = along(p, pts.at(1), S * 2.6, off); _label(pt.at(0), pt.at(1), fl, size * 0.92, fill: brasa) }
-          if tl != "" { let pt = along(q0, q, _unit(q0, q).at(2) - S * 2.6, off); _label(pt.at(0), pt.at(1), tl, size * 0.92, fill: brasa) }
+          // multiplicidades: a un lado de la línea; si ahí pisan otra línea, al otro lado
+          let mult(s0, s1, t, body) = {
+            let w = measure(text(size: size * 0.92, body)).width / 1pt + 3; let h = S * 1.1
+            // t avanza desde su extremo: probamos más lejos y al otro lado
+            let len = _unit(s0, s1).at(2)
+            let dir = if t > len / 2 { -1 } else { 1 }
+            let cands = ()
+            for dt in (0, S * 2, S * 4) { for o in (off, -off) { cands.push(along(s0, s1, calc.max(S, calc.min(len - S, t + dir * dt)), o)) } }
+            let pt = cands.find(c => not pisa(c.at(0), c.at(1), w, h, pts))
+            if pt == none { pt = cands.first() }
+            _label(pt.at(0), pt.at(1), body, size * 0.92, fill: brasa)
+          }
+          if fl != "" { mult(p, pts.at(1), S * 2.6, fl) }
+          if tl != "" { mult(q0, q, _unit(q0, q).at(2) - S * 2.6, tl) }
           if lab != "" {
             let k = range(n - 1).sorted(key: i => -_unit(pts.at(i), pts.at(i + 1)).at(2)).first()
             let pt = along(pts.at(k), pts.at(k + 1), _unit(pts.at(k), pts.at(k + 1)).at(2) / 2, if e.type == "transition" { 0 } else { -off * 1.1 })
@@ -595,6 +626,15 @@
       place(top + left, dx: (xs.at(j) - hw.at(j) / 2) * 1pt, dy: (hh - measure(heads.at(j)).height / 1pt) * 1pt, heads.at(j))
       _ln((xs.at(j), hh + S * 0.5), (xs.at(j), H - S * 0.5), paint: hairline.darken(25%), th: 0.7pt, dash: "dashed")
     }
+    // primer hueco a partir de x donde un texto de ancho w no pisa una activación ni una línea de vida
+    let sitio(x, y0, y1, w, xmax: none) = {
+      let bars = acts.filter(ac => ac.at(1) < y1 and ac.at(2) > y0).map(ac => xs.at(ac.at(0)) - 3.5 + ac.at(3) * 3.5)
+      let lim = if xmax != none { xmax } else { W - S * 0.5 }
+      let cands = (x,) + bars.map(ax => ax + 9).filter(c => c > x)
+      // lo que tapa de activaciones en cada sitio; gana el que menos tapa (y el más a la izquierda)
+      let tapa(c) = bars.map(ax => calc.max(0, calc.min(c + w, ax + 7) - calc.max(c, ax))).sum(default: 0) + (if c + w > lim { 1000 } else { 0 })
+      cands.sorted(key: c => tapa(c) * 10000 + c).first()
+    }
     let draw-frame(f, pass) = {
       let s = span.at(str(f.i))
       let inset = S * 1.6 + (2 - calc.min(f.depth, 2)) * S * 0.9
@@ -616,14 +656,27 @@
         let gw = calc.max(measure(text(size: size * 0.92, weight: 600)[\[#f.guard\]]).width / 1pt,
           ..f.elses.map(e => measure(text(size: size * 0.92, weight: 600)[\[#e.guard\]]).width / 1pt - tgw))
         x1 = calc.max(x1, x0 + tgw + gw + S * 2)
+        // dónde van las guardas sin pisar activaciones; el fragmento se ensancha si hace falta
+        let gt = text(size: size * 0.92, weight: 600, fill: paint)[\[#f.guard\]]
+        let gtw = measure(gt).width / 1pt + S * 0.5
+        let gtx = sitio(x0 + tgw + S * 0.4, f.y0, f.y0 + S * 1.4, gtw)
+        if gtx + gtw + S * 0.3 > W - S * 0.5 { gtx = x0 + tgw + S * 0.4 } else { x1 = calc.max(x1, gtx + gtw + S * 0.3) }
+        let gex = f.elses.map(e => {
+          let ge = text(size: size * 0.92, weight: 600, fill: paint)[\[#e.guard\]]
+          let gew = measure(ge).width / 1pt + S * 0.5
+          let gx = sitio(x0 + S * 0.5, e.y, e.y + S * 1.4, gew)
+          if gx + gew + S * 0.3 > W - S * 0.5 { (ge, x0 + S * 0.5, gew) } else { (ge, gx, gew) }
+        })
+        for g in gex { if g.at(1) + g.at(2) + S * 0.3 <= W - S * 0.5 { x1 = calc.max(x1, g.at(1) + g.at(2) + S * 0.3) } }
         if pass == 0 { place(top + left, dx: x0 * 1pt, dy: f.y0 * 1pt, rect(width: (x1 - x0) * 1pt, height: (f.y1 - f.y0) * 1pt, stroke: 0.8pt + paint)) }
         if pass == 1 {
         place(top + left, dx: x0 * 1pt, dy: f.y0 * 1pt, box(fill: paint, inset: (x: S * 0.7 * 1pt, y: S * 0.3 * 1pt),
           text(size: size * 0.9, weight: 700, fill: white, f.op)))
-        place(top + left, dx: (x0 + tgw + S * 0.4) * 1pt, dy: (f.y0 + S * 0.15) * 1pt, box(fill: white, inset: (x: S * 0.25 * 1pt, y: S * 0.12 * 1pt), text(size: size * 0.92, weight: 600, fill: paint)[\[#f.guard\]]))
-        for e in f.elses {
+        place(top + left, dx: gtx * 1pt, dy: (f.y0 + S * 0.15) * 1pt, box(fill: white, inset: (x: S * 0.25 * 1pt, y: S * 0.12 * 1pt), gt))
+        for (k, e) in f.elses.enumerate() {
           _ln((x0, e.y), (x1, e.y), paint: paint, th: 0.7pt, dash: "dashed")
-          place(top + left, dx: (x0 + S * 0.5) * 1pt, dy: (e.y + S * 0.2) * 1pt, box(fill: white, inset: (x: S * 0.25 * 1pt, y: S * 0.12 * 1pt), text(size: size * 0.92, weight: 600, fill: paint)[\[#e.guard\]]))
+          let (ge, gx, _) = gex.at(k)
+          place(top + left, dx: gx * 1pt, dy: (e.y + S * 0.2) * 1pt, box(fill: white, inset: (x: S * 0.25 * 1pt, y: S * 0.12 * 1pt), ge))
         }
         }
       }
@@ -660,8 +713,26 @@
           _ln((q.at(0) - 5, m.y - 5), (q.at(0) + 5, m.y + 5), th: 1.2pt); _ln((q.at(0) - 5, m.y + 5), (q.at(0) + 5, m.y - 5), th: 1.2pt)
         }
         let lw = measure(lab).width / 1pt
-        let lx = (p.at(0) + q.at(0)) / 2 - lw / 2
-        place(top + left, dx: lx * 1pt, dy: (m.y - S * 1.45) * 1pt, lab)
+        // la etiqueta va encima de la flecha, donde no la cruce otra línea de vida
+        // ni una activación: en el centro, o en el primer o último tramo
+        let ly0 = m.y - S * 1.45; let ly1 = m.y - S * 0.2
+        let xa = calc.min(p.at(0), q.at(0)); let xb = calc.max(p.at(0), q.at(0))
+        let lo = calc.min(m.a, m.b); let hi = calc.max(m.a, m.b)
+        let libre(x0) = {
+          let x1 = x0 + lw
+          let ok = true
+          for j in range(lo + 1, hi) { if xs.at(j) > x0 - 2 and xs.at(j) < x1 + 2 { ok = false } }
+          for ac in acts {
+            let ax = xs.at(ac.at(0)) - 3.5 + ac.at(3) * 3.5
+            if ac.at(1) < ly1 and ac.at(2) > ly0 and ax < x1 + 1 and ax + 7 > x0 - 1 { ok = false }
+          }
+          ok
+        }
+        let cands = ((xa + xb) / 2 - lw / 2, xa + S * 0.8, xb - S * 0.8 - lw)
+        for j in range(lo, hi) { cands.push((xs.at(j) + xs.at(j + 1)) / 2 - lw / 2) }
+        let lx = cands.find(libre)
+        if lx == none { lx = cands.first() }
+        place(top + left, dx: lx * 1pt, dy: ly0 * 1pt, box(fill: white, outset: (x: 1pt), lab))
       }
     }
     // notas

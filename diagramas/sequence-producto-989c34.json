@@ -204,7 +204,7 @@
         "id": "9209dcb468e0",
         "t": "open",
         "op": "opt",
-        "guard": "marcar como inactivo (S-02)"
+        "guard": "inactivar (S-02)"
       },
       {
         "id": "7e032fd0db16",
