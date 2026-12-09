@@ -28,7 +28,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "03/12/2026", "Neuranet", [Modelo Vendimia, backlog con las historias de EP-06 y Proceso Unificado.]),
-  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: plan de 25 semanas en lugar de un año, tabla de artefactos por fase, ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: plan de 25 semanas en lugar de un año, tabla de artefactos por fase, ejemplo de Gherkin bien formado y sin partir, secuencia de Detalle Materia Prima en apaisado, mapa de stakeholders y diagramas de clases sin solapes. Detalle en NN-AM-004, apartado 2.]),
 )
 #pagebreak()
 

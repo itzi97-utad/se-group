@@ -39,11 +39,11 @@ Después del post mortem del PUD (NN-AM-ACT-02) nos quedó una pregunta: ¿cómo
 #tabla(columns: (1fr, auto, auto), header: ([Medida], [Sprint 1], [Sprint 2]),
   [Historias comprometidas / terminadas], [8 / 8], [7 / 7],
   [Puntos comprometidos / terminados], [22 / 22], [19 / 19],
-  [Escenarios en verde al cerrar el sprint], [52 de 52], [100 de 100 (acumulado)],
+  [Casos de prueba en verde al cerrar el sprint], [52 de 52], [100 de 100 (acumulado)],
   [Errores encontrados en la especificación], [0], [1 (HU-06.4)],
   [Decisiones pendientes con la bodega], [1], [2],
 )
-Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). En total quedaron 107 escenarios automáticos.
+Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). En total quedaron 107 casos de prueba automáticos.
 
 = El equipo
 
@@ -51,7 +51,6 @@ Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). 
   text(fill: sinapsis, weight: 700)[Bien], [
     - Escribir los criterios juntos (Samuel e Itziar) antes de construir evitó discusiones después: el «hecho» estaba claro.
     - Cada uno tenía un papel claro en las puertas: Itziar aprobaba los criterios, Javier la arquitectura y Diego la revisión.
-    - La daily de 15 minutos fue suficiente para un equipo de cuatro que trabaja en remoto.
   ],
   text(fill: brasa, weight: 700)[Mal], [
     - El Scrum Master también escribía Gherkin y la PO también redactaba informes: los papeles se mezclan en un equipo tan pequeño.
@@ -67,7 +66,7 @@ Nos sobró tiempo y adelantamos dos historias del sprint 3 (HU-08.2 y HU-09.1). 
 
 #tabla(columns: (auto, 1fr), header: ([], [Qué dijimos]),
   text(fill: sinapsis, weight: 700)[Bien], [
-    - Los criterios en Gherkin funcionan como contrato: la IA programa contra ellos y las pruebas salen solas. 107 escenarios en verde y 21 pruebas unitarias.
+    - Los criterios en Gherkin funcionan como contrato: la IA programa contra ellos y las pruebas salen solas. 107 casos de prueba en verde y 21 pruebas unitarias.
     - Las pruebas *encontraron un error en la especificación* (un ejemplo de búsqueda imposible de cumplir) antes de que llegara al cliente. Se corrigió el `.feature`, no el código.
     - El story map dejó claro qué entra en cada sprint y por qué: el sprint 1 ya permite registrar un remolque de principio a fin.
     - Con IA, programar dejó de ser lo lento: el tiempo se fue en definir y revisar, como prevé Vendimia.

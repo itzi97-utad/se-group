@@ -258,7 +258,7 @@ historias:
     cu: CU-23
     feature: HU-07.3-baja-empleado.feature
     criterios:
-      - La baja es lógica - el empleado queda inactivo y ya no puede entrar (S-04).
+      - "La baja es lógica: el empleado queda inactivo y ya no puede entrar (S-04)."
       - Su historial de operaciones se conserva.
       - Un administrador no puede darse de baja a sí mismo (S-14).
       - Queda registrado quién hizo la baja.

@@ -25,7 +25,7 @@
     set text(size: size)
     set par(justify: false, leading: 0.5em)
     set align(left)
-    [#text(weight: 700, fill: petroleo)[#hu.id · #hu.titulo] #h(1fr) #text(fill: muted)[#hu.prioridad · #hu.puntos ptos · Sprint #if hu.sprint == 3 [3+] else [#hu.sprint] · #hu.cu]]
+    [#text(weight: 700, fill: petroleo)[#hu.id · #hu.titulo] #h(1fr) #text(fill: muted)[#hu.prioridad · #hu.puntos #if hu.puntos == 1 [pto] else [ptos] · Sprint #if hu.sprint == 3 [3+] else [#hu.sprint] · #hu.cu]]
     v(2pt)
     [*Como* #hu.como, *quiero* #hu.quiero, *para* #hu.para.]
     v(1pt)
@@ -124,16 +124,16 @@
 #let correcciones = (
   ([NN-AM-001], [Faltaba el estudio de coste total (TCO). Lo pedíais en el encargo, pero se nos quedó fuera de la propuesta inicial.], [Estudio completo: dos alternativas con su arquitectura y su diagrama, costes a 3 años con precios reales y recomendación.], [Este documento, @tco]),
   ([NN-AM-003], [El plan del PUD duraba casi un año (de septiembre a agosto), contado en meses. No cuadraba con las 850 horas de desarrollo del estudio de coste.], [Gantt nuevo de 25 semanas, contado en semanas: 4 personas a unas 15 h por semana. El sistema queda en uso en marzo, seis meses antes de la vendimia.], [NN-AM-003 §4.1 · §4.4 · §4.5]),
-  ([NN-AM-003], [Los artefactos de cada fase eran una lista mezclada en una celda, sin decir dónde estaban ni si estaban hechos. En la presentación solo se veía esa tabla.], [Tabla de artefactos por fase con su nombre del PUD, dónde está cada uno y su estado. En la presentación, una diapositiva por fase con sus artefactos y un ejemplo real.], [NN-AM-003 §4.1 · presentación]),
+  ([NN-AM-003], [Los artefactos de cada fase eran una lista mezclada en una celda, sin decir dónde estaban ni si estaban hechos. En la presentación solo se veía esa tabla.], [Tabla de artefactos por fase con su nombre del PUD, dónde está cada uno y su estado. En la presentación, una diapositiva por fase con sus artefactos y un ejemplo real.], [NN-AM-003 §4.1 · presentación de NN-AM-003]),
   ([NN-AM-002 · 003], [Mapa de stakeholders: los títulos «Monitorizar» y «Mantener informados» y los nombres de los anillos de la cebolla quedaban tapados por los puntos.], [Títulos de los cuadrantes de abajo en la parte inferior, nombres de los anillos en una leyenda y dos stakeholders recolocados para que no se pisen.], [NN-AM-002 §3 · NN-AM-003 §4.2.3]),
   ([NN-AM-002], [Modelo de dominio de CoreReservas: la etiqueta «recibe» quedaba debajo de _EstadoPedido_.], [Clases reordenadas: Producto junto a LineaPedido y el enumerado aparte, sin cruces.], [NN-AM-002 §5.1]),
   ([NN-AM-002], [Diseño de CoreReservas: _ControlFactura_ tapaba la composición Pedido–LineaPedido. Diseño de CoreBodega: una dependencia cruzaba _MateriaPrima_.], [Cajas recolocadas; ninguna línea atraviesa una clase.], [NN-AM-002 §6.1]),
   ([NN-AM-002], [La secuencia de Detalle Materia Prima (9 líneas de vida) no se podía leer en vertical.], [Va en una página apaisada, con su título, a tamaño legible.], [NN-AM-002 §7.7]),
   ([NN-AM-002], [Errata: «en el Sección 4.3».], [«al final de los casos de uso (Sección 4.3)».], [NN-AM-002 §1]),
-  ([NN-AM-003], [El ejemplo de Gherkin no usaba la sintaxis (faltaban `Escenario`, el idioma y el mensaje) y se partía entre dos páginas.], [Escenario bien formado y en un bloque. Además, *todos* los criterios de CoreBodega están ahora en Gherkin y se ejecutan.], [NN-AM-003 §3.2 · @historias]),
-  ([NN-AM-003], [Las historias de EP-06 tenían criterios en lenguaje natural y faltaba poder consultar una entrada.], [Criterios completos, nueva HU-06.6 «Consultar una entrada» y las 6 épicas de CoreBodega en 18 historias.], [@historias]),
+  ([NN-AM-003], [El ejemplo de Gherkin no usaba la sintaxis (faltaban `Escenario`, el idioma y el mensaje) y se partía entre dos páginas.], [Escenario bien formado y en un bloque. Además, *todos* los criterios de CoreBodega están ahora en Gherkin y se ejecutan.], [NN-AM-003 §3.2 · este documento, @historias]),
+  ([NN-AM-003], [Las historias de EP-06 tenían criterios en lenguaje natural y faltaba poder consultar una entrada.], [Criterios completos, nueva HU-06.6 «Consultar una entrada» y las 6 épicas de CoreBodega en 18 historias.], [este documento, @historias]),
   ([NN-AM-003], [El grado mínimo de cada variedad «se carga al instalar», sin historia que lo cubra.], [Nueva HU-10.2 y supuesto S-17; también S-14 a S-16 para las reglas que no fijaba el encargo.], [@historias · `dominio.md`]),
-  ([Todas], [Los documentos no decían qué había cambiado.], [Versión 1.1 en el control de versiones de NN-AM-002 y NN-AM-003, con el resumen de los cambios.], [Portadas]),
+  ([Todas], [Los documentos no decían qué había cambiado.], [Versión 1.1 en el control de versiones de NN-AM-002 y NN-AM-003, con el resumen de los cambios.], [Portada y control de versiones]),
 )
 
 // ---------------- TCO ----------------
@@ -274,7 +274,7 @@
   ([Primera versión usable], [Al final de Construcción 1 (enero 2027); CoreBodega, al final de Construcción 3 (marzo).], [Al final del sprint 2 (noviembre 2026): CoreBodega básico.]),
   ([Pruebas], [Al final de cada iteración y de la fase.], [En cada historia: la definición de hecho exige que pasen sus escenarios.]),
   ([Riesgos], [Lista de riesgos en Inicio; la arquitectura ejecutable, en Elaboración.], [Sprint 0 con la arquitectura mínima; impedimentos a la vista cada día.]),
-  ([Contrato], [Precio cerrado por proyecto.], [Precio por sprint, o cerrado con alcance que se puede cambiar por historias del mismo tamaño.]),
+  ([Contrato], [Precio cerrado por proyecto.], [Precio por sprint, o precio cerrado con alcance flexible: se cambian unas historias por otras del mismo tamaño.]),
 )
 
 #let roles-scrum = (
@@ -307,8 +307,8 @@
   groups: (("oct 2026", 4), ("nov", 5), ("dic", 4), ("ene 2027", 4), ("feb", 4), ("mar", 4)),
   rows: (
     ([Sprint 0: visión, backlog, arquitectura], 1, 3, "planned"),
-    ([Sprints 1–2: CoreBodega básico], 4, 7, "planned"),
-    ([Sprints 3–4: personal, registro, copias], 8, 11, "planned"),
+    ([Sprints 1–2: uva, acceso y personal], 4, 7, "planned"),
+    ([Sprints 3–4: consulta del registro, copias], 8, 11, "planned"),
     ([Sprints 5–7: clientes, productos, pedidos], 14, 19, "planned"),
     ([Sprints 8–9: facturas y redundancia], 20, 23, "planned"),
     ([Sprint 10: formación y ajustes], 24, 25, "planned"),

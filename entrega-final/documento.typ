@@ -46,17 +46,17 @@ Con este informe cerramos esta etapa de AñadaMaster. Junto a él os mandamos lo
 )
 
 #cards(columns: 3,
-  (title: [1 · Correcciones], accent: petroleo, body: [Qué hemos corregido de los documentos anteriores y dónde.]),
-  (title: [2 · Coste total], accent: brasa, body: [Equipos propios o nube: arquitectura, costes a 3 años y recomendación.]),
-  (title: [3 · Post mortem], accent: chispa, body: [Qué ha ido bien y qué mejoraríamos del equipo y del PUD.]),
-  (title: [4 · ¿Y con ágil?], accent: sinapsis, body: [Qué habría cambiado con Scrum y cómo lo habríamos hecho.]),
-  (title: [5 · Story map], accent: petroleo, body: [Los dos primeros sprints de CoreBodega.]),
-  (title: [6–7 · CoreBodega con IA], accent: brasa, body: [18 historias, 78 escenarios en Gherkin (109 casos de prueba) y el material para generar y probar la aplicación.]),
+  (title: [2 · Correcciones], accent: petroleo, body: [Qué hemos corregido de los documentos anteriores y dónde.]),
+  (title: [3 · Coste total], accent: brasa, body: [Equipos propios o nube: arquitectura, costes a 3 años y recomendación.]),
+  (title: [4 · Post mortem], accent: chispa, body: [Qué ha ido bien y qué mejoraríamos del equipo y del PUD.]),
+  (title: [5 · ¿Y con ágil?], accent: sinapsis, body: [Qué habría cambiado con Scrum y cómo lo habríamos hecho.]),
+  (title: [6 · Story map], accent: petroleo, body: [Los dos primeros sprints de CoreBodega.]),
+  (title: [7–8 · CoreBodega con IA], accent: brasa, body: [18 historias, 78 escenarios en Gherkin (109 casos de prueba) y el material para generar y probar la aplicación.]),
 )
 
 = Correcciones de los documentos anteriores <correcciones>
 
-Como no teníamos comentarios sobre los documentos anteriores, los hemos revisado nosotros. Primero comparamos cada uno con lo que pedía el encargo. Después los leímos página a página buscando tres cosas: partes que faltaban, partes que no se leían bien y datos que no cuadraban entre documentos. Esto es lo que encontramos y lo que hemos hecho:
+Hemos corregido lo que nos señalasteis de NN-AM-003 y, además, hemos revisado nosotros los documentos anteriores. Primero comparamos cada uno con lo que pedía el encargo. Después los leímos página a página buscando tres cosas: partes que faltaban, partes que no se leían bien y datos que no cuadraban entre documentos. Esto es lo que encontramos y lo que hemos hecho:
 
 #tabla(size: 8.6pt, columns: (auto, 1.25fr, 1.25fr, 0.75fr), header: ([Documento], [Qué estaba mal], [Qué hemos hecho], [Dónde está]),
   ..correcciones.flatten())
@@ -109,7 +109,7 @@ La aplicación y la base de datos irían en AWS, en su región de España, dupli
   - *El riesgo es internet.* Por eso incluimos una línea 4G de respaldo. Si en la bodega la conexión fallara a menudo, la alternativa A sería la buena: la aplicación es la misma y se puede cambiar de una a otra.
 ]
 
-*De dónde salen los precios.* El servidor Dell PowerEdge T160 cuesta 1.215 € sin IVA en un distribuidor español (#link("https://servermall.com/es/sets/dell-poweredge-t160-server/")[servermall.com]), y con los discos en RAID 1 sale por unos 1.300 €. La base de datos RDS Multi-AZ cuesta unos 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]). la VPN de AWS, 0,049 €/h (#link("https://www.aws.eu/vpn/pricing/")[AWS]). Un técnico de sistemas cobra de media 27.205 €/año en España (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026); pero contratado por horas a una empresa externa sale a unos 40 €/h. El NAS, los SAI, el switch, el armario y las máquinas EC2 son precios aproximados. Antes de firmar nada pediremos un presupuesto cerrado y lo comprobaremos con la calculadora de AWS.
+*De dónde salen los precios.* El servidor Dell PowerEdge T160 cuesta 1.215 € sin IVA en un distribuidor español (#link("https://servermall.com/es/sets/dell-poweredge-t160-server/")[servermall.com]), y con los discos en RAID 1 sale por unos 1.300 €. La base de datos RDS Multi-AZ cuesta unos 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]). La VPN de AWS, 0,049 €/h (#link("https://www.aws.eu/vpn/pricing/")[AWS]). Un técnico de sistemas cobra de media 27.205 €/año en España (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026); pero contratado por horas a una empresa externa sale a unos 40 €/h. El NAS, los SAI, el switch, el armario y las máquinas EC2 son precios aproximados. Antes de firmar nada pediremos un presupuesto cerrado y lo comprobaremos con la calculadora de AWS.
 
 == Otras opciones en el mercado
 
@@ -129,14 +129,14 @@ El 9 de diciembre nos juntamos los cuatro para repasar cómo nos ha ido el proye
 #grid(columns: (1fr, 1fr), column-gutter: 12pt,
   callout(title: [Ha funcionado bien], accent: sinapsis)[
     - Empezar por los *casos de uso*: de ellos han salido las clases, las secuencias, el backlog y ahora las pruebas.
-    - *Roles claros* desde la E1; cada uno sabía qué revisar.
+    - *Roles claros* desde NN-AM-001; cada uno sabía qué revisar.
     - Plantillas comunes y PDF generados solos en GitHub: todo se ve igual y nadie compila a mano.
     - Los *supuestos escritos* (S-01…S-17) nos dejaron avanzar sin respuestas del cliente.
   ],
   callout(title: [Mejoraríamos], accent: brasa)[
     - *Una sola reunión con el cliente.* El PUD la da por hecha en cada fase; nosotros dejamos 13 dudas abiertas.
     - *Mucho documento antes de código:* acabamos Elaboración sin arquitectura ejecutable.
-    - *Revisiones que no se hicieron:* las hojas de revisión de la E2 se quedaron vacías, y se notó en los diagramas.
+    - *Revisiones que no se hicieron:* las hojas de revisión de NN-AM-002 se quedaron vacías, y se notó en los diagramas.
     - *El TCO se nos quedó fuera*: nadie era su responsable.
   ])
 
@@ -146,7 +146,7 @@ Para el resto del proyecto ya hemos cambiado tres cosas. Cada documento tiene ah
 
 == Qué método y por qué
 
-Para compararlo con el PUD hemos elegido *Scrum*, que es el método ágil más usado. Los dos trabajan por iteraciones. La diferencia es que en Scrum no manda un plan por fases con sus documentos, sino una lista de trabajo ordenada (el *backlog*) y una versión que funcione cada dos semanas. Creemos que encaja con lo que nos pasó. El cliente tenía poco tiempo, muchas dudas no se resolvieron sobre el papel y hay una fecha que no se puede mover: la vendimia.
+Para compararlo con el PUD hemos elegido *Scrum*, que es el método ágil más usado. Los dos trabajan por iteraciones. La diferencia es que en Scrum no manda un plan por fases con sus documentos, sino una lista de trabajo ordenada (el *backlog*) y una versión que funcione cada dos semanas. Creemos que encaja con lo que nos pasó. El cliente tenía poco tiempo, quedaron muchas dudas sin resolver y hay una fecha que no se puede mover: la vendimia.
 
 == Qué habría cambiado
 
@@ -163,7 +163,7 @@ Para compararlo con el PUD hemos elegido *Scrum*, que es el método ágil más u
 
 #tabla(columns: (auto, auto, 1fr), header: ([Evento], [Duración], [Para qué]), ..eventos-scrum.flatten())
 
-*Artefactos.* El _product backlog_ serían las épicas de NN-AM-003 partidas en historias; para CoreBodega son las de la @historias. El _sprint backlog_ son las historias de cada sprint con sus tareas, y el _incremento_ es la versión que se instala para probar. Damos una historia por *hecha* cuando:
+*Artefactos.* El _product backlog_ lo formarían las épicas de NN-AM-003 partidas en historias; para CoreBodega son las de la @historias. El _sprint backlog_ son las historias de cada sprint con sus tareas, y el _incremento_ es la versión que se instala para probar. Daríamos una historia por *hecha* cuando:
 
 #list(..definicion-hecho)
 
@@ -189,11 +189,11 @@ Con el Gantt del PUD (NN-AM-003, §4.1) la bodega no tendría CoreBodega hasta m
     - Un equipo de 4 cubre muchos papeles a la vez: el Scrum Master también programa.
   ])
 
-*Nuestra conclusión.* Para AñadaMaster creemos que Scrum, o nuestro modelo Vendimia que se basa en él, habría ido mejor. El mayor problema del proyecto fue que nos faltaban respuestas del cliente, y con Scrum eso pasa a ser una reunión fija cada dos semanas. Lo hemos probado con CoreBodega. Los dos primeros sprints del capítulo siguiente los construimos con IA en un día, y su retrospectiva está en el acta NN-AM-ACT-03.
+*Nuestra conclusión.* Para AñadaMaster creemos que Scrum, o nuestro modelo Vendimia, que también es iterativo e incremental, habría ido mejor. El mayor problema del proyecto fue que nos faltaban respuestas del cliente, y con Scrum eso pasa a ser una reunión fija cada dos semanas. Lo hemos probado con CoreBodega. Los dos primeros sprints del capítulo siguiente los construimos con IA en un día, y su retrospectiva está en el acta NN-AM-ACT-03.
 
 = User Story Mapping de CoreBodega <usm>
 
-En el mapa, las historias siguen lo que hace el administrador de izquierda a derecha, y de arriba abajo se reparten por sprints. Al acabar el *sprint 1* ya se puede hacer el recorrido completo, aunque sea lo mínimo: instalar, entrar, registrar un remolque y saber si su uva se acepta. Sin eso no hay vendimia. El *sprint 2* añade lo necesario para corregir errores y gestionar al personal. Contamos con unos 20 puntos por sprint, así que caben #puntos(de-sprint(1)) y #puntos(de-sprint(2)) puntos.
+En el mapa, las historias siguen lo que hace el administrador de izquierda a derecha, y de arriba abajo se reparten por sprints. Al acabar el *sprint 1* ya se puede hacer el recorrido completo, aunque sea lo mínimo: instalar, entrar, registrar un remolque y saber si su uva se acepta. Sin eso no hay vendimia. El *sprint 2* añade lo necesario para corregir errores y gestionar al personal. Contamos con unos 20 puntos por sprint, y los dos primeros suman #puntos(de-sprint(1)) y #puntos(de-sprint(2)).
 
 #tabla(columns: (auto, 1fr, auto, auto), header: ([Sprint], [Objetivo], [Historias], [Puntos]),
   ..sprints.map(s => ([#s.nombre], [#s.objetivo], [#de-sprint(s.n).len()], [#puntos(de-sprint(s.n))])).flatten())
@@ -237,7 +237,7 @@ Nos dijisteis que queríais poder cambiar AñadaMaster más adelante con ayuda d
   [`especificacion/historias.yaml`], [Las 18 historias: formato estándar, prioridad, puntos, sprint y criterios.],
   [`especificacion/features/`], [Un `.feature` por historia: todos los criterios en Gherkin: 78 escenarios, 109 casos de prueba al desplegar los ejemplos. *Son el contrato.*],
   [`especificacion/dominio.md`], [Datos y reglas de validación, los 33 mensajes literales, orden de los listados y supuestos.],
-  [`especificacion/arquitectura.md`], [Tecnología, capas (pantallas → controles → entidades), controles de la E2, rutas y carpetas.],
+  [`especificacion/arquitectura.md`], [Tecnología, capas (pantallas → controles → entidades), controles de NN-AM-002, rutas y carpetas.],
   [`AGENTS.md`], [Instrucciones para la IA con 20 *guardrails* (G1–G20).],
   [`prompts/`], [Los prompts del proceso: arrancar, esqueleto y uno por historia, también para cambios.],
   [`REVISION.md`], [Lista de la revisión humana antes de entregar (puerta 3 de Vendimia).],
@@ -255,7 +255,7 @@ Nos dijisteis que queríais poder cambiar AñadaMaster más adelante con ayuda d
     - Añadir dependencias sin pedirlo (G16).
   ],
   callout(title: [Lo que tiene que hacer], accent: sinapsis)[
-    - Seguir las capas y los nombres del diseño de la E2 (G8, G9).
+    - Seguir las capas y los nombres del diseño de NN-AM-002 (G8, G9).
     - Guardar cada operación con su apunte en la misma transacción (G10).
     - Usar los mensajes exactos de `dominio.md` (G7).
     - Trabajar historia a historia y ejecutar todas las pruebas cada vez (G17).
@@ -276,7 +276,7 @@ Si más adelante queréis *cambiar* algo, se hace igual. Se cambia la historia y
 Hemos seguido el proceso entero con un modelo de IA, sin escribir a mano nada del código de la aplicación:
 
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,
-  ..((stat-n: "107/107", t: [escenarios automáticos en verde]), (stat-n: "21/21", t: [pruebas unitarias y de pantallas]),
+  ..((stat-n: "107/107", t: [casos de prueba automáticos en verde]), (stat-n: "21/21", t: [pruebas unitarias y de pantallas]),
      (stat-n: "1", t: [error encontrado en la especificación]), (stat-n: "2", t: [decisiones pendientes con la bodega])).map(x =>
     block(width: 100%, fill: niebla, inset: 10pt, stroke: (top: 3pt + sinapsis), {
       align(center, text(font: headingfont, size: 20pt, weight: 700, fill: petroleo, x.stat-n))

@@ -85,7 +85,7 @@ Del PUD solo hemos cerrado la fase de Inicio. De Elaboración tenemos el anális
 #neuranet-table(
   columns: (1fr, auto, auto),
   header: ([Acción], [Responsable], [Fecha límite]),
-  [Corregir NN-AM-001 a NN-AM-003 y apuntar los cambios (NN-AM-004, apartado 1)], [Itziar Morales Rodriguez], [09/12/2026],
+  [Corregir NN-AM-001 a NN-AM-003 y apuntar los cambios (NN-AM-004, apartado 2)], [Itziar Morales Rodriguez], [09/12/2026],
   [Hacer el estudio de coste total que faltaba], [Javier Cejuela García], [09/12/2026],
   [Pasar todas las épicas de CoreBodega a historias con Gherkin], [Samuel Porta Boylan], [09/12/2026],
   [Preparar el material de IA y generar CoreBodega como prueba], [Diego Herrera Rodríguez], [09/12/2026],

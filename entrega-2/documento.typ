@@ -29,7 +29,7 @@
 #v(1cm)
 #version-history(
   ("1.0", "12/11/2026", "Neuranet", [Visión, mapa de stakeholders, casos de uso con su especificación, modelo de dominio, diseño de clases, estados del pedido y diagramas de secuencia.]),
-  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 1.]),
+  ("1.1", "09/12/2026", "Neuranet", [Correcciones tras nuestra revisión: mapa de stakeholders sin etiquetas solapadas, diagramas de clases sin cruces, secuencia de Detalle Materia Prima en una página apaisada y legible, y erratas. Detalle en NN-AM-004, apartado 2.]),
 )
 #pagebreak()
 

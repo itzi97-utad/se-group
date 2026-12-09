@@ -358,7 +358,7 @@
   show heading.where(level: 1): it => {
     if chapter-break { pagebreak(weak: true) }
     block(above: if chapter-break { 0pt } else { 30pt }, below: if chapter-break { 26pt } else { 18pt }, sticky: true, {
-      set text(fill: petroleo, size: if chapter-break { 24pt } else { 20pt }, weight: 700, font: headingfont)
+      set text(fill: petroleo, size: if chapter-break { 24pt } else { 20pt }, weight: 700, font: headingfont, hyphenate: false)
       stack(spacing: 9pt,
         { hnum(it); it.body },
         line(length: 100%, stroke: 0.5pt + petroleo),   // discrete dark divider
