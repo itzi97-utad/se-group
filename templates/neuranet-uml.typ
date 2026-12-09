@@ -84,6 +84,52 @@
     (_rect-edge(a, ..cb), _rect-edge(b, ..ca))
   }
 }
+// ¿Atraviesa el segmento p→q el rectángulo r? (recorte de Liang–Barsky; el
+// margen m deja pasar las líneas que solo rozan el borde)
+#let _hits(p, q, r, m: 1.5) = {
+  let x0 = r.x + m; let x1 = r.x + r.w - m; let y0 = r.y + m; let y1 = r.y + r.h - m
+  let dx = q.at(0) - p.at(0); let dy = q.at(1) - p.at(1)
+  let t0 = 0.0; let t1 = 1.0
+  for (pp, qq) in ((-dx, p.at(0) - x0), (dx, x1 - p.at(0)), (-dy, p.at(1) - y0), (dy, y1 - p.at(1))) {
+    if calc.abs(pp) < 0.0001 {
+      if qq < 0 { return false }
+    } else {
+      let t = qq / pp
+      if pp < 0 { t0 = calc.max(t0, t) } else { t1 = calc.min(t1, t) }
+      if t0 > t1 { return false }
+    }
+  }
+  true
+}
+// Recorrido de una relación: recta si no atraviesa ninguna otra caja; si no,
+// en L o en Z (tramos horizontales y verticales) por donde no pise ninguna.
+#let _route(a, b, others) = {
+  let free(pts) = range(pts.len() - 1).all(i => others.all(r => not _hits(pts.at(i), pts.at(i + 1), r)))
+  let (p, q) = _endpoints(a, b)
+  if free((p, q)) { return (p, q) }
+  let ca = (a.x + a.w / 2, a.y + a.h / 2); let cb = (b.x + b.w / 2, b.y + b.h / 2)
+  let inside(c, r) = c.at(0) > r.x and c.at(0) < r.x + r.w and c.at(1) > r.y and c.at(1) < r.y + r.h
+  let cl(v, lo, hi) = calc.min(calc.max(v, lo), hi)
+  let m = 8.0
+  let cands = ()
+  for c in ((ca.at(0), cb.at(1)), (cb.at(0), ca.at(1))) {
+    if not inside(c, a) and not inside(c, b) { cands.push((_rect-edge(a, ..c), c, _rect-edge(b, ..c))) }
+  }
+  if a.y + a.h < b.y or b.y + b.h < a.y {
+    let down = a.y + a.h < b.y
+    let ya = if down { a.y + a.h } else { a.y }; let yb = if down { b.y } else { b.y + b.h }
+    let xs = cl(cb.at(0), a.x + m, a.x + a.w - m); let xe = cl(ca.at(0), b.x + m, b.x + b.w - m)
+    cands.push(((xs, ya), (xs, (ya + yb) / 2), (xe, (ya + yb) / 2), (xe, yb)))
+  }
+  if a.x + a.w < b.x or b.x + b.w < a.x {
+    let right = a.x + a.w < b.x
+    let xa = if right { a.x + a.w } else { a.x }; let xb = if right { b.x } else { b.x + b.w }
+    let ys = cl(cb.at(1), a.y + m, a.y + a.h - m); let ye = cl(ca.at(1), b.y + m, b.y + b.h - m)
+    cands.push(((xa, ys), ((xa + xb) / 2, ys), ((xa + xb) / 2, ye), (xb, ye)))
+  }
+  for c in cands { if free(c) { return c } }
+  (p, q)
+}
 #let _fit(W, H, avail, max-scale, max-height, body) = {
   // max-scale: none = tamaño natural, para que quien lo use lo escale
   // (las diapositivas lo amplían hasta llenar el hueco que tienen)
@@ -182,7 +228,10 @@
     // hueco mínimo entre dos cajas unidas: lo que mida su etiqueta (o las multiplicidades)
     let linked = (:)
     for e in edges {
-      let lw = measure(text(size: size * 0.9, e.at("label", default: ""))).width / 1pt + S * 3
+      let mw(k) = measure(text(size: size * 0.92, e.at(k, default: ""))).width / 1pt
+      // las dos multiplicidades tienen que caber sin tocarse
+      let lw = calc.max(measure(text(size: size * 0.9, e.at("label", default: ""))).width / 1pt + S * 3,
+        if mw("fromLabel") + mw("toLabel") > 0 { mw("fromLabel") + mw("toLabel") + S * 6.5 } else { 0 })
       for k in (e.from + "|" + e.to, e.to + "|" + e.from) { linked.insert(k, calc.max(linked.at(k, default: 0), lw)) }
     }
     let selfloop = edges.filter(e => e.from == e.to).map(e => e.from)
@@ -280,21 +329,27 @@
           _ln((x1, y0 - up), (x1, y0), paint: paint); _arrow-filled((x1, y0 - up), (x1, y0), paint: paint)
           if lab != "" { _label((x0 + x1) / 2, y0 - up - S * 0.9, lab, size * 0.9, fill: ink, bg: white) }
         } else {
-          let (p, q) = _endpoints(a, b)
-          _ln(p, q, paint: paint, th: 0.75pt, dash: if dashed { "dashed" } else { none })
-          if e.type == "generalization" or e.type == "realization" { _triangle(p, q, paint: paint) }
-          else if e.type in ("directed", "dependency") { _arrow-open(p, q, paint: paint) }
-          else if e.type == "transition" { _arrow-filled(p, q, paint: paint) }
-          if e.type == "composition" { _diamond(p, q, filled: true, paint: paint) }
-          if e.type == "aggregation" { _diamond(p, q, paint: paint) }
-          let (ux, uy, L) = _unit(p, q)
+          let others = boxes.keys().filter(k => k != e.from and k != e.to).map(B)
+          let pts = _route(a, b, others)
+          let n = pts.len()
+          let p = pts.at(0); let q = pts.at(n - 1); let q0 = pts.at(n - 2)
+          for i in range(n - 1) {
+            _ln(pts.at(i), pts.at(i + 1), paint: paint, th: 0.75pt, dash: if dashed { "dashed" } else { none })
+          }
+          if e.type == "generalization" or e.type == "realization" { _triangle(q0, q, paint: paint) }
+          else if e.type in ("directed", "dependency") { _arrow-open(q0, q, paint: paint) }
+          else if e.type == "transition" { _arrow-filled(q0, q, paint: paint) }
+          if e.type == "composition" { _diamond(p, pts.at(1), filled: true, paint: paint) }
+          if e.type == "aggregation" { _diamond(p, pts.at(1), paint: paint) }
           let off = S * 1.0
-          let side(t, s) = (p.at(0) + ux * t - uy * s, p.at(1) + uy * t + ux * s)
+          // punto a t del inicio del tramo s0→s1, desplazado s a un lado
+          let along(s0, s1, t, s) = { let (ux, uy, _) = _unit(s0, s1); (s0.at(0) + ux * t - uy * s, s0.at(1) + uy * t + ux * s) }
           let fl = e.at("fromLabel", default: ""); let tl = e.at("toLabel", default: "")
-          if fl != "" { let pt = side(S * 2.6, off); _label(pt.at(0), pt.at(1), fl, size * 0.92, fill: brasa, bg: none) }
-          if tl != "" { let pt = side(L - S * 2.6, off); _label(pt.at(0), pt.at(1), tl, size * 0.92, fill: brasa, bg: none) }
+          if fl != "" { let pt = along(p, pts.at(1), S * 2.6, off); _label(pt.at(0), pt.at(1), fl, size * 0.92, fill: brasa) }
+          if tl != "" { let pt = along(q0, q, _unit(q0, q).at(2) - S * 2.6, off); _label(pt.at(0), pt.at(1), tl, size * 0.92, fill: brasa) }
           if lab != "" {
-            let pt = side(L / 2, if e.type == "transition" { 0 } else { -off * 1.1 })
+            let k = range(n - 1).sorted(key: i => -_unit(pts.at(i), pts.at(i + 1)).at(2)).first()
+            let pt = along(pts.at(k), pts.at(k + 1), _unit(pts.at(k), pts.at(k + 1)).at(2) / 2, if e.type == "transition" { 0 } else { -off * 1.1 })
             _label(pt.at(0), pt.at(1), if e.type == "transition" { lab } else { emph(lab) }, size * 0.9,
               fill: if e.type == "transition" { ink } else { muted }, bg: white)
           }
@@ -649,14 +704,47 @@
     _ln((L, s), (L, 0), th: 1pt); _arrow-filled((L, s), (L, -2))
     place(top + left, dx: (L + s / 2 - 20) * 1pt, dy: (s + 6) * 1pt, text(size: size * 1.1, weight: 700, fill: petroleo)[Interés →])
     place(top + left, dx: 2pt, dy: (s / 2 + 40) * 1pt, rotate(-90deg, origin: top + left, text(size: size * 1.1, weight: 700, fill: petroleo)[Poder / influencia →]))
+    let pos = st.map(x => (L + x.interest * s, s - x.power * s))
     for (i, x) in st.enumerate() {
-      let px = L + x.interest * s; let py = s - x.power * s
+      let (px, py) = pos.at(i)
       place(top + left, dx: (px - 7) * 1pt, dy: (py - 7) * 1pt, _dot(i + 1, x.attitude))
-      if names {
-        let t = text(size: size * 0.92, fill: ink, x.name)
-        let w = measure(t).width / 1pt
-        let flip = px + 10 + w > L + s - 2
-        place(top + left, dx: (if flip { px - 10 - w } else { px + 10 }) * 1pt, dy: (py - 4.5) * 1pt, t)
+    }
+    if names {
+      // Cada nombre va junto a su punto (a la derecha, a la izquierda, debajo o
+      // encima): donde no pise otro punto, otro nombre ni el título de un
+      // cuadrante, y sin cruzar las líneas del medio si se puede.
+      // Primero los puntos con más vecinos, que tienen menos sitio.
+      let over(r1, r2) = r1.x < r2.x + r2.w and r2.x < r1.x + r1.w and r1.y < r2.y + r2.h and r2.y < r1.y + r1.h
+      let th = size / 1pt * 2.6
+      let tw(t, u) = calc.max(measure(text(size: size * 1.15, weight: 700, t)).width, measure(text(size: size * 0.95, u)).width) / 1pt
+      let placed = (
+        (x: L + 7, y: 7, w: tw([Mantener satisfechos], [Context setters · blockers]), h: th),
+        (x: L + s / 2 + 7, y: 7, w: tw([Gestionar de cerca], [Champions · drivers]), h: th),
+        (x: L + 7, y: s - 7 - th, w: tw([Monitorizar], [Crowd · bystanders]), h: th),
+        (x: L + s / 2 + 7, y: s - 7 - th, w: tw([Mantener informados], [Defenders · subjects]), h: th),
+      )
+      let near(i) = pos.filter(d => calc.abs(d.at(0) - pos.at(i).at(0)) < 60 and calc.abs(d.at(1) - pos.at(i).at(1)) < 20).len()
+      for i in range(st.len()).sorted(key: i => -near(i)) {
+        let (px, py) = pos.at(i)
+        let t = text(size: size * 0.92, fill: ink, st.at(i).name)
+        let w = measure(t).width / 1pt; let h = size / 1pt * 1.15
+        let cands = ((x: px + 10, y: py - h / 2), (x: px - 10 - w, y: py - h / 2),
+          (x: px - w / 2, y: py + 8.5), (x: px - w / 2, y: py - 8.5 - h),
+          (x: px - 4, y: py + 8.5), (x: px + 4 - w, y: py + 8.5),
+          (x: px - 4, y: py - 8.5 - h), (x: px + 4 - w, y: py - 8.5 - h))
+        let cost(r) = {
+          let c = 0
+          for (j, d) in pos.enumerate() { if j != i and over(r, (x: d.at(0) - 8, y: d.at(1) - 8, w: 16, h: 16)) { c += 10 } }
+          for o in placed { if over(r, o) { c += 10 } }
+          if r.x < L + s / 2 and r.x + w > L + s / 2 { c += 3 }
+          if r.y < s / 2 and r.y + h > s / 2 { c += 3 }
+          if r.x < L + 2 or r.x + w > L + s - 2 or r.y < 2 or r.y + h > s - 2 { c += 20 }
+          c
+        }
+        let best = cands.map(r => (x: r.x, y: r.y, w: w, h: h)).enumerate()
+          .sorted(key: ((k, r)) => cost(r) * 10 + k).first().at(1)
+        placed.push(best)
+        place(top + left, dx: best.x * 1pt, dy: (best.y + 0.5) * 1pt, t)
       }
     }
   })

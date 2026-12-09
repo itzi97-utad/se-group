@@ -22,7 +22,7 @@
 
 = Cómo está
 
-Todo lo que pide la entrega ya está en la rama `finalProyect`: correcciones (12, incluido el TCO), acta post mortem, informe ágil con su acta, User Story Mapping y las 18 historias de CoreBodega con al menos 2 criterios cada una. El Gherkin y la app hecha con IA van de extra.
+Todo lo que pide la entrega ya está en la rama `finalProyect`: correcciones (16, incluido el TCO), acta post mortem, informe ágil con su acta, User Story Mapping y las 18 historias de CoreBodega con al menos 2 criterios cada una. El Gherkin y la app hecha con IA van de extra.
 
 Además hemos arreglado las dos cosas que el profe nos dijo de la E3:
 
@@ -47,13 +47,13 @@ Lo que falta es revisar, ensayar y subir.
 = Samuel · revisión del texto
 
 - Leer el informe final (`documento.pdf`) y las dos actas buscando faltas, frases raras o datos que no cuadren.
-- Mirar con más calma el capítulo 4 (ágil) y el 5 (User Story Mapping), porque son los que presentas.
-- Comprobar que cada fila del registro de correcciones (capítulo 1) apunta al apartado correcto de NN-AM-002 y NN-AM-003.
+- Mirar con más calma el capítulo 5 (ágil) y el 6 (User Story Mapping), porque son los que presentas.
+- Comprobar que cada fila del registro de correcciones (capítulo 2) apunta al apartado correcto de NN-AM-002 y NN-AM-003.
 - Apuntar lo que encuentres (página y qué cambiar) y pasármelo, o corregirlo tú en tu rama.
 
 = Javier · números y diagramas
 
-- Revisar el TCO (capítulo 2): que las sumas cuadren (local 15.746 €, nube 11.304 €) y que sepas de dónde sale cada precio, porque lo presentas tú.
+- Revisar el TCO (capítulo 3): que las sumas cuadren (local 17.527 €, nube 10.420 €) y que sepas de dónde sale cada precio, porque lo presentas tú.
 - Abrir los PDF corregidos de E2 y E3 y comprobar que los diagramas arreglados se leen bien (stakeholders, clases, secuencia de Detalle Materia Prima).
 - Comprobar el plan nuevo de 25 semanas de E3 (apartado 4.1): que las fechas y las horas cuadran.
 

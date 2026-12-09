@@ -6,16 +6,16 @@
   "project": "Entrega 2",
   "notes": "Entrega 2 · Visión del producto con la plantilla del elevator pitch (Tema 5, Moore).",
   "created": "2026-11-11T18:00:00.000Z",
-  "updated": "2026-11-11T18:00:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "createdBy": "Itziar",
-  "updatedBy": "Itziar",
+  "updatedBy": "Javier",
   "data": {
-    "forWho": "Bodegas Viña Alcorza, una bodega familiar con cientos de clientes",
-    "who": "hoy gestiona sus pedidos y la entrada de uva con una aplicación en un solo ordenador que se cae a menudo, y no tiene facturación",
+    "forWho": "bodegas familiares como Viña Alcorza, con cientos de clientes y una vendimia que concentra el trabajo en pocas semanas",
+    "who": "necesitan tomar pedidos, facturar y registrar la uva que entra sin depender de un único ordenador que se cae",
     "product": "AñadaMaster",
-    "isA": "un sistema de gestión para bodegas, con dos programas: CoreReservas y CoreBodega",
-    "that": "reúne en un solo sitio los clientes, los pedidos de botellas, sus facturas y la uva que entra en vendimia, y deja constancia de quién hace cada cosa",
-    "unlike": "su aplicación actual, que para la empresa cuando falla, y que los programas de gestión genéricos o las hojas de cálculo, que no entienden de variedades, grados de azúcar ni del ciclo de un pedido de vino",
-    "ourProduct": "está hecho a la medida de su forma de trabajar, funciona aunque falle un equipo y es su primer sistema de facturación"
+    "isA": "un sistema de gestión hecho para bodegas, con dos programas: CoreReservas (pedidos y facturas) y CoreBodega (uva y empleados)",
+    "that": "reúne en un solo sitio clientes, pedidos, facturas y entradas de uva, aplica el grado mínimo de cada variedad y deja constancia de quién hace cada cosa",
+    "unlike": "su aplicación actual, que para la empresa cuando falla, y de los programas genéricos o las hojas de cálculo, que no entienden de variedades, grados ni del ciclo de un pedido de vino",
+    "ourProduct": "sigue funcionando aunque falle un equipo, factura por primera vez y está hecho a la medida de cómo trabaja la bodega"
   }
 }

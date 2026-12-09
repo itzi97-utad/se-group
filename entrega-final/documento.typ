@@ -73,7 +73,7 @@ Ahora mismo la aplicación funciona en un único ordenador, y además está en u
 - *Disponibilidad:* de lunes a viernes de 9 a 18 h como mínimo; en la reunión pedisteis que no se caiga nunca.
 - *Uso interno:* nada abierto a internet (acta NN-AM-ACT-01), unas 8 personas a la vez.
 
-Hemos calculado los costes *a 3 años y sin IVA*, con precios de diciembre de 2026. En la opción local no contamos la luz, la conexión ni la refrigeración del edificio, porque así lo pedía el encargo. Los PC de los puestos tampoco cuentan, ya que son los mismos en las dos opciones.
+Hemos calculado los costes *a 3 años y sin IVA*, con precios consultados en diciembre de 2026. En la opción local no contamos la luz, la conexión ni la refrigeración del edificio, porque así lo pedía el encargo. Los PC de los puestos tampoco cuentan, ya que son los mismos en las dos opciones.
 
 Algunos costes son iguales en las dos opciones, así que no sirven para decidir. Son el desarrollo de AñadaMaster (#euros(suma(tco-comun.slice(0, 1)))) y nuestro mantenimiento (#euros(suma(tco-comun.slice(1)))), #euros(suma(tco-comun)) en total. La aplicación no cambia: funciona igual con la base de datos en un servidor propio que en la nube.
 
@@ -109,7 +109,12 @@ La aplicación y la base de datos irían en AWS, en su región de España, dupli
   - *El riesgo es internet.* Por eso incluimos una línea 4G de respaldo. Si en la bodega la conexión fallara a menudo, la alternativa A sería la buena: la aplicación es la misma y se puede cambiar de una a otra.
 ]
 
-*De dónde salen los precios.* El servidor Dell PowerEdge T160 cuesta 1.215 € sin IVA en un distribuidor español (#link("https://servermall.com/es/sets/dell-poweredge-t160-server/")[servermall.com]), y con los discos en RAID 1 sale por unos 1.300 €. La base de datos RDS Multi-AZ cuesta unos 0,07 \$/h en la región de España (#link("https://sparecores.com/database/aws/db.t4g.small")[Spare Cores]). La VPN de AWS, 0,049 €/h (#link("https://www.aws.eu/vpn/pricing/")[AWS]). Un técnico de sistemas cobra de media 27.205 €/año en España (#link("https://es.indeed.com/salaries/t%C3%A9cnico-de-sistemas-Salaries")[Indeed], octubre de 2026); pero contratado por horas a una empresa externa sale a unos 40 €/h. El NAS, los SAI, el switch, el armario y las máquinas EC2 son precios aproximados. Antes de firmar nada pediremos un presupuesto cerrado y lo comprobaremos con la calculadora de AWS.
+== De dónde sale cada precio
+
+#tabla(size: 8.4pt, columns: (auto, 1fr), header: ([Concepto], [Precio y fuente]),
+  ..fuentes-tco.map(((a, b)) => (strong(a), b)).flatten())
+
+Las reparaciones y la transferencia de datos son estimaciones. Antes de firmar pediremos un presupuesto cerrado de los equipos y comprobaremos los precios de AWS con su calculadora.
 
 == Otras opciones en el mercado
 

@@ -13,6 +13,10 @@
 #let stakeholders = json("/diagramas/stakeholder-stakeholders-de-anadamaster-16d39a.json")
 #let vision = json("/diagramas/vision-vision-de-anadamaster-dbb3e0.json")
 
+// El pitch tal como se cuenta en voz alta (unos 30 segundos) y su lema
+#let lema = [De la viña a la factura, sin que nada se caiga.]
+#let pitch-hablado = [¿Qué pasa hoy en Viña Alcorza si se cuelga el ordenador de la oficina? Que nadie puede tomar un pedido: cinco líneas de teléfono sonando y la bodega parada. Y en vendimia, los remolques de uva esperando en la puerta. AñadaMaster es el sistema de gestión hecho para bodegas familiares como ella. Con CoreReservas toman los pedidos y, por primera vez, facturan. Con CoreBodega registran cada remolque, variedad a variedad, y el sistema dice al momento si la uva llega al grado o va a abono. A diferencia de su programa actual o de una hoja de cálculo, AñadaMaster sigue funcionando aunque falle un equipo, y sabe de vino.]
+
 // Una secuencia por opción del menú, en el orden del menú
 #let secuencias = (
   (cu: "CU-02", opcion: [Producto], d: json("/diagramas/sequence-producto-989c34.json"),
@@ -31,6 +35,23 @@
    texto: [Una línea por variedad. Cada línea se compara con el grado mínimo de su variedad para saber si la uva se acepta o va a abono.]),
   (cu: "CU-23", opcion: [Personal], d: json("/diagramas/sequence-empleado-316de7.json"),
    texto: [Alta, modificación y baja de empleados. La baja es lógica (S-04): el empleado ya no puede entrar, pero su historial de operaciones se conserva.]),
+)
+
+// Los casos de uso que no son una opción del menú: los incluyen las opciones
+// (los recuadros «ref» de las secuencias de arriba remiten a ellos)
+#let secuencias-apoyo = (
+  (cu: "CU-01 y CU-20", opcion: [Iniciar sesión], d: json("/diagramas/sequence-iniciar-sesion-578a4cec2631.json"),
+   texto: [Igual en los dos programas; solo cambia el menú, que depende del rol. Un empleado dado de baja no puede entrar (S-04) y la contraseña se compara con su _hash_, nunca tal cual.]),
+  (cu: "CU-07", opcion: [Buscar cliente], d: json("/diagramas/sequence-buscar-cliente-462193208117.json"),
+   texto: [Por NIF o CIF, nombre o código (S-09). Lo usan Cliente, Pedido y Factura. Si no hay coincidencias se busca de nuevo.]),
+  (cu: "CU-08", opcion: [Buscar pedido], d: json("/diagramas/sequence-buscar-pedido-7891f666c6d9.json"),
+   texto: [Por número, cliente o fecha (S-09). Lo usan Pedido y Pedido Detalle.]),
+  (cu: "CU-24", opcion: [Buscar materia prima], d: json("/diagramas/sequence-buscar-materia-prima-fb4ee4f7fcb3.json"),
+   texto: [Por número, fecha o procedencia (S-09). Lo usan MateriaPrima y Detalle Materia Prima.]),
+  (cu: "CU-25", opcion: [Buscar empleado], d: json("/diagramas/sequence-buscar-empleado-c419ef0a43d6.json"),
+   texto: [Por nombre, DNI o código (S-09). Lo usa Personal.]),
+  (cu: "CU-26", opcion: [Registrar responsable], d: json("/diagramas/sequence-registrar-responsable-5c2babee15fa.json"),
+   texto: [Lo incluyen MateriaPrima, Detalle Materia Prima y Personal. Lo dibujamos con el alta de una entrada de uva; con las demás operaciones es igual. La operación y su registro se guardan juntos: si el registro falla, la operación no se hace (S-08).]),
 )
 
 // ---------------- Supuestos ----------------
@@ -79,6 +100,8 @@
       ..campo([Flujo principal], enum(tight: true, spacing: 0.45em, ..lines(s.mainFlow))),
       ..campo([Flujos alternativos], list(tight: true, spacing: 0.45em, ..lines(s.alternativeFlows))),
       ..campo([Postcondiciones], s.postconditions),
+      ..if s.at("priority", default: "") != "" { campo([Prioridad], s.priority) } else { () },
+      ..if s.at("frequency", default: "") != "" { campo([Frecuencia], s.frequency) } else { () },
     )
   })
 }

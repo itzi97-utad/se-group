@@ -6,7 +6,7 @@
   "project": "Entrega 1",
   "notes": "Entrega 1 · Parte 2. Diagrama de casos de uso del programa CoreBodega de AñadaMaster (enunciado, pp. 4-5).\n\nDecisiones de modelado:\n- Solo actúa el Administrador: el enunciado dice que en este Core «el trabajador que interactúa son los administradores».\n- Un caso de uso por opción del menú (MateriaPrima, Detalle Materia Prima, Personal). Las operaciones de cada opción están en su especificación.\n- La materia prima y su detalle no se pueden modificar (enunciado, p. 5).\n- Validar es un paso del flujo de cada caso de uso, no un caso de uso aparte.\n- «include»: Registrar responsable de la operación en todas las gestiones (el enunciado exige que quede registrado quién hace cada una), Buscar materia prima (CU-21, CU-22) y Buscar empleado (CU-23).\n- La opción Personal se modela como «empleado» para no confundirla con el actor Personal de CoreReservas.\n- Reunión con el cliente (16/10/2026): no hay devoluciones; la uva que no llega al grado de azúcar mínimo se tira y se usa como abono. La entrada de uva registra peso, variedad y grado de azúcar. La producción queda para versiones posteriores.",
   "created": "2026-10-22T16:58:32.167Z",
-  "updated": "2026-10-22T17:42:57.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
   "data": {
     "routing": "straight",
     "nodes": [
@@ -42,8 +42,8 @@
           "mainFlow": "El sistema solicita las credenciales.\nEl administrador introduce sus credenciales.\nEl sistema comprueba las credenciales.\nEl sistema abre la sesión y muestra el menú (MateriaPrima, Personal, Detalle Materia Prima).",
           "alternativeFlows": "3a. Las credenciales no son correctas: el sistema muestra un aviso y vuelve al paso 1.",
           "postconditions": "Hay una sesión abierta a nombre del administrador.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Cada jornada; en vendimia, varias veces al día"
         }
       },
       {
@@ -62,8 +62,8 @@
           "mainFlow": "Ingresar: el administrador elige MateriaPrima › Ingresar e introduce la fecha, la procedencia, la matrícula del remolque y una descripción.\nEliminar: el administrador elige MateriaPrima › Eliminar y busca la entrada (incluye CU-24).\nEl administrador valida la operación y el sistema la guarda.\nEl sistema registra al administrador que ha hecho la operación (incluye CU-26).",
           "alternativeFlows": "Faltan datos: el sistema los señala y no guarda.\nEl administrador no valida: la operación no es efectiva.",
           "postconditions": "La entrada de uva queda registrada o eliminada, junto al administrador que hizo la operación.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Con cada remolque: decenas al día en vendimia (2-3 semanas al año)"
         }
       },
       {
@@ -82,8 +82,8 @@
           "mainFlow": "El administrador elige Detalle Materia Prima › Ingresar.\nEl administrador busca la entrada de uva (incluye CU-24).\nPor cada variedad del remolque, el administrador introduce la variedad, el peso y el grado de azúcar.\nEl administrador valida el detalle.\nEl sistema compara cada grado con el mínimo de su variedad, guarda las líneas y marca cuáles se aceptan.\nEl sistema registra al administrador que ha hecho la operación (incluye CU-26).",
           "alternativeFlows": "Faltan datos o el peso no es un número positivo: el sistema los señala y no guarda.\nEl grado de azúcar no llega al mínimo de la variedad: la línea se guarda como no aceptada; esa uva se tira y se usa como abono. No hay devoluciones.\nEl administrador no valida: el detalle no se guarda.",
           "postconditions": "El detalle queda asociado a la entrada, con cada línea aceptada o rechazada.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "Con cada remolque, en vendimia"
         }
       },
       {
@@ -102,8 +102,8 @@
           "mainFlow": "Alta: el administrador elige Personal › Ingresar e introduce los datos personales, el código de la empresa y el rol (administrador o personal).\nModificar: el administrador elige Personal › Modificar, busca al empleado (incluye CU-25) y corrige sus datos.\nBaja: el administrador elige Personal › Eliminar y busca al empleado (incluye CU-25); el empleado queda inactivo y ya no puede entrar (supuesto S-04).\nEl administrador valida la operación y el sistema la guarda.\nEl sistema registra al administrador que ha hecho la operación (incluye CU-26).",
           "alternativeFlows": "Faltan datos o el código de la empresa no es válido: el sistema los señala y no guarda.\nEl administrador no valida: no se aplica ningún cambio.",
           "postconditions": "El empleado queda registrado, corregido o dado de baja, junto al administrador que hizo la operación.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Media",
+          "frequency": "Pocas veces al año (altas y bajas de personal)"
         }
       },
       {
@@ -122,8 +122,8 @@
           "mainFlow": "El administrador introduce un criterio de búsqueda.\nEl sistema muestra las materias primas que coinciden.\nEl administrador selecciona una.",
           "alternativeFlows": "2a. No hay coincidencias: el sistema lo indica y permite buscar de nuevo.",
           "postconditions": "El caso de uso que lo incluye tiene la materia prima seleccionada.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Media",
+          "frequency": "Varias veces al día en vendimia"
         }
       },
       {
@@ -142,8 +142,8 @@
           "mainFlow": "El administrador introduce un criterio de búsqueda.\nEl sistema muestra los empleados que coinciden.\nEl administrador selecciona uno.",
           "alternativeFlows": "2a. No hay coincidencias: el sistema lo indica y permite buscar de nuevo.",
           "postconditions": "El caso de uso que lo incluye tiene al empleado seleccionado.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Baja",
+          "frequency": "Pocas veces al año"
         }
       },
       {
@@ -162,8 +162,8 @@
           "mainFlow": "El sistema obtiene el usuario de la sesión abierta.\nEl sistema guarda el usuario, la fecha y la hora, el tipo de operación y el registro afectado (supuesto S-08).",
           "alternativeFlows": "2a. No se puede guardar el registro: la operación no se hace efectiva y el sistema informa del error.",
           "postconditions": "La operación queda asociada al administrador que la hizo.",
-          "priority": "",
-          "frequency": ""
+          "priority": "Alta",
+          "frequency": "En cada operación de CoreBodega"
         }
       },
       {
@@ -247,5 +247,6 @@
         "id": "f3ae53f839ac"
       }
     ]
-  }
+  },
+  "updatedBy": "Javier"
 }

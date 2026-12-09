@@ -1,0 +1,138 @@
+{
+  "format": "se-ramify/1",
+  "id": "462193208117",
+  "kind": "sequence",
+  "title": "Secuencia — Buscar cliente (CU-07)",
+  "project": "Entrega 2",
+  "notes": "Entrega 2 · UML. CU-07. Se busca por NIF o CIF, nombre o código (S-09). La pantalla es la de la opción que incluye la búsqueda (CU-03, CU-04, CU-06). Si no hay coincidencias se puede buscar de nuevo (flujo 2a).",
+  "created": "2026-12-09T14:30:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
+  "createdBy": "Javier",
+  "updatedBy": "Javier",
+  "data": {
+    "participants": [
+      {
+        "id": "fd15cfa6ab61",
+        "name": "Personal",
+        "kind": "actor"
+      },
+      {
+        "id": "edca16b3e571",
+        "name": ":PantallaBusqueda",
+        "kind": "boundary"
+      },
+      {
+        "id": "1300d1ed8bc6",
+        "name": ":ControlCliente",
+        "kind": "control"
+      },
+      {
+        "id": "8bfccc3c9583",
+        "name": "BD",
+        "kind": "database"
+      }
+    ],
+    "items": [
+      {
+        "t": "open",
+        "op": "loop",
+        "guard": "hasta que se elige uno",
+        "id": "e4ddbc54fda1"
+      },
+      {
+        "t": "msg",
+        "from": "fd15cfa6ab61",
+        "to": "edca16b3e571",
+        "text": "buscar(criterio)",
+        "style": "sync",
+        "id": "2bf7d3395009"
+      },
+      {
+        "t": "msg",
+        "from": "edca16b3e571",
+        "to": "1300d1ed8bc6",
+        "text": "buscarClientes(criterio)",
+        "style": "sync",
+        "id": "d06429622cbb"
+      },
+      {
+        "t": "msg",
+        "from": "1300d1ed8bc6",
+        "to": "8bfccc3c9583",
+        "text": "consultar(NIF o CIF, nombre o código)",
+        "style": "sync",
+        "id": "693142ae066f"
+      },
+      {
+        "t": "msg",
+        "from": "8bfccc3c9583",
+        "to": "1300d1ed8bc6",
+        "text": "resultados",
+        "style": "reply",
+        "id": "eb02a52bc031"
+      },
+      {
+        "t": "msg",
+        "from": "1300d1ed8bc6",
+        "to": "edca16b3e571",
+        "text": "lista",
+        "style": "reply",
+        "id": "6f2ea54a5458"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "hay coincidencias",
+        "id": "5ba55000cde7"
+      },
+      {
+        "t": "msg",
+        "from": "edca16b3e571",
+        "to": "fd15cfa6ab61",
+        "text": "mostrarLista()",
+        "style": "reply",
+        "id": "83bd022dca28"
+      },
+      {
+        "t": "msg",
+        "from": "fd15cfa6ab61",
+        "to": "edca16b3e571",
+        "text": "seleccionar(elegido)",
+        "style": "sync",
+        "id": "0ed5070c4578"
+      },
+      {
+        "t": "else",
+        "guard": "ninguna (2a)",
+        "id": "e349a573353c"
+      },
+      {
+        "t": "msg",
+        "from": "edca16b3e571",
+        "to": "fd15cfa6ab61",
+        "text": "aviso: no hay coincidencias",
+        "style": "reply",
+        "id": "dbb29655e39f"
+      },
+      {
+        "t": "close",
+        "id": "6c80af2afcfd"
+      },
+      {
+        "t": "close",
+        "id": "6b3ecd051544"
+      },
+      {
+        "t": "note",
+        "over": [
+          "edca16b3e571",
+          "1300d1ed8bc6"
+        ],
+        "text": "lo elegido vuelve a la opción\nque incluye la búsqueda (CU-03, CU-04, CU-06)",
+        "id": "c22682c16446"
+      }
+    ],
+    "activations": true,
+    "autonumber": true
+  }
+}

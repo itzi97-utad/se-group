@@ -1,0 +1,138 @@
+{
+  "format": "se-ramify/1",
+  "id": "c419ef0a43d6",
+  "kind": "sequence",
+  "title": "Secuencia — Buscar empleado (CU-25)",
+  "project": "Entrega 2",
+  "notes": "Entrega 2 · UML. CU-25. Se busca por nombre, DNI o código (S-09). La pantalla es la de la opción que incluye la búsqueda (CU-23). Si no hay coincidencias se puede buscar de nuevo (flujo 2a).",
+  "created": "2026-12-09T14:30:00.000Z",
+  "updated": "2026-12-09T14:30:00.000Z",
+  "createdBy": "Javier",
+  "updatedBy": "Javier",
+  "data": {
+    "participants": [
+      {
+        "id": "ea15842f57aa",
+        "name": "Administrador",
+        "kind": "actor"
+      },
+      {
+        "id": "e66cd6dc480b",
+        "name": ":PantallaBusqueda",
+        "kind": "boundary"
+      },
+      {
+        "id": "ec1224f102d8",
+        "name": ":ControlEmpleado",
+        "kind": "control"
+      },
+      {
+        "id": "133979d142f5",
+        "name": "BD",
+        "kind": "database"
+      }
+    ],
+    "items": [
+      {
+        "t": "open",
+        "op": "loop",
+        "guard": "hasta que se elige uno",
+        "id": "ebf4ffbc81db"
+      },
+      {
+        "t": "msg",
+        "from": "ea15842f57aa",
+        "to": "e66cd6dc480b",
+        "text": "buscar(criterio)",
+        "style": "sync",
+        "id": "24fc72087695"
+      },
+      {
+        "t": "msg",
+        "from": "e66cd6dc480b",
+        "to": "ec1224f102d8",
+        "text": "buscarEmpleados(criterio)",
+        "style": "sync",
+        "id": "a7c08a495f22"
+      },
+      {
+        "t": "msg",
+        "from": "ec1224f102d8",
+        "to": "133979d142f5",
+        "text": "consultar(nombre, DNI o código)",
+        "style": "sync",
+        "id": "161807a5fc49"
+      },
+      {
+        "t": "msg",
+        "from": "133979d142f5",
+        "to": "ec1224f102d8",
+        "text": "resultados",
+        "style": "reply",
+        "id": "4733098e0b41"
+      },
+      {
+        "t": "msg",
+        "from": "ec1224f102d8",
+        "to": "e66cd6dc480b",
+        "text": "lista",
+        "style": "reply",
+        "id": "9f8138a34d39"
+      },
+      {
+        "t": "open",
+        "op": "alt",
+        "guard": "hay coincidencias",
+        "id": "3ede2781f463"
+      },
+      {
+        "t": "msg",
+        "from": "e66cd6dc480b",
+        "to": "ea15842f57aa",
+        "text": "mostrarLista()",
+        "style": "reply",
+        "id": "40e025774e59"
+      },
+      {
+        "t": "msg",
+        "from": "ea15842f57aa",
+        "to": "e66cd6dc480b",
+        "text": "seleccionar(elegido)",
+        "style": "sync",
+        "id": "d506f88690c1"
+      },
+      {
+        "t": "else",
+        "guard": "ninguna (2a)",
+        "id": "a389df64838b"
+      },
+      {
+        "t": "msg",
+        "from": "e66cd6dc480b",
+        "to": "ea15842f57aa",
+        "text": "aviso: no hay coincidencias",
+        "style": "reply",
+        "id": "4c856433891c"
+      },
+      {
+        "t": "close",
+        "id": "c11d6463a977"
+      },
+      {
+        "t": "close",
+        "id": "52faf7e26b1a"
+      },
+      {
+        "t": "note",
+        "over": [
+          "e66cd6dc480b",
+          "ec1224f102d8"
+        ],
+        "text": "lo elegido vuelve a la opción\nque incluye la búsqueda (CU-23)",
+        "id": "08289cf9ae26"
+      }
+    ],
+    "activations": true,
+    "autonumber": true
+  }
+}

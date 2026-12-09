@@ -19,11 +19,11 @@ Para Blackboard: subir los cuatro PDF de esta carpeta, los PDF corregidos de las
 
 | Se pide | Dónde |
 |---|---|
-| Elementos previos corregidos | Capítulo 1 del informe (registro de 12 correcciones) + PDF corregidos. Incluye el **TCO**, que faltaba (capítulo 2) |
-| Acta post mortem (equipo y PUD) | `acta-postmortem.pdf` y resumen en el capítulo 3 |
-| Informe ágil + acta bien/mal/mejorable | Capítulo 4 del informe (Scrum: qué cambia, roles, eventos, definición de hecho, plan) + `acta-retrospectiva-agil.pdf` |
-| User Story Mapping de los 2 primeros sprints | Capítulo 5 (página apaisada) y diapositiva 12 |
-| Todas las épicas de CoreBodega en historias (formato estándar, ≥ 2 criterios) | Capítulo 6: 6 épicas, 18 historias, de 2 a 5 criterios cada una (30 %) |
+| Elementos previos corregidos | Capítulo 2 del informe (registro de 16 correcciones) + PDF corregidos. Incluye el **TCO**, que faltaba (capítulo 3) |
+| Acta post mortem (equipo y PUD) | `acta-postmortem.pdf` y resumen en el capítulo 4 |
+| Informe ágil + acta bien/mal/mejorable | Capítulo 5 del informe (Scrum: qué cambia, roles, eventos, definición de hecho, plan) + `acta-retrospectiva-agil.pdf` |
+| User Story Mapping de los 2 primeros sprints | Capítulo 6 (página apaisada) y diapositiva 12 |
+| Todas las épicas de CoreBodega en historias (formato estándar, ≥ 2 criterios) | Capítulo 7: 6 épicas, 18 historias, de 2 a 5 criterios cada una (30 %) |
 
 > **Alcance reducido (Jorge, 4 de diciembre):** el Gherkin completo y el material de IA ya no se piden.
 > Lo que sí se pide es que *todas* las historias de CoreBodega tengan al menos dos criterios de aceptación.
